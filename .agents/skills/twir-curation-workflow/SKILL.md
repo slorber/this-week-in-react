@@ -21,7 +21,7 @@ The working agreements of `AGENTS.md` apply to every workflow below, chat first 
 
 Input: raw links, often grouped by section, sometimes with notes from the editor.
 
-To prepare raw links for the editors instead (draft items with 🤖 context sub-items to paste into the Doc), use `twir-link-context`.
+To prepare raw links for the editors instead (draft items with 🤖 context sub-items to paste into the Doc), use `twir-link-context`. To process a feed (an Inoreader or RSS tag, a batch of releases), first pre-filter it with `twir-curation-feed`: `twir-link-context` then runs on the pre-filtered list.
 
 1. Read every link in full.
 2. Triage with `twir-editorial-line`. Don't silently drop or write up questionable items (out of scope, vendor-tied, minor, duplicates). List them as **suggested cuts**, each with a one-line reason.
