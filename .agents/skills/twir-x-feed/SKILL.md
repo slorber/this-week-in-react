@@ -17,7 +17,11 @@ x.com needs an account: open the feed in a real browser where the editor is logg
 
 ## Collect while scrolling
 
-X only keeps about 5400px of posts rendered (with a 934px viewport), so scrolling 1500px at a time misses nothing. Keep the state on `window`, so it survives the tool's call timeouts:
+**Rule: scroll like a human, not too fast.** A bot-like pace could get the editor's main X account blocked. Scroll about 600 to 1000px at a time, wait a random 2 to 5 seconds between steps, and pause 8 to 15 seconds every 10 steps or so. X keeps about 5400px of posts rendered (with a 934px viewport), so these steps miss nothing.
+
+**Collect once per issue.** Expect about 10 minutes for a week of the feed (about 200 posts). Don't scroll the feed again: the collected posts stay on `window`, and the fxtwitter reads don't touch the editor's account.
+
+Keep the state on `window`, so it survives the tool's call timeouts:
 
 ```js
 window.__twir = window.__twir || new Map();
@@ -37,20 +41,24 @@ window.__collect = () => {
     window.__twir.set(statusLink, {t: timeEl.getAttribute('datetime'), status: statusLink, user, social, text: texts.join('\n>> QUOTE: '), links, card, media, stats});
   }
 };
+window.__steps = window.__steps || 0;
 window.__run = async (n) => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
   for (let i = 0; i < n; i++) {
     window.__collect();
-    window.scrollBy(0, 1500);
-    await new Promise(r => setTimeout(r, 1200));
+    // Human pace, so X doesn't flag the editor's account
+    window.scrollBy(0, 600 + Math.random() * 400);
+    await wait(2000 + Math.random() * 3000);
+    if (++window.__steps % 10 === 0) await wait(8000 + Math.random() * 7000);
   }
   window.__collect();
   const ts = [...window.__twir.values()].map(v => v.t).sort();
   return {count: window.__twir.size, oldest: ts[0], newest: ts[ts.length-1]};
 };
-await window.__run(15);
+await window.__run(6);
 ```
 
-Then call `await window.__run(25)` until `oldest` is older than the previous issue's date. A call times out after about 45 seconds: 40 steps failed, 25 worked. The data stays on `window` anyway.
+Then call `await window.__run(6)` until `oldest` is older than the previous issue's date. A call times out after about 45 seconds: 6 steps stay under it, even with a long pause. The data stays on `window` anyway. **A call that times out keeps running in the page**: wait about a minute before the next call, or two runs scroll at once, twice as fast.
 
 ## Export the post IDs
 

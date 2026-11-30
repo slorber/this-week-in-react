@@ -1,6 +1,6 @@
 ---
 name: twir-curation-feed
-description: Pre-filter a list of links for a This Week In React (TWIR) issue, whatever its source (an Inoreader or RSS tag like 📦 Releases, the X feed, a pasted batch of links) - read every entry, drop off-topic ones, merge releases into ranges, check past coverage, leave out only the clear cuts, and write one 🚧 line per item with optional 🤖 context, ready to paste into the Doc, then list the links you couldn't check. Use when asked to process, read, triage or pre-filter a feed, an RSS or Inoreader tag, an X feed, a batch of releases or a long list of links for an issue.
+description: Pre-filter a list of links for a This Week In React (TWIR) issue, whatever its source (an Inoreader or RSS tag like 📦 Releases, the X feed, a pasted batch of links) - read every entry, set off-topic ones aside, merge releases into ranges, check past coverage, leave out only the clear cuts, and write one 🚧 line per item with optional 🤖 context, ready to paste into the Doc, then list the links you couldn't check. Use when asked to process, read, triage or pre-filter a feed, an RSS or Inoreader tag, an X feed, a batch of releases or a long list of links for an issue.
 ---
 
 # Pre-filtering a list of links
@@ -35,7 +35,7 @@ A list of entries, each with at least a link. The source skills collect them bac
 ## Steps
 
 1. **Find the date range.** Open the previous issue's `website/newsletter/<n>/index.mdx`: its frontmatter `date` is `MM-DD-YYYY`. Collect the entries back to that day, included, with the source's skill: the issue goes out in the afternoon (UTC), so entries of that morning may be missing from it. Step 5 catches the ones it featured.
-2. **Drop the off-topic entries**, without listing them (see "Off-topic entries").
+2. **Set the off-topic entries aside**: keep the most interesting ones for the "Off-topic" list, and drop the rest (see "Off-topic entries").
 3. **Read every remaining entry in full** (`twir-reading-links`), and the page it links to. A release needs its full release notes, changelog or blog post, never a feed's excerpt. Canaries and nightlies are cut by type (see "Pre-filtering"), without reading each one. Note every link you couldn't confidently check (see "After the sections").
 4. **Group and deduplicate.**
    - Several releases of one project become one `→` range that links to the releases index (see "Link budget" in `twir-editorial-line`). When only one release is left to feature, link to it directly.
@@ -53,11 +53,13 @@ A list of entries, each with at least a link. The source skills collect them bac
 
 ## Off-topic entries
 
-**Rule: drop off-topic entries silently**: don't list them anywhere. A social feed is mostly off topic. On topic means React, React Native, or the broader JavaScript and web topics of the Other section, as the public editorial line defines them.
+A social feed is mostly off topic. On topic means React, React Native, or the broader JavaScript and web topics of the Other section, as the public editorial line defines them.
 
 Off topic, for example: new AI model drops, AI and agent tools with no link to React or JavaScript, deals and promotions, other ecosystems. AI tools built for React or React Native devs (skills, MCPs, CLIs) stay on topic.
 
 When unsure whether an entry is off topic, treat it as on topic and pre-filter it.
+
+**Rule: list the most interesting off-topic entries, and drop the rest silently.** Pick about 20: big tech news, notable launches, interesting web or dev showcases. The editor looks at them for a link to pick back, and for his own knowledge of other tech news. For example, a new frontier model from Anthropic won't be featured, but it's news he's happy to know about. When a source has fewer entries, list fewer. They go in the "Off-topic" list (see "After the sections").
 
 ## Pre-filtering
 
@@ -93,7 +95,7 @@ Follow `twir-writing-style`:
 
 ## Output format
 
-Reply in chat with one heading per section, ⚛️ React, then 📱 React Native, then 🔀 Other, then optionally 🤭 Fun. Put each section's items in a Markdown code block, ready to paste into the shared Google Doc. Skip a section with no item.
+Reply in chat with one heading per section, ⚛️ React, then 📱 React Native, then 🔀 Other, then optionally 🤭 Fun, then the lists of "After the sections". Put each section's items in a Markdown code block, ready to paste into the shared Google Doc. Skip a section with no item.
 
 - **One item per line.** No nested sub-items, and no blank lines between items.
 - **Every line starts with 🚧**, which marks AI output that still needs review: `- 🚧 <type emoji> [<title>](<url>)`. One space between the emojis, and before the link.
@@ -140,11 +142,12 @@ What they show:
 
 ### After the sections
 
-1. **Still cut**: the clear cuts, one line each with its reason. Group the series: `Next.js 16.5 canaries: canaries`.
-2. **Links not checked**: every link you couldn't confidently check, with why, so a human can check them by hand. For example: links you couldn't read in full, or only skimmed, posts whose only content is a video, pages behind a bot wall, links that redirect to YouTube, entries the source failed to return. Include the ones that still got a line in a section.
-3. **The email size line** from `twir-email-size`, saying what the projection is based on. From 95%, propose cuts, the 🤔 items first.
+1. **Off-topic**: about 20 of the most interesting off-topic entries (see "Off-topic entries"), after the Fun section. Plain Markdown bullets, not 🚧 lines: one line each with the link and a few words on what it is.
+2. **Still cut**: the clear cuts, one line each with its reason. Group the series: `Next.js 16.5 canaries: canaries`.
+3. **Links not checked**: every link you couldn't confidently check, with why, so a human can check them by hand. For example: links you couldn't read in full, or only skimmed, posts whose only content is a video, pages behind a bot wall, links that redirect to YouTube, entries the source failed to return. Include the ones that still got a line in a section.
+4. **The email size line** from `twir-email-size`, saying what the projection is based on. From 95%, propose cuts, the 🤔 items first.
 
-**Every on-topic entry ends up somewhere**: a section line, the "Still cut" list, or, when you couldn't judge it at all, the "Links not checked" list. Nothing on topic gets dropped silently.
+**Every on-topic entry ends up somewhere**: a section line, the "Still cut" list, or, when you couldn't judge it at all, the "Links not checked" list. Nothing on topic gets dropped silently. Off-topic entries go in the "Off-topic" list or are dropped.
 
 ## What happens next
 
