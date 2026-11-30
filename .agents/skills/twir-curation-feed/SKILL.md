@@ -49,7 +49,7 @@ A list of entries, each with at least a link. The source skills collect them bac
 7. **Pre-filter** against the editorial line: cut the clear cuts, mark the doubtful items with 🤔, keep the rest (see "Pre-filtering").
 8. **Write each item's title** (see "Titles"), pick its section, and add the context when it's useful.
 9. **Order** each section (see "Output format").
-10. **Run the email size check** (`twir-email-size`) on the whole issue with the kept items. When the issue is still mostly empty, project it with the previous issue's content, and say so. Remove the inline ` \- 🤖 …` context and the ` ℹ️ …` source trails first: they won't be published, and the script counts them.
+10. **Run the email size check** (`twir-email-size`) on the whole issue with the kept items. When the issue is still mostly empty, project it with the previous issue's content, and say so. Remove the inline ` \- 🤖 …` context, the ` ℹ️ …` source trails and the ✂️ marks first: they won't be published, and the script counts them.
 
 ## Off-topic entries
 
@@ -71,7 +71,7 @@ When unsure whether an entry is off topic, treat it as on topic and pre-filter i
 - Template patches: automated release notes with no content, version bumps, dependency updates only.
 - Patches with nothing to highlight: no user-facing change (CI, docs, tests, internal refactors).
 
-**🤔 items** are kept, with a reason. A human will probably drop them, and pre-filtering isn't aggressive. The reason says why the item is doubtful, and why it might still be worth keeping:
+**🤔 items** are kept, with a reason and one to three ✂️ cut marks (see "Output format"). A human will probably drop them, and pre-filtering isn't aggressive. The reason says why the item is doubtful, and why it might still be worth keeping:
 
 - Patches with only fixes, unless there are many, or one fixes something important.
 - Small updates of a minor release.
@@ -102,8 +102,12 @@ Reply in chat with one heading per section, ⚛️ React, then 📱 React Native
 - **A line linking to X starts with 🐦**: `- 🚧 🐦 [<title>](https://x.com/...)`, so readers know which platform they land on.
 - **Optional context**: add ` \- 🤖 <context>` at the end of the line. It's what the title can't say, or why the link may be relevant: past coverage, who made it, what it powers, an overlap with this issue's 💸 content. Keep it short, one sentence or two, in TWIR style (see "Wording rules" in `twir-writing-style`). Lines without useful context stay title-only.
 - **Probable drops**: add ` \- 🤖 🤔 <reason>` instead, for the 🤔 items. The reason says why it's doubtful, and why it might still be worth keeping.
+- **Cut marks**: end every 🤔 line with one to three ✂️, at the very end, after the source trail if any, with one space before them: `- 🚧 🐦 [<title>](<url>) \- 🤖 🤔 <reason> ✂️✂️`. They say how confident you are that the item matches the editorial line. Confident lines get none.
+  - ✂️: probably keep, but a human should check it (a sponsor overlap, an older item worth featuring).
+  - ✂️✂️: more likely cut than kept (niche, a teaser, video only).
+  - ✂️✂️✂️: cut it first (a bare claim, a code snippet, a demo with no write-up, outside the usual scope).
 - **Separators**: use ` \- `, like the Google Docs export, both in the title and before the 🤖.
-- **Order**: in each section, the confident items first, by impact (see "Ranking by impact" in `twir-writing-style`), following the emoji order of `twir-editorial-line` when the list has more than 📦 releases. Then the 🤔 items, in the same order.
+- **Order**: in each section, the confident items first, by impact (see "Ranking by impact" in `twir-writing-style`), following the emoji order of `twir-editorial-line` when the list has more than 📦 releases. Then the 🤔 items, fewest ✂️ first, in the same order.
 
 ### Better links
 
@@ -127,8 +131,8 @@ From #308:
 ```md
 - 🚧 📦 [React Native CSS 4.0 RC \- Browser-like cascade for class, inline and `!important` styles, transforms combined in browser order, `inherits: false` custom properties, `prefers-reduced-motion`](https://github.com/nativewind/react-native-css/releases/tag/4.0.0-rc.1) \- 🤖 The CSS engine behind Nativewind 5. All its breaking changes bring it closer to how browsers apply CSS.
 - 🚧 📦 [tRPC 11.32 → 11.35 \- `routerType<AppRouter>()` replaces the `createTRPCClient<AppRouter>()` generic, call options typed from links, per-call `retry`, `useLoadHandles()`](https://github.com/trpc/trpc/releases)
-- 🚧 📦 [Re.Pack 5.4.5 \- Dev server devtools endpoints reject cross-origin browser requests](https://github.com/callstack/repack/releases/tag/%40callstack%2Frepack%405.4.5) \- 🤖 🤔 Security hardening of the dev server, no advisory published.
-- 🚧 📦 [Vinext 1.4.7 \- App Router parity fixes for intercepting routes, parallel slots and `dynamicParams`, `next/font` and `next/image` fixes](https://github.com/cloudflare/vinext/releases/tag/vinext%401.4.7) \- 🤖 🤔 Fixes only, but many of them. 1.4 was in #303.
+- 🚧 📦 [Re.Pack 5.4.5 \- Dev server devtools endpoints reject cross-origin browser requests](https://github.com/callstack/repack/releases/tag/%40callstack%2Frepack%405.4.5) \- 🤖 🤔 Security hardening of the dev server, no advisory published. ✂️
+- 🚧 📦 [Vinext 1.4.7 \- App Router parity fixes for intercepting routes, parallel slots and `dynamicParams`, `next/font` and `next/image` fixes](https://github.com/cloudflare/vinext/releases/tag/vinext%401.4.7) \- 🤖 🤔 Fixes only, but many of them. 1.4 was in #303. ✂️✂️
 - 🚧 📅 [React Miami 2027 \- CFP open until Dec 22](https://docs.google.com/forms/d/e/1FAIpQLSe_aB6HVCocGrUA-m6caBbCLS8jkkhC0MFobCEH2znR2wACig/viewform) \- 🤖 The CFP form link is in the post's thread. ℹ️ 𝕏 [tweet](https://x.com/ReactMiamiConf/status/2125261409713815678)
 ```
 
@@ -136,8 +140,8 @@ What they show:
 
 - React Native CSS: a confident item with context. The context says what the title can't: what the project powers, and the theme of its breaking changes.
 - tRPC: a range linked to the releases index, title-only since the keywords say it all.
-- Re.Pack: a 🤔 item where the patch is the news, so the patch number stays.
-- Vinext: a 🤔 item whose reason gives both sides (only fixes, but many) and the past coverage.
+- Re.Pack: a 🤔 item where the patch is the news, so the patch number stays. One ✂️: a security fix is probably worth keeping, but a human should check it.
+- Vinext: a 🤔 item whose reason gives both sides (only fixes, but many) and the past coverage. Two ✂️: more likely cut than kept.
 - React Miami: an X post replaced by the canonical resource, the CFP form, with the 📅 emoji of what it is, and the post kept as a source trail. The editor's own example: "The tweet is just a way to announce the CFP, but the real link is the CFP".
 
 ### After the sections
@@ -145,7 +149,7 @@ What they show:
 1. **Off-topic**: about 20 of the most interesting off-topic entries (see "Off-topic entries"), after the Fun section. Plain Markdown bullets, not 🚧 lines: one line each with the link and a few words on what it is.
 2. **Still cut**: the clear cuts, one line each with its reason. Group the series: `Next.js 16.5 canaries: canaries`.
 3. **Links not checked**: every link you couldn't confidently check, with why, so a human can check them by hand. For example: links you couldn't read in full, or only skimmed, posts whose only content is a video, pages behind a bot wall, links that redirect to YouTube, entries the source failed to return. Include the ones that still got a line in a section.
-4. **The email size line** from `twir-email-size`, saying what the projection is based on. From 95%, propose cuts, the 🤔 items first.
+4. **The email size line** from `twir-email-size`, saying what the projection is based on. From 95%, propose cuts, the ✂️✂️✂️ lines first, then ✂️✂️, then ✂️.
 
 **Every on-topic entry ends up somewhere**: a section line, the "Still cut" list, or, when you couldn't judge it at all, the "Links not checked" list. Nothing on topic gets dropped silently. Off-topic entries go in the "Off-topic" list or are dropped.
 
@@ -153,4 +157,4 @@ What they show:
 
 - The lines go into the Doc. The editors filter them again, and `twir-link-context` can qualify the kept items in depth: it moves the inline 🤖 context and the source trails into 🤖 sub-items.
 - **The 🚧 marker stops the build** of a published issue (no `unlisted: true`): `remarkPluginUnreviewedAgentWork` in `website/docusaurus.config.ts` catches a line that starts with `🚧` followed by an emoji. The editor removes the 🚧 once the item is reviewed.
-- **The inline ` \- 🤖 …` context and the ` ℹ️ …` source trails are published if nobody removes them.** The website only strips the nested `🤖 <emoji>` sub-items, and no check catches this inline text once the 🚧 is gone. Whoever removes the 🚧 also deletes the ` \- 🤖 …` part, or rewrites it as the item's comment, and deletes the source trail.
+- **The inline ` \- 🤖 …` context, the ` ℹ️ …` source trails and the ✂️ marks are published if nobody removes them.** The website only strips the nested `🤖 <emoji>` sub-items, and no check catches this inline text once the 🚧 is gone. Whoever removes the 🚧 also deletes the ` \- 🤖 …` part, or rewrites it as the item's comment, and deletes the source trail and the ✂️ marks.

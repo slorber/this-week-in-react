@@ -92,7 +92,7 @@ See ya! 👋
 - `<!-- truncate -->` ends the excerpt shown on the newsletter index page.
 - `<SubscribeFormEmbed placement="middle" />` closes the React section.
 - `<Todo />` renders a big TODO image. The template is full of them: none may remain in a published issue.
-- A top-level item that starts with `🚧` followed by its emoji (`- 🚧 📦 [...]`), or a paragraph that starts with `🚧` (a headline draft), is agent work that an editor hasn't reviewed yet (see `twir-link-context`): none may remain in a published issue either. Once `unlisted: true` is removed, the build stops on a `🚧` followed by an emoji, but not on a headline draft's `🚧 [**Title**]`: check those by hand. Check by hand too that no line ends with the inline ` \- 🤖 …` context or a ` ℹ️ 𝕏 [tweet](…)` or ` ℹ️ 🦋 [post](…)` source trail of `twir-curation-feed`: only the nested 🤖 sub-items are stripped.
+- A top-level item that starts with `🚧` followed by its emoji (`- 🚧 📦 [...]`), or a paragraph that starts with `🚧` (a headline draft), is agent work that an editor hasn't reviewed yet (see `twir-link-context`): none may remain in a published issue either. Once `unlisted: true` is removed, the build stops on a `🚧` followed by an emoji, but not on a headline draft's `🚧 [**Title**]`: check those by hand. Check by hand too that no line ends with the inline ` \- 🤖 …` context or a ` ℹ️ 𝕏 [tweet](…)` or ` ℹ️ 🦋 [post](…)` source trail or ✂️ cut marks of `twir-curation-feed`: only the nested 🤖 sub-items are stripped.
 - `---` renders as an image separator, both on the site and in the email.
 
 ## Images
