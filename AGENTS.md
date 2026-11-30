@@ -41,8 +41,9 @@ Detailed instructions live in [Agent Skills](https://agentskills.io) under `.age
 | [`twir-writing-style`](.agents/skills/twir-writing-style/SKILL.md) | draft, rewrite or review any TWIR text: item lines, comments, headlines, intro, issue title |
 | [`twir-reading-links`](.agents/skills/twir-reading-links/SKILL.md) | need the content of any link: articles, client-side rendered pages, X and Bluesky posts, threads, replies, GitHub, videos |
 | [`twir-curation-workflow`](.agents/skills/twir-curation-workflow/SKILL.md) | summarize a link, preformat a section, review a draft, go from an approved draft to publication |
-| [`twir-curation-feed`](.agents/skills/twir-curation-feed/SKILL.md) | process, read or triage a feed for an issue (an Inoreader or RSS tag, a batch of releases, a long list of links): pre-filter it into one 🚧 line per item |
+| [`twir-curation-feed`](.agents/skills/twir-curation-feed/SKILL.md) | process, read or triage a feed for an issue, whatever its source (an Inoreader or RSS tag, the X feed, a batch of releases, a long list of links): pre-filter it into one 🚧 line per item |
 | [`twir-inoreader`](.agents/skills/twir-inoreader/SKILL.md) | fetch or read an Inoreader tag stream (like 📦 Releases): JSON endpoint, item count, item fields |
+| [`twir-x-feed`](.agents/skills/twir-x-feed/SKILL.md) | collect the posts of the editor's X feed for an issue: scroll it in a logged-in browser, export the post IDs, read each post |
 | [`twir-link-context`](.agents/skills/twir-link-context/SKILL.md) | turn raw or messy links into grouped, deduplicated draft items with 🤖 context sub-items for the editors |
 | [`twir-email-size`](.agents/skills/twir-email-size/SKILL.md) | review or preformat anything for an issue (proactively), or get asked about Gmail clipping or the link budget |
 | [`twir-issue-file`](.agents/skills/twir-issue-file/SKILL.md) | edit an issue's MDX, add authors, build, commit, publish, debug a deploy |
