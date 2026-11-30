@@ -1,6 +1,6 @@
 ---
 name: twir-curation-feed
-description: Pre-filter a feed of news and links for a This Week In React (TWIR) issue - fetch an Inoreader tag stream (like 📦 Releases), another RSS tag or a pasted batch of links back to the previous issue, read every entry, merge releases into ranges, check past coverage, leave out only the clear cuts, and write one 🚧 line per item with optional 🤖 context, ready to paste into the Doc. Use when asked to process, read, triage or pre-filter a feed, an RSS or Inoreader tag, a batch of releases or a long list of links for an issue.
+description: Pre-filter a feed of news and links for a This Week In React (TWIR) issue - take a feed (an Inoreader or RSS tag like 📦 Releases, or a pasted batch of links) back to the previous issue, read every entry, merge releases into ranges, check past coverage, leave out only the clear cuts, and write one 🚧 line per item with optional 🤖 context, ready to paste into the Doc. Use when asked to process, read, triage or pre-filter a feed, an RSS or Inoreader tag, a batch of releases or a long list of links for an issue.
 ---
 
 # Pre-filtering a feed
@@ -20,28 +20,14 @@ Calibration: on #308, the 📦 Releases feed gave 13 confident items and 30 🤔
 
 ## Input
 
-- **The Inoreader "📦 Releases" tag**, the editor's feed of GitHub releases and changelogs: `https://www.inoreader.com/stream/user/1005257998/tag/%F0%9F%93%A6%20Releases/view/json?n=1000`
-- **Another RSS tag**: use the stream URL the editor gives.
+- **An Inoreader tag**, like "📦 Releases", the editor's feed of GitHub releases and changelogs. `twir-inoreader` says how to fetch it.
+- **Another RSS feed or tag**: use the URL the editor gives.
 - **A pasted list of links**: skip the fetch (step 1), and apply the other steps.
-
-### The Inoreader tag stream
-
-A public tag stream returns a [JSON Feed](https://www.jsonfeed.org/version/1/). It needs no OAuth and no API key, and has no quota.
-
-- **No pagination**: there is no `next_url`. `n` sets how many items come back, newest first. `n=1000` reached a week back on #308.
-- **Check that it goes back far enough**: the oldest item must be older than the previous issue's date. If not, raise `n`.
-- Each item has `url`, `title`, `date_published` (ISO 8601, UTC), `content_html` and `authors`.
-- **The `title` is often only the tag** (`v16.5.0-canary.75`): take the project from the `url`.
-- **`content_html` is not the release notes**: it can be empty or cut. Read the source (step 2).
-
-```bash
-curl -s '<stream URL>' | jq -r '.items[] | [.date_published, .url, .title] | @tsv'
-```
 
 ## Steps
 
-1. **Find the date range.** Open the previous issue's `website/newsletter/<n>/index.mdx`: its frontmatter `date` is `MM-DD-YYYY`. Fetch the entries back to that day, included: the issue goes out in the afternoon (UTC), so entries of that morning may be missing from it. Step 4 catches the ones it featured.
-2. **Read every entry in full** (`twir-reading-links`). A release needs its full release notes: the GitHub release `body`, the changelog or the blog post, never the feed's `content_html`. Canaries and nightlies are cut by type (see "Clear cuts"), without reading each one. Name the entries you couldn't read, or only skimmed.
+1. **Find the date range.** Open the previous issue's `website/newsletter/<n>/index.mdx`: its frontmatter `date` is `MM-DD-YYYY`. Fetch the entries back to that day, included (for Inoreader, see `twir-inoreader`): the issue goes out in the afternoon (UTC), so entries of that morning may be missing from it. Step 4 catches the ones it featured.
+2. **Read every entry in full** (`twir-reading-links`). A release needs its full release notes: the GitHub release `body`, the changelog or the blog post, never the feed entry's excerpt. Canaries and nightlies are cut by type (see "Clear cuts"), without reading each one. Name the entries you couldn't read, or only skimmed.
 3. **Group and deduplicate.**
    - Several releases of one project become one `→` range that links to the releases index (see "Link budget" in `twir-editorial-line`). When only one release is left to feature, link to it directly.
    - Packages of one monorepo released together (`@scope/core@2.1`, `@scope/react@2.1`) are one item.
