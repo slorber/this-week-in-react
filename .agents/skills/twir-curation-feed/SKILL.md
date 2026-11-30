@@ -1,22 +1,23 @@
 ---
 name: twir-curation-feed
-description: Pre-filter a list of links for a This Week In React (TWIR) issue, whatever its source (an Inoreader or RSS tag like 📦 Releases, the X feed, a pasted batch of links) - read every entry, set off-topic ones aside, merge releases into ranges, check past coverage, leave out only the clear cuts, and write one 🚧 line per item with optional 🤖 context, ready to paste into the Doc, then list the links you couldn't check. Use when asked to process, read, triage or pre-filter a feed, an RSS or Inoreader tag, an X feed, a batch of releases or a long list of links for an issue.
+description: Pre-filter and pre-qualify a list of links for a This Week In React (TWIR) issue, whatever its source (an Inoreader or RSS tag like 📦 Releases, the X feed, a pasted batch of links) - read every entry, leave out only what clearly doesn't match the editorial line, merge releases into ranges, check past coverage, and write one 🚧 line per item with short 🤖 qualification context, so that a human can decide to keep or drop each link. Use when asked to process, read, triage or pre-filter a feed, an RSS or Inoreader tag, an X feed, a batch of releases or a long list of links for an issue.
 ---
 
-# Pre-filtering a list of links
+# Pre-filtering and pre-qualifying a list of links
 
 A feed brings dozens or hundreds of entries a week: releases, posts, announcements. This skill turns them into a short list of draft items for the issue's Google Doc. Where the links come from doesn't matter: this skill is about how to process them.
 
-**Your role is only to pre-filter**: a human filters again afterwards. Leave out only the clear cuts, keep everything else, and mark the doubtful items with 🤔. When unsure between a cut and a 🤔, pick 🤔.
+**Your role is to pre-filter and pre-qualify**: output a single line per link, with basic qualification context, so that a human can decide to keep or drop it. Leave out only what you are confident doesn't match the editorial line, keep everything else, and mark the doubtful items with 🤔. When unsure between a cut and a 🤔, pick 🤔.
 
 **Rule: don't cut too aggressively.** A human filters every line again. An irrelevant line costs the editors a glance, while a wrongly cut item is lost for good.
 
 Where it sits in the pipeline:
 
 1. A source skill collects the entries (see "Input").
-2. `twir-curation-feed` (this skill): pre-filter, one line per item.
-3. `twir-link-context`: deeper qualification of each kept link, with 🤖 sub-items.
-4. The editors: final selection and wording.
+2. `twir-curation-feed` (this skill): pre-filter and pre-qualify, one line per item.
+3. A human review pass: the editors drop the lines they don't want.
+4. `twir-link-context`: deeper qualification of the remaining links, with 🤖 sub-items.
+5. The editors: final selection and wording.
 
 The working agreements of `AGENTS.md` apply, chat first in particular. Read every link with `twir-reading-links`, and apply `twir-editorial-line` and `twir-writing-style`.
 
@@ -36,7 +37,7 @@ A list of entries, each with at least a link. The source skills collect them bac
 
 1. **Find the date range.** Open the previous issue's `website/newsletter/<n>/index.mdx`: its frontmatter `date` is `MM-DD-YYYY`. Collect the entries back to that day, included, with the source's skill: the issue goes out in the afternoon (UTC), so entries of that morning may be missing from it. Step 5 catches the ones it featured.
 2. **Set the off-topic entries aside**: keep the most interesting ones for the "Off-topic" list, and drop the rest (see "Off-topic entries").
-3. **Read every remaining entry in full** (`twir-reading-links`), and the page it links to. A release needs its full release notes, changelog or blog post, never a feed's excerpt. Canaries and nightlies are cut by type (see "Pre-filtering"), without reading each one. Note every link you couldn't confidently check (see "After the sections").
+3. **Read every remaining entry in full** (`twir-reading-links`), and the page it links to. A release needs its full release notes, changelog or blog post, never a feed's excerpt. For a series of canaries or nightlies, read their notes together. Note every link you couldn't confidently check (see "After the sections").
 4. **Group and deduplicate.**
    - Several releases of one project become one `→` range that links to the releases index (see "Link budget" in `twir-editorial-line`). When only one release is left to feature, link to it directly.
    - Packages of one monorepo released together (`@scope/core@2.1`, `@scope/react@2.1`) are one item.
@@ -49,25 +50,26 @@ A list of entries, each with at least a link. The source skills collect them bac
 7. **Pre-filter** against the editorial line: cut the clear cuts, mark the doubtful items with 🤔, keep the rest (see "Pre-filtering").
 8. **Write each item's title** (see "Titles"), pick its section, and add the context when it's useful.
 9. **Order** each section (see "Output format").
-10. **Run the email size check** (`twir-email-size`) on the whole issue with the kept items. When the issue is still mostly empty, project it with the previous issue's content, and say so. Remove the inline ` \- 🤖 …` context, the ` ℹ️ …` source trails and the ✂️ marks first: they won't be published, and the script counts them.
+
+Skip the email size check (`twir-email-size`): the list shrinks a lot during the human review pass. Run it on the draft once the kept items are in.
 
 ## Off-topic entries
 
-A social feed is mostly off topic. On topic means React, React Native, or the broader JavaScript and web topics of the Other section, as the public editorial line defines them.
+A social feed is mostly off topic. **On topic means it matches the editorial line**: the public page defines what each section covers. The 📱 React Native section is for React Native devs, not only React Native news: Apple, Swift, Kotlin, Gradle or Xcode news can belong there (see "Section details" in `twir-editorial-line`).
 
-Off topic, for example: new AI model drops, AI and agent tools with no link to React or JavaScript, deals and promotions, other ecosystems. AI tools built for React or React Native devs (skills, MCPs, CLIs) stay on topic.
+Off topic, for example: new AI model drops, AI and agent tools with no link to React or JavaScript, deals and promotions, ecosystems that don't affect React, React Native or web devs. AI tools built for React or React Native devs (skills, MCPs, CLIs) stay on topic.
 
 When unsure whether an entry is off topic, treat it as on topic and pre-filter it.
 
-**Rule: list the most interesting off-topic entries, and drop the rest silently.** Pick about 20: big tech news, notable launches, interesting web or dev showcases. The editor looks at them for a link to pick back, and for his own knowledge of other tech news. For example, a new frontier model from Anthropic won't be featured, but it's news he's happy to know about. When a source has fewer entries, list fewer. They go in the "Off-topic" list (see "After the sections").
+**Rule: list the most interesting entries you left out, and drop the rest silently.** Pick about 10: big tech news, notable launches, interesting web or dev showcases. The editor looks at them for a link to pick back, and for his own knowledge of other tech news. For example, a new frontier model from Anthropic won't be featured, but it's news he's happy to know about. They go in the "Off-topic" list (see "After the sections").
 
 ## Pre-filtering
 
-**Clear cuts** go to the "Still cut" list, never into a section:
+**Clear cuts** are dropped silently, never listed one by one: a feed can have 300 links. Cut only what you are confident doesn't match the editorial line. That's why pre-filtering isn't aggressive, and why the "Off-topic" list exists for the interesting ones.
 
 - Releases the previous issue already featured.
 - Items the editorial line clearly excludes: product news tied to one vendor or a paid plan, the launch of a styled UI library or a boilerplate (see "What we filter out" on the public page).
-- Canaries, nightlies, snapshot and other automated prerelease builds.
+- Canaries, nightlies, snapshot and other automated prerelease builds with nothing interesting. When one brings an interesting feature, keep it as a 🤔 line, so a human can review it.
 - Template patches: automated release notes with no content, version bumps, dependency updates only.
 - Patches with nothing to highlight: no user-facing change (CI, docs, tests, internal refactors).
 
@@ -75,7 +77,7 @@ When unsure whether an entry is off topic, treat it as on topic and pre-filter i
 
 - Patches with only fixes, unless there are many, or one fixes something important.
 - Small updates of a minor release.
-- Early alphas or betas with incremental changes.
+- Canaries, nightlies, early alphas or betas with an interesting feature, or incremental changes.
 - Projects featured very recently, with little new since.
 - Projects rarely featured, or never: niche, or not tracked yet.
 - Release notes you couldn't read in full, or that are only a list of commits.
@@ -100,7 +102,7 @@ Reply in chat with one heading per section, ⚛️ React, then 📱 React Native
 - **One item per line.** No nested sub-items, and no blank lines between items.
 - **Every line starts with 🚧**, which marks AI output that still needs review: `- 🚧 <type emoji> [<title>](<url>)`. One space between the emojis, and before the link.
 - **A line linking to X starts with 🐦**: `- 🚧 🐦 [<title>](https://x.com/...)`, so readers know which platform they land on.
-- **Optional context**: add ` \- 🤖 <context>` at the end of the line. It's what the title can't say, or why the link may be relevant: past coverage, who made it, what it powers, an overlap with this issue's 💸 content. Keep it short, one sentence or two, in TWIR style (see "Wording rules" in `twir-writing-style`). Lines without useful context stay title-only.
+- **Qualification context**: add ` \- 🤖 <context>` at the end of the line. It's what the title can't say, or why the link may be relevant: past coverage, who made it, what it powers, an overlap with this issue's 💸 content. Keep it short, one sentence or two, in TWIR style (see "Wording rules" in `twir-writing-style`). Lines without useful context stay title-only.
 - **Probable drops**: add ` \- 🤖 🤔 <reason>` instead, for the 🤔 items. The reason says why it's doubtful, and why it might still be worth keeping.
 - **Cut marks**: end every 🤔 line with one to three ✂️, at the very end, after the source trail if any, with one space before them: `- 🚧 🐦 [<title>](<url>) \- 🤖 🤔 <reason> ℹ️ 𝕏 [tweet](<x.com URL>) ✂️✂️`. 🤔 introduces why the line is doubtful, and ✂️ grades how likely it is to be cut: how confident you are that the item matches the editorial line. Confident lines get neither.
   - ✂️: probably keep, but a human should check it (a sponsor overlap, an older item worth featuring).
@@ -146,15 +148,11 @@ What they show:
 
 ### After the sections
 
-1. **Off-topic**: about 20 of the most interesting off-topic entries (see "Off-topic entries"), after the Fun section. Plain Markdown bullets, not 🚧 lines: one line each with the link and a few words on what it is.
-2. **Still cut**: the clear cuts, one line each with its reason. Group the series: `Next.js 16.5 canaries: canaries`.
-3. **Links not checked**: every link you couldn't confidently check, with why, so a human can check them by hand. For example: links you couldn't read in full, or only skimmed, posts whose only content is a video, pages behind a bot wall, links that redirect to YouTube, entries the source failed to return. Include the ones that still got a line in a section.
-4. **The email size line** from `twir-email-size`, saying what the projection is based on. From 95%, propose cuts, the ✂️✂️✂️ lines first, then ✂️✂️, then ✂️.
-
-**Every on-topic entry ends up somewhere**: a section line, the "Still cut" list, or, when you couldn't judge it at all, the "Links not checked" list. Nothing on topic gets dropped silently. Off-topic entries go in the "Off-topic" list or are dropped.
+1. **Off-topic**: about 10 of the most interesting entries you left out (see "Off-topic entries"), after the Fun section. Plain Markdown bullets, not 🚧 lines: one line each with the link and a few words on what it is.
+2. **Links not checked**: every link you couldn't confidently check, with why, so a human can check them by hand. For example: links you couldn't read in full, or only skimmed, posts whose only content is a video, pages behind a bot wall, links that redirect to YouTube, entries the source failed to return. Include the ones that still got a line in a section.
 
 ## What happens next
 
-- The lines go into the Doc. The editors filter them again, and `twir-link-context` can qualify the kept items in depth: it moves the inline 🤖 context and the source trails into 🤖 sub-items.
+- The lines go into the Doc. The editors review them and drop the ones they don't want. `twir-link-context` then qualifies the remaining items in depth: it moves the inline 🤖 context and the source trails into 🤖 sub-items.
 - **The 🚧 marker stops the build** of a published issue (no `unlisted: true`): `remarkPluginUnreviewedAgentWork` in `website/docusaurus.config.ts` catches a line that starts with `🚧` followed by an emoji. The editor removes the 🚧 once the item is reviewed.
 - **The inline ` \- 🤖 …` context, the ` ℹ️ …` source trails and the ✂️ marks are published if nobody removes them.** The website only strips the nested `🤖 <emoji>` sub-items, and no check catches this inline text once the 🚧 is gone. Whoever removes the 🚧 also deletes the ` \- 🤖 …` part, or rewrites it as the item's comment, and deletes the source trail and the ✂️ marks.
