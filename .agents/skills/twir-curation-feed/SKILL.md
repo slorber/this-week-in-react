@@ -7,7 +7,7 @@ description: Pre-filter a list of links for a This Week In React (TWIR) issue, w
 
 A feed brings dozens or hundreds of entries a week: releases, posts, announcements. This skill turns them into a short list of draft items for the issue's Google Doc. Where the links come from doesn't matter: this skill is about how to process them.
 
-**Your role is only to pre-filter**: a human filters again afterwards. Leave out only the clear cuts, keep everything else, and mark the doubtful items with ✂️ cut marks. When unsure between a cut and a ✂️ line, keep the line with ✂️✂️✂️.
+**Your role is only to pre-filter**: a human filters again afterwards. Leave out only the clear cuts, keep everything else, and mark the doubtful items with 🤔. When unsure between a cut and a 🤔, pick 🤔.
 
 **Rule: don't cut too aggressively.** A human filters every line again. An irrelevant line costs the editors a glance, while a wrongly cut item is lost for good.
 
@@ -20,7 +20,7 @@ Where it sits in the pipeline:
 
 The working agreements of `AGENTS.md` apply, chat first in particular. Read every link with `twir-reading-links`, and apply `twir-editorial-line` and `twir-writing-style`.
 
-Calibration: on #308, the 📦 Releases feed gave 13 confident items and 30 ✂️ items, and the editor approved that level of filtering.
+Calibration: on #308, the 📦 Releases feed gave 13 confident items and 30 🤔 items, and the editor approved that level of filtering.
 
 ## Input
 
@@ -46,7 +46,7 @@ A list of entries, each with at least a link. The source skills collect them bac
    - For each project, note the last issue that featured it, and the version. A range starts after that version.
    - Past coverage also tells you if the project is tracked, featured rarely or never (see "Freshness" in `twir-editorial-line`).
 6. **Check the sponsors**: read this issue's 💸 content. When an item duplicates or competes with it, say so in the item's 🤖 context, and let a human decide.
-7. **Pre-filter** against the editorial line: cut the clear cuts, mark the doubtful items with ✂️, keep the rest (see "Pre-filtering").
+7. **Pre-filter** against the editorial line: cut the clear cuts, mark the doubtful items with 🤔, keep the rest (see "Pre-filtering").
 8. **Write each item's title** (see "Titles"), pick its section, and add the context when it's useful.
 9. **Order** each section (see "Output format").
 10. **Run the email size check** (`twir-email-size`) on the whole issue with the kept items. When the issue is still mostly empty, project it with the previous issue's content, and say so. Remove the inline ` \- 🤖 …` context, the ` ℹ️ …` source trails and the ✂️ marks first: they won't be published, and the script counts them.
@@ -71,7 +71,7 @@ When unsure whether an entry is off topic, treat it as on topic and pre-filter i
 - Template patches: automated release notes with no content, version bumps, dependency updates only.
 - Patches with nothing to highlight: no user-facing change (CI, docs, tests, internal refactors).
 
-**✂️ items** are kept, with a reason and one to three ✂️ cut marks (see "Output format"). A human will probably drop them, and pre-filtering isn't aggressive. The reason says why the item is doubtful, and why it might still be worth keeping:
+**🤔 items** are kept, with a reason and one to three ✂️ cut marks (see "Output format"). A human will probably drop them, and pre-filtering isn't aggressive. The reason says why the item is doubtful, and why it might still be worth keeping:
 
 - Patches with only fixes, unless there are many, or one fixes something important.
 - Small updates of a minor release.
@@ -80,7 +80,7 @@ When unsure whether an entry is off topic, treat it as on topic and pre-filter i
 - Projects rarely featured, or never: niche, or not tracked yet.
 - Release notes you couldn't read in full, or that are only a list of commits.
 
-**Everything else is kept with confidence**: minor and major releases with highlights, first betas and RCs of a major, a new API (even an unstable one, even in a patch), security fixes, regular releases of the projects we track, an event on or right after the publication day. Never cut a release, or mark it ✂️, only because of its age (see "Freshness" in `twir-editorial-line`).
+**Everything else is kept with confidence**: minor and major releases with highlights, first betas and RCs of a major, a new API (even an unstable one, even in a patch), security fixes, regular releases of the projects we track, an event on or right after the publication day. Never cut a release, or mark it 🤔, only because of its age (see "Freshness" in `twir-editorial-line`).
 
 On #308, an agent cut "Next.js Nights Berlin" because it took place on Dec 2, the publication day. The editor put it back: an event run by a framework team often comes with announcements (he expected a Next.js release there), and the line works as a teaser. #284 featured the June tour of the same event.
 
@@ -101,12 +101,13 @@ Reply in chat with one heading per section, ⚛️ React, then 📱 React Native
 - **Every line starts with 🚧**, which marks AI output that still needs review: `- 🚧 <type emoji> [<title>](<url>)`. One space between the emojis, and before the link.
 - **A line linking to X starts with 🐦**: `- 🚧 🐦 [<title>](https://x.com/...)`, so readers know which platform they land on.
 - **Optional context**: add ` \- 🤖 <context>` at the end of the line. It's what the title can't say, or why the link may be relevant: past coverage, who made it, what it powers, an overlap with this issue's 💸 content. Keep it short, one sentence or two, in TWIR style (see "Wording rules" in `twir-writing-style`). Lines without useful context stay title-only.
-- **Probable drops** get ` \- 🤖 <reason>` as their context, and end with one to three ✂️ cut marks, at the very end, after the source trail if any, with one space before them: `- 🚧 🐦 [<title>](<url>) \- 🤖 <reason> ✂️✂️`. The reason says why it's doubtful, and why it might still be worth keeping. The ✂️ count says how confident you are that the item matches the editorial line. Confident lines get none.
+- **Probable drops**: add ` \- 🤖 🤔 <reason>` instead, for the 🤔 items. The reason says why it's doubtful, and why it might still be worth keeping.
+- **Cut marks**: end every 🤔 line with one to three ✂️, at the very end, after the source trail if any, with one space before them: `- 🚧 🐦 [<title>](<url>) \- 🤖 🤔 <reason> ℹ️ 𝕏 [tweet](<x.com URL>) ✂️✂️`. 🤔 introduces why the line is doubtful, and ✂️ grades how likely it is to be cut: how confident you are that the item matches the editorial line. Confident lines get neither.
   - ✂️: probably keep, but a human should check it (a sponsor overlap, an older item worth featuring).
   - ✂️✂️: more likely cut than kept (niche, a teaser, video only).
   - ✂️✂️✂️: cut it first (a bare claim, a code snippet, a demo with no write-up, outside the usual scope).
 - **Separators**: use ` \- `, like the Google Docs export, both in the title and before the 🤖.
-- **Order**: in each section, the confident items first, by impact (see "Ranking by impact" in `twir-writing-style`), following the emoji order of `twir-editorial-line` when the list has more than 📦 releases. Then the ✂️ items, fewest ✂️ first, in the same order.
+- **Order**: in each section, the confident items first, by impact (see "Ranking by impact" in `twir-writing-style`), following the emoji order of `twir-editorial-line` when the list has more than 📦 releases. Then the 🤔 items, fewest ✂️ first, in the same order.
 
 ### Better links
 
@@ -130,8 +131,8 @@ From #308:
 ```md
 - 🚧 📦 [React Native CSS 4.0 RC \- Browser-like cascade for class, inline and `!important` styles, transforms combined in browser order, `inherits: false` custom properties, `prefers-reduced-motion`](https://github.com/nativewind/react-native-css/releases/tag/4.0.0-rc.1) \- 🤖 The CSS engine behind Nativewind 5. All its breaking changes bring it closer to how browsers apply CSS.
 - 🚧 📦 [tRPC 11.32 → 11.35 \- `routerType<AppRouter>()` replaces the `createTRPCClient<AppRouter>()` generic, call options typed from links, per-call `retry`, `useLoadHandles()`](https://github.com/trpc/trpc/releases)
-- 🚧 📦 [Re.Pack 5.4.5 \- Dev server devtools endpoints reject cross-origin browser requests](https://github.com/callstack/repack/releases/tag/%40callstack%2Frepack%405.4.5) \- 🤖 Security hardening of the dev server, no advisory published. ✂️
-- 🚧 📦 [Vinext 1.4.7 \- App Router parity fixes for intercepting routes, parallel slots and `dynamicParams`, `next/font` and `next/image` fixes](https://github.com/cloudflare/vinext/releases/tag/vinext%401.4.7) \- 🤖 Fixes only, but many of them. 1.4 was in #303. ✂️✂️
+- 🚧 📦 [Re.Pack 5.4.5 \- Dev server devtools endpoints reject cross-origin browser requests](https://github.com/callstack/repack/releases/tag/%40callstack%2Frepack%405.4.5) \- 🤖 🤔 Security hardening of the dev server, no advisory published. ✂️
+- 🚧 📦 [Vinext 1.4.7 \- App Router parity fixes for intercepting routes, parallel slots and `dynamicParams`, `next/font` and `next/image` fixes](https://github.com/cloudflare/vinext/releases/tag/vinext%401.4.7) \- 🤖 🤔 Fixes only, but many of them. 1.4 was in #303. ✂️✂️
 - 🚧 📅 [React Miami 2027 \- CFP open until Dec 22](https://docs.google.com/forms/d/e/1FAIpQLSe_aB6HVCocGrUA-m6caBbCLS8jkkhC0MFobCEH2znR2wACig/viewform) \- 🤖 The CFP form link is in the post's thread. ℹ️ 𝕏 [tweet](https://x.com/ReactMiamiConf/status/2125261409713815678)
 ```
 
@@ -139,8 +140,8 @@ What they show:
 
 - React Native CSS: a confident item with context. The context says what the title can't: what the project powers, and the theme of its breaking changes.
 - tRPC: a range linked to the releases index, title-only since the keywords say it all.
-- Re.Pack: a ✂️ item where the patch is the news, so the patch number stays. One ✂️: a security fix is probably worth keeping, but a human should check it.
-- Vinext: a ✂️ item whose reason gives both sides (only fixes, but many) and the past coverage. Two ✂️: more likely cut than kept.
+- Re.Pack: a 🤔 item where the patch is the news, so the patch number stays. One ✂️: a security fix is probably worth keeping, but a human should check it.
+- Vinext: a 🤔 item whose reason gives both sides (only fixes, but many) and the past coverage. Two ✂️: more likely cut than kept.
 - React Miami: an X post replaced by the canonical resource, the CFP form, with the 📅 emoji of what it is, and the post kept as a source trail. The editor's own example: "The tweet is just a way to announce the CFP, but the real link is the CFP".
 
 ### After the sections

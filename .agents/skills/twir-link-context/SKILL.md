@@ -30,7 +30,7 @@ A draft often mixes four kinds of items:
 | Pre-filtered | `- 🚧 <emoji> [...]` on a single line, with no 🤖 sub-items, often ending with ` \- 🤖 …` context | Pre-contextualize it: the feed was already pre-filtered (see below) |
 | Raw | URLs, hints, notes | Pre-contextualize it |
 
-**Pre-filtered items come from `twir-curation-feed`**, which turns a feed (an Inoreader or RSS tag, a batch of releases) into one 🚧 line per item. This skill runs on that pre-filtered list, to qualify each kept link in depth. Use the line's title as a starting point, move its inline ` \- 🤖 …` context into the sub-items (the reason of a line ending with ✂️ cut marks goes into the verdict, with its marks, a ` ℹ️ 𝕏 [tweet](…)` or ` ℹ️ 🦋 [post](…)` source trail into ℹ️), and remove it from the top line.
+**Pre-filtered items come from `twir-curation-feed`**, which turns a feed (an Inoreader or RSS tag, a batch of releases) into one 🚧 line per item. This skill runs on that pre-filtered list, to qualify each kept link in depth. Use the line's title as a starting point, move its inline ` \- 🤖 …` context into the sub-items (a ` \- 🤖 🤔` reason and its ✂️ cut marks go into the verdict, a ` ℹ️ 𝕏 [tweet](…)` or ` ℹ️ 🦋 [post](…)` source trail into ℹ️), and remove it from the top line.
 
 Output only the items you prepared, grouped by section: the others stay in the Doc as they are. A raw link already covered by one of the other items isn't drafted again (see "Grouping and deduplication"). When it adds a source to a 🚧 item, suggest adding it to that item's ℹ️ line.
 
