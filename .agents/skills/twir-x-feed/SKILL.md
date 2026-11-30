@@ -33,12 +33,13 @@ window.__collect = () => {
     if (window.__twir.has(statusLink)) continue;
     const texts = [...a.querySelectorAll('[data-testid="tweetText"]')].map(e => e.innerText);
     const user = a.querySelector('[data-testid="User-Name"]')?.innerText.replace(/\n/g,' ') || '';
-    const social = a.querySelector('[data-testid="socialContext"]')?.innerText || '';
+    // "<name> reposted": the reposter, never the author
+    const repostedBy = a.querySelector('[data-testid="socialContext"]')?.innerText || '';
     const links = [...a.querySelectorAll('a[href^="https://t.co"]')].map(l => (l.innerText||'').trim()).filter(Boolean);
     const card = a.querySelector('[data-testid="card.wrapper"]')?.innerText.replace(/\n/g,' | ') || '';
     const media = a.querySelectorAll('[data-testid="tweetPhoto"], video').length;
     const stats = a.querySelector('[role="group"]')?.getAttribute('aria-label') || '';
-    window.__twir.set(statusLink, {t: timeEl.getAttribute('datetime'), status: statusLink, user, social, text: texts.join('\n>> QUOTE: '), links, card, media, stats});
+    window.__twir.set(statusLink, {t: timeEl.getAttribute('datetime'), status: statusLink, user, repostedBy, text: texts.join('\n>> QUOTE: '), links, card, media, stats});
   }
 };
 window.__steps = window.__steps || 0;
@@ -80,12 +81,18 @@ curl -s https://api.fxtwitter.com/i/status/<id> > fx/<id>.json
 The text is in `.tweet.raw_text.text`, the expanded URLs in `.tweet.raw_text.facets[] | select(.type=="url") | .replacement`, and the quoted post in `.tweet.quote`. A one-line digest per post makes triage fast:
 
 ```bash
-jq -r '.tweet // empty | "#### \(.created_at[4:16]) @\(.author.screen_name) id:\(.id) ♥\(.likes) RT\(.retweets) media:\((.media.all // [])|length)\n\(.raw_text.text // .text)\(if .quote then "\n  >> QUOTE @\(.quote.author.screen_name): \(.quote.raw_text.text // .quote.text)" else "" end)\(if .raw_text.facets then "\n  URLs: " + ([.raw_text.facets[]? | select(.type=="url") | .replacement] | join(" ")) else "" end)"' fx/*.json
+jq -r '.tweet // empty | "#### \(.created_at[4:16]) @\(.author.screen_name) (\(.author.name)) id:\(.id) ♥\(.likes) RT\(.retweets) media:\((.media.all // [])|length)\n\(.raw_text.text // .text)\(if .quote then "\n  >> QUOTE @\(.quote.author.screen_name): \(.quote.raw_text.text // .quote.text)" else "" end)\(if .raw_text.facets then "\n  URLs: " + ([.raw_text.facets[]? | select(.type=="url") | .replacement] | join(" ")) else "" end)"' fx/*.json
 ```
 
 - **fxtwitter sometimes returns an HTML error page** instead of JSON: on #308, one post out of 196 failed twice. Put it in the list of links not checked (see `twir-curation-feed`).
 - **Resolve short links** (goo.gle and others) to their final URL: `curl -sIL -o /dev/null -w '%{url_effective}' <url>`.
 - **Read the linked pages too**: the post is often only the announcement of a better link (see "Better links" in `twir-curation-feed`).
+
+## Name the real author
+
+**Rule: a repost doesn't make someone the author of a post.** The author is fxtwitter's `.tweet.author`: `screen_name` (the handle) and `name` (the display name). Never take it from the timeline's "<name> reposted" line (`repostedBy` in the collector), nor from a quoted post, a reply or a mention. On #308, a meme by Evan Bacon was first credited to Charlie Cheever, who had reposted it.
+
+**Use the person's usual full name in titles**, or the project's name. The display name isn't always one ("Haz", "Marc", "Janic"): write Diego Haz, Marc Rousavy, Janic Duplessis. Never guess from the handle: on #308, "kzzzf" was first written for Krzysztof Magiera. When unsure, check the profile: `curl -s https://api.fxtwitter.com/<handle>` returns `.user.name`, `.user.description` and `.user.website`. It sometimes returns an error without `user`: retry once. If it's still unclear, use the handle.
 
 ## Memes for the Fun section
 
