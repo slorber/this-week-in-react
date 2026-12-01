@@ -23,11 +23,13 @@ This repo is public. **Never commit sponsor stats**: no clicks, rates, rankings 
 
 ## Privacy
 
-Subscriber addresses are personal data. They pass through the agent's context when listing clickers. **Never repeat them in chat, write them to a file, commit them or publish them.** The script prints counts only. Report counts, never names or addresses.
+Subscriber addresses are personal data. They pass through the agent's context when listing clickers. **Never repeat them in chat, copy them to another file, commit them or publish them.** The script prints counts only. Report counts, never names or addresses.
+
+Like every tool result, the Kit results are saved in the session transcript on the editor's machine (`~/.claude/projects/`), which is where the script reads them. Treat that file as sensitive: never share or upload it. Claude Code deletes old transcripts after a while (the `cleanupPeriodDays` setting). To remove them sooner, delete the session.
 
 ## How to run it
 
-Claude Code only: the script reads the Kit results from this session's transcript (found with `CLAUDE_CODE_SESSION_ID`), so no address is retyped or saved. Run every Kit call in the main session, not in a subagent.
+Claude Code only: the script reads the Kit results from this session's transcript (found with `CLAUDE_CODE_SESSION_ID`), so no address is retyped or copied. Run every Kit call in the main session, not in a subagent.
 
 1. **Find the broadcast**: `list_broadcasts` with `status: completed`. The subject starts with `⚛️ This Week In React #<n>`.
 2. **Get the links**: `get_link_clicks_for_a_broadcast` with the broadcast id and `per_page: 100`. Follow `end_cursor` while `has_next_page` is true.
@@ -37,12 +39,12 @@ Claude Code only: the script reads the Kit results from this session's transcrip
    node .agents/skills/twir-sponsor-stats/scripts/sponsor-clicks.mjs 306
    ```
 
-   It prints the `all` filter to use for each ad that has no clicker list yet.
+   It prints the `all` filter to use for each ad that has no clicker list yet. It picks the broadcast whose links match the most ads. When several match as well, for example after checking two issues with the same sponsor, pass `--broadcast <id>`.
 4. **List the clickers of each ad**: `filter_subscribers` with exactly the `all` the script printed, `per_page: 100`, `sort_field: id`, `sort_order: asc`, and `include_total_count: true` on the first page. Follow `end_cursor` until `has_next_page` is false. Add no other condition: a reader who unsubscribed since still clicked, and the script ignores queries with extra conditions.
 5. **Run the script again.** It exits with 0 once every ad is complete and prints the table (made-up values):
 
    ```
-   #400, Kit broadcast 12345678, webmail share of the list: 81.5%
+   #400, Kit broadcast 12345678, webmail share of the list: 81.4%
 
    | Placement | Ad | Kit clickers | Webmail clickers | Webmail % | Estimated real clicks |
    | --- | --- | ---: | ---: | ---: | ---: |
@@ -67,9 +69,10 @@ The script uses a fixed webmail share (`DEFAULT_WEBMAIL_SHARE`), because measuri
 
 | Date | Measured on | Webmail share |
 | --- | --- | ---: |
-| 2026-04 | Active subscribers (CSV export) | 81.2% |
-| 2026-12-01 | #306 recipients | **81.5%** (used) |
-| 2026-12-01 | Active subscribers | 81.4% |
+| 2026-04 | Active subscribers (CSV export, older domain list) | 81.2% |
+| 2026-12-01 | #306 recipients | 81.4% |
+| 2026-12-01 | #307 recipients | 81.4% |
+| 2026-12-01 | Active subscribers | **81.4%** (used) |
 
 Measure it again about once a year: export the active subscribers from Kit as CSV, then run the script on it (pass `--share` to try a value without changing the default):
 

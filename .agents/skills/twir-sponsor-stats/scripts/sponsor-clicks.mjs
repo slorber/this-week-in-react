@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Estimates the real unique clicks of each sponsored link of a TWIR issue, from the Kit
 // connector results already in this Claude Code session's transcript.
-// Usage: node sponsor-clicks.mjs <issue> [--transcript <file.jsonl>] [--share 0.815]
+// Usage: node sponsor-clicks.mjs <issue> [--broadcast <id>] [--transcript <file.jsonl>] [--share 0.814]
 //        node sponsor-clicks.mjs share <kit-export.csv>
 // Prints counts only, never email addresses. See ../SKILL.md.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
@@ -10,63 +10,71 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Webmail share of the recipients, measured with WEBMAIL_REGEX (see "The webmail share" in SKILL.md)
-const DEFAULT_WEBMAIL_SHARE = 0.815;
+const DEFAULT_WEBMAIL_SHARE = 0.814;
+// The provider name must be the whole domain, so company subdomains like mail.acme.com don't match
 const WEBMAIL_REGEX =
-  /@(gmail|googlemail|hotmail|outlook|live|msn|yahoo(\.co)?|ymail|icloud|me|mac|proton|protonmail|pm|qq|163|126|aol|gmx|web|mail|yandex|zoho|fastmail|hey)\.[a-z.]+$/i;
+  /@(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|proton|protonmail|pm|qq|163|126|aol|gmx|web|mail|yandex|zoho|fastmail|hey)\.([a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/i;
 
 const isWebmail = (email) => WEBMAIL_REGEX.test(email.trim());
-
-function parseArgs(argv) {
-  const args = { positional: [] };
-  for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--transcript") args.transcript = argv[++i];
-    else if (argv[i] === "--share") args.share = Number(argv[++i]);
-    else args.positional.push(argv[i]);
-  }
-  return args;
-}
 
 function fail(message) {
   console.error(message);
   process.exit(2);
 }
 
+function parseArgs(argv) {
+  const args = { positional: [] };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--transcript") args.transcript = argv[++i];
+    else if (argv[i] === "--share") args.share = Number(argv[++i]);
+    else if (argv[i] === "--broadcast") args.broadcast = Number(argv[++i]);
+    else args.positional.push(argv[i]);
+  }
+  if (args.share !== undefined && !(Number.isFinite(args.share) && args.share > 0 && args.share <= 1))
+    fail("--share must be a number greater than 0 and at most 1, like 0.814");
+  if (args.broadcast !== undefined && !Number.isInteger(args.broadcast))
+    fail("--broadcast must be a Kit broadcast id");
+  return args;
+}
+
 // ---------- share <export.csv> ----------
 
-function parseCsvLine(line) {
-  const cells = [];
+// RFC 4180: a quoted field can hold commas, quotes and line breaks
+function parseCsv(text) {
+  const records = [];
+  let record = [];
   let cell = "";
   let quoted = false;
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i];
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
     if (quoted) {
-      if (c === '"' && line[i + 1] === '"') (cell += '"'), i++;
+      if (c === '"' && text[i + 1] === '"') (cell += '"'), i++;
       else if (c === '"') quoted = false;
       else cell += c;
     } else if (c === '"') quoted = true;
-    else if (c === ",") cells.push(cell), (cell = "");
-    else cell += c;
+    else if (c === ",") record.push(cell), (cell = "");
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      record.push(cell), records.push(record), (record = []), (cell = "");
+    } else cell += c;
   }
-  cells.push(cell);
-  return cells;
+  if (cell || record.length) record.push(cell), records.push(record);
+  return records.filter((r) => r.some(Boolean));
 }
 
 function computeShare(csvPath) {
-  const lines = readFileSync(csvPath, "utf8").split(/\r?\n/).filter(Boolean);
-  const header = parseCsvLine(lines[0]).map((h) => h.toLowerCase());
-  const col = header.findIndex((h) => h.includes("email"));
+  const [header, ...rows] = parseCsv(readFileSync(csvPath, "utf8"));
+  const col = header.findIndex((h) => h.toLowerCase().includes("email"));
   if (col === -1) fail(`No email column in ${csvPath}: ${header.join(", ")}`);
   let total = 0;
   let webmail = 0;
-  for (const line of lines.slice(1)) {
-    const email = parseCsvLine(line)[col];
+  for (const row of rows) {
+    const email = row[col];
     if (!email) continue;
     total++;
     if (isWebmail(email)) webmail++;
   }
-  console.log(
-    `${total} subscribers, ${webmail} on webmail: share = ${(webmail / total).toFixed(3)}`,
-  );
+  console.log(`${total} subscribers, ${webmail} on webmail: share = ${(webmail / total).toFixed(3)}`);
 }
 
 // ---------- Issue MDX: the sponsored placements ----------
@@ -140,10 +148,27 @@ function resultText(content) {
   return "";
 }
 
+const onlyKeys = (object, keys) => Object.keys(object ?? {}).every((key) => keys.includes(key));
+
+// The URL ids of a plain "clicked one of these URLs" query, or null for any other query,
+// since extra conditions or scopes would change who is listed
+function plainClickQueryIds(input) {
+  const conditions = input?.all ?? [];
+  if (conditions.length !== 1) return null;
+  const [clicks] = conditions;
+  if (clicks.type !== "clicks" || !onlyKeys(clicks, ["type", "any"])) return null;
+  const scopes = clicks.any ?? [];
+  const plain = scopes.every(
+    (scope) => scope.type === "urls" && onlyKeys(scope, ["type", "ids"]) && scope.ids?.length,
+  );
+  if (!scopes.length || !plain) return null;
+  return [...new Set(scopes.flatMap((scope) => scope.ids))].sort();
+}
+
 function readKitResults(transcript) {
   const calls = new Map();
-  const linkClicks = [];
-  const filters = [];
+  const broadcasts = new Map();
+  const queries = new Map();
   for (const line of readFileSync(transcript, "utf8").split("\n")) {
     if (!line) continue;
     let entry;
@@ -165,40 +190,65 @@ function readKitResults(transcript) {
       } catch {
         continue;
       }
-      if (call.name.endsWith("get_link_clicks_for_a_broadcast") && data.broadcast?.clicks)
-        linkClicks.push({ broadcastId: data.broadcast.id, clicks: data.broadcast.clicks });
+      if (call.name.endsWith("get_link_clicks_for_a_broadcast") && data.broadcast?.clicks) {
+        // Pages of one broadcast are merged, later results replacing earlier counts
+        const broadcast = broadcasts.get(data.broadcast.id) ?? { links: new Map(), lastPage: false };
+        for (const link of data.broadcast.clicks) broadcast.links.set(link.id, link);
+        if (data.pagination?.has_next_page === false) broadcast.lastPage = true;
+        broadcasts.set(data.broadcast.id, broadcast);
+      }
       if (call.name.endsWith("filter_subscribers") && Array.isArray(data.subscribers)) {
-        const conditions = call.input?.all ?? [];
-        const clicks = conditions.filter((c) => c.type === "clicks");
-        // Only plain "clicked these URLs" queries: other conditions would change the count
-        if (clicks.length !== 1 || conditions.length !== 1) continue;
-        const ids = (clicks[0].any ?? [])
-          .filter((scope) => scope.type === "urls")
-          .flatMap((scope) => scope.ids ?? []);
-        if (!ids.length || clicks[0].after || clicks[0].before) continue;
-        filters.push({
-          ids: [...new Set(ids)].sort(),
-          emails: data.subscribers.map((s) => s.email_address.toLowerCase()),
-          totalCount: data.pagination?.total_count,
-          lastPage: data.pagination?.has_next_page === false,
-        });
+        const ids = plainClickQueryIds(call.input);
+        if (!ids) continue;
+        const key = ids.join(",");
+        const query = queries.get(key) ?? { ids, emails: new Set(), totalCount: 0, lastPage: false };
+        for (const s of data.subscribers) query.emails.add(s.email_address.trim().toLowerCase());
+        query.totalCount = Math.max(query.totalCount, data.pagination?.total_count ?? 0);
+        if (data.pagination?.has_next_page === false) query.lastPage = true;
+        queries.set(key, query);
       }
     }
   }
-  return { linkClicks, filters };
+  return { broadcasts, queries: [...queries.values()] };
 }
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, "");
 const normalizeUrl = (url) => url.replace(/&amp;/g, "&").trim();
 const withoutQuery = (url) => normalizeUrl(url).replace(/[?#].*$/, "");
 
-function matchKitLinks(ad, clicks) {
+function matchKitLinks(ad, links) {
   return ad.urls.flatMap((url) => {
-    const exact = clicks.filter((c) => normalizeUrl(c.url) === normalizeUrl(url));
+    const exact = links.filter((l) => normalizeUrl(l.url) === normalizeUrl(url));
     if (exact.length) return exact;
-    const loose = clicks.filter((c) => withoutQuery(c.url) === withoutQuery(url));
+    const loose = links.filter((l) => withoutQuery(l.url) === withoutQuery(url));
     return loose.length === 1 ? loose : [];
   });
+}
+
+// The broadcast whose links match the most of the issue's ads. A sponsor URL can run in
+// several issues, so a tie is an error: pass --broadcast.
+function pickBroadcast(issue, ads, broadcasts, explicitId) {
+  if (explicitId !== undefined) {
+    if (!broadcasts.has(explicitId))
+      fail(`No get_link_clicks_for_a_broadcast result for broadcast ${explicitId} in this session yet.`);
+    return [explicitId, broadcasts.get(explicitId)];
+  }
+  const scored = [...broadcasts].map(([id, b]) => {
+    const links = [...b.links.values()];
+    return { id, b, matched: ads.filter((ad) => matchKitLinks(ad, links).length).length };
+  });
+  const best = Math.max(0, ...scored.map((s) => s.matched));
+  const top = scored.filter((s) => s.matched === best);
+  if (!best) {
+    console.log(
+      `No get_link_clicks_for_a_broadcast result matching #${issue}'s sponsor URLs in this session yet.\n` +
+        `Call it on #${issue}'s broadcast (per_page 100), then run this script again.`,
+    );
+    process.exit(1);
+  }
+  if (top.length > 1)
+    fail(`Several broadcasts match #${issue}'s sponsor URLs (${top.map((s) => s.id).join(", ")}): pass --broadcast <id>.`);
+  return [top[0].id, top[0].b];
 }
 
 // ---------- Report ----------
@@ -207,45 +257,37 @@ function report(issue, args) {
   const share = args.share ?? DEFAULT_WEBMAIL_SHARE;
   const ads = readAds(issue);
   if (!ads.length) fail(`No 💸 sponsor block or link found in #${issue}`);
-  const transcript = findTranscript(args.transcript);
-  const { linkClicks, filters } = readKitResults(transcript);
-
-  const allAdUrls = ads.flatMap((ad) => ad.urls);
-  const broadcast = linkClicks
-    .filter((r) => r.clicks.some((c) => allAdUrls.some((u) => normalizeUrl(c.url) === normalizeUrl(u))))
-    .at(-1);
-  if (!broadcast) {
-    console.log(
-      `No get_link_clicks_for_a_broadcast result matching #${issue}'s sponsor URLs in this session yet.\n` +
-        `Call it on #${issue}'s broadcast (per_page 100), then run this script again.`,
-    );
+  const { broadcasts, queries } = readKitResults(findTranscript(args.transcript));
+  const [broadcastId, broadcast] = pickBroadcast(issue, ads, broadcasts, args.broadcast);
+  const links = [...broadcast.links.values()];
+  if (!broadcast.lastPage) {
+    console.log(`Broadcast ${broadcastId} has more link pages: follow end_cursor in get_link_clicks_for_a_broadcast, then run this script again.`);
     process.exit(1);
   }
 
-  console.log(`#${issue}, Kit broadcast ${broadcast.broadcastId}, webmail share of the list: ${(share * 100).toFixed(1)}%\n`);
+  console.log(`#${issue}, Kit broadcast ${broadcastId}, webmail share of the list: ${(share * 100).toFixed(1)}%\n`);
   console.log("| Placement | Ad | Kit clickers | Webmail clickers | Webmail % | Estimated real clicks |");
   console.log("| --- | --- | ---: | ---: | ---: | ---: |");
   const todo = [];
   for (const ad of ads) {
-    const links = matchKitLinks(ad, broadcast.clicks);
-    const ids = [...new Set(links.map((l) => l.id))].sort();
-    const kitMax = Math.max(0, ...links.map((l) => l.unique_clicks));
+    const adLinks = matchKitLinks(ad, links);
+    const ids = [...new Set(adLinks.map((l) => l.id))].sort();
+    const kitMax = Math.max(0, ...adLinks.map((l) => l.unique_clicks));
     const label = `${ad.name.length > 40 ? `${ad.name.slice(0, 39)}…` : ad.name} (${host(ad.urls[0])})`;
     if (!ids.length) {
       console.log(`| ${ad.placement} | ${label} | not found in Kit's links | | | |`);
       continue;
     }
-    const groups = filters.filter((f) => f.ids.every((id) => ids.includes(id)));
-    const covered = new Set(groups.flatMap((g) => g.ids));
-    const emails = new Set(groups.flatMap((g) => g.emails));
-    const totalCount = Math.max(0, ...groups.map((g) => g.totalCount ?? 0));
+    const used = queries.filter((q) => q.ids.every((id) => ids.includes(id)));
+    const covered = new Set(used.flatMap((q) => q.ids));
+    const emails = new Set(used.flatMap((q) => [...q.emails]));
     const complete =
+      used.length > 0 &&
       ids.every((id) => covered.has(id)) &&
-      groups.some((g) => g.lastPage) &&
-      emails.size >= totalCount &&
+      used.every((q) => q.lastPage && q.emails.size >= q.totalCount) &&
       emails.size >= kitMax;
     if (!complete) {
-      todo.push({ ad, ids, have: emails.size, kitMax });
+      todo.push({ ad, ids });
       console.log(`| ${ad.placement} | ${label} | ${kitMax} | incomplete (${emails.size} listed) | | |`);
       continue;
     }
@@ -270,5 +312,5 @@ if (args.positional[0] === "share") {
 } else if (/^\d+$/.test(args.positional[0] ?? "")) {
   report(Number(args.positional[0]), args);
 } else {
-  fail("Usage: node sponsor-clicks.mjs <issue> [--transcript <file.jsonl>] [--share 0.815]");
+  fail("Usage: node sponsor-clicks.mjs <issue> [--broadcast <id>] [--transcript <file.jsonl>] [--share 0.814]");
 }
