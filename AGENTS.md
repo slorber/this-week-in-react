@@ -14,7 +14,7 @@ This repo is the Docusaurus website, and its main content is the weekly newslett
 
 1. A skeleton `website/newsletter/<n>/index.mdx` is created from `website/newsletter/_template/`, with `unlisted: true` and the sponsors filled in.
 2. Curation starts on Monday. Links are sourced from X, RSS feeds and organic sources, collected in a shared Google Doc, then filtered, formatted and commented.
-3. Agents help in chat: reading and summarizing links, pre-contextualizing raw links with 🤖 sub-items, preformatting sections, reviewing drafts.
+3. Agents help in chat: reading and summarizing links, pre-filtering and pre-qualifying feeds (RSS tags, the X feed, batches of releases) before a human review pass, pre-contextualizing the remaining or raw links with 🤖 sub-items, preformatting sections, reviewing drafts.
 4. The approved draft is exported from Google Docs to Markdown and converted to MDX. Images are added, the build is checked, the changes are committed to the issue's pull request (rule 6).
 5. The issue is published on Wednesday (on Tuesday from 2027): the editor merges the issue's pull request and removes `unlisted: true`, Vercel deploys, the email goes out with Kit (about 17:00 UTC), and the announcement tweet is posted.
 
@@ -42,6 +42,9 @@ Detailed instructions live in [Agent Skills](https://agentskills.io) under `.age
 | [`twir-writing-style`](.agents/skills/twir-writing-style/SKILL.md) | draft, rewrite or review any TWIR text: item lines, comments, headlines, intro, issue title |
 | [`twir-reading-links`](.agents/skills/twir-reading-links/SKILL.md) | need the content of any link: articles, client-side rendered pages, X and Bluesky posts, threads, replies, GitHub, videos |
 | [`twir-curation-workflow`](.agents/skills/twir-curation-workflow/SKILL.md) | summarize a link, preformat a section, review a draft, go from an approved draft to publication |
+| [`twir-curation-feed`](.agents/skills/twir-curation-feed/SKILL.md) | process, read or triage a feed for an issue, whatever its source (an Inoreader or RSS tag, the X feed, a batch of releases, a long list of links): pre-filter and pre-qualify it into one 🚧 line per item, for a human review pass |
+| [`twir-inoreader`](.agents/skills/twir-inoreader/SKILL.md) | fetch or read an Inoreader tag stream (like 📦 Releases): JSON endpoint, item count, item fields |
+| [`twir-x-feed`](.agents/skills/twir-x-feed/SKILL.md) | collect the posts of the editor's X feed for an issue: scroll it in a logged-in browser, export the post IDs, read each post |
 | [`twir-link-context`](.agents/skills/twir-link-context/SKILL.md) | turn raw or messy links into grouped, deduplicated draft items with 🤖 context sub-items for the editors |
 | [`twir-email-size`](.agents/skills/twir-email-size/SKILL.md) | review or preformat anything for an issue (proactively), or get asked about Gmail clipping or the link budget |
 | [`twir-issue-file`](.agents/skills/twir-issue-file/SKILL.md) | edit an issue's MDX, add authors, build, commit, publish, debug a deploy |

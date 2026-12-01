@@ -23,13 +23,16 @@ node .agents/skills/twir-link-context/scripts/doc-to-markdown.mjs <read_doc resu
 
 ### Partially handled drafts
 
-A draft often mixes three kinds of items:
+A draft often mixes four kinds of items:
 
 | Item | How to recognize it | What to do |
 | --- | --- | --- |
 | Ready to publish | A written item without `🚧` | Leave it untouched |
 | Waiting for review | `- 🚧 <emoji> [...]`, with 🤖 sub-items | Leave it as it is: an agent already prepared it. Redo it only when asked |
+| Pre-qualified | `- 🚧 <emoji> [...]` on a single line, with no 🤖 sub-items, often ending with ` \- 🤖 …` context | Pre-contextualize it: the feed was already pre-filtered, and a human kept it (see below) |
 | Raw | URLs, hints, notes | Pre-contextualize it |
+
+**Pre-qualified items come from `twir-curation-feed`**, which pre-filters a feed (an Inoreader or RSS tag, the X feed, a batch of releases) into one 🚧 line per item, with basic qualification context. A human reviews that list and drops the lines they don't want. This skill then runs on the remaining links, to qualify each one in depth. Use the line's title as a starting point, move its inline ` \- 🤖 …` context into the sub-items (a ` \- 🤖 🤔` reason and its ✂️ cut marks go into the verdict, a ` ℹ️ 𝕏 [tweet](…)` or ` ℹ️ 🦋 [post](…)` source trail into ℹ️), and remove it from the top line.
 
 Output only the items you prepared, grouped by section: the others stay in the Doc as they are. A raw link already covered by one of the other items isn't drafted again (see "Grouping and deduplication"). When it adds a source to a 🚧 item, suggest adding it to that item's ℹ️ line.
 
