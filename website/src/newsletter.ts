@@ -36,8 +36,8 @@ export type NewsletterFuture = {
 const all: NewsletterSegment & NewsletterFuture = {
   name: "All",
   subscribersCount: 39697,
-  openRate: 55,
-  clickRate: 11,
+  openRate: 51,
+  clickRate: 9,
 
   // TODO improve this!
   nextMainSlot: {
