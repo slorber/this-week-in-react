@@ -27,21 +27,25 @@ Subscriber addresses are personal data. With the connector, they pass through th
 
 Like every tool result, the Kit connector results are saved in the session transcript on the editor's machine (`~/.claude/projects/`), which is where the script reads them. Treat that file as sensitive: never share or upload it. Claude Code deletes old transcripts after a while (the `cleanupPeriodDays` setting). To remove them sooner, delete the session.
 
-## With a Kit API key (fastest)
+## Choosing the path
 
-When the editor has a Kit v4 API key in a `KIT_API_KEY` environment variable, one command does everything: it finds the broadcast, lists the clickers of every ad through the API and prints the table. No address reaches the chat, and it works whatever the number of clickers.
+1. **Kit API key (preferred).** Check for it without printing it: `[ -n "$KIT_API_KEY" ]`. If it's set, use it (next section).
+2. **No key, or the API refuses it:** don't fall back silently. Suggest adding a key, and say what the connector costs instead: about 10 calls per 1,000 clickers, with every clicker's address passing through the chat. Use the connector only once the editor confirms.
+3. **No key and no Kit connector** (no Kit tools in the session, or the connector isn't signed in): stop, and suggest adding an API key or connecting the Kit connector.
+
+To add a key: create a Kit v4 API key in Kit's developer settings, add `export KIT_API_KEY="…"` to the shell config, then start a new session. **The key is personal**: it lives in the editor's shell config, never in the repo or the chat.
+
+## With a Kit API key
+
+One command does everything: it finds the broadcast, lists the clickers of every ad through the API and prints the table. No address reaches the chat, and it works whatever the number of clickers.
 
 ```bash
 node .agents/skills/twir-sponsor-stats/scripts/sponsor-clicks.mjs 306 --api
 ```
 
-- **Check for the key first** (`[ -n "$KIT_API_KEY" ]`), without printing it. If it's missing, use the connector below.
-- **The key is personal**: it lives in the editor's shell config, never in the repo or the chat.
-- **Behind the Claude Code sandbox**, Node's `fetch` ignores the proxy: add `NODE_USE_ENV_PROXY=1` and allow `api.kit.com`.
+**Behind the Claude Code sandbox**, Node's `fetch` ignores the proxy: add `NODE_USE_ENV_PROXY=1` and allow `api.kit.com`.
 
-Without a key, if the link clicks show an ad with more than about 500 clickers (usually a scanner wave), say that listing it through the connector takes about 10 calls per 1,000 clickers, and suggest setting up a key.
-
-## With the Kit connector
+## With the Kit connector (fallback)
 
 Claude Code only: the script reads the Kit results from this session's transcript (found with `CLAUDE_CODE_SESSION_ID`), so no address is retyped or copied. Run every Kit call in the main session, not in a subagent.
 
