@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Estimates the real unique clicks of each sponsored link of a TWIR issue, from the Kit
-// connector results already in this Claude Code session's transcript.
-// Usage: node sponsor-clicks.mjs <issue> [--broadcast <id>] [--transcript <file.jsonl>] [--share 0.814]
+// connector results already in this Claude Code session's transcript, or from the Kit API
+// with --api and a KIT_API_KEY environment variable.
+// Usage: node sponsor-clicks.mjs <issue> [--api] [--broadcast <id>] [--transcript <file.jsonl>] [--share 0.814]
 //        node sponsor-clicks.mjs share <kit-export.csv>
 // Prints counts only, never email addresses. See ../SKILL.md.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
@@ -28,6 +29,7 @@ function parseArgs(argv) {
     if (argv[i] === "--transcript") args.transcript = argv[++i];
     else if (argv[i] === "--share") args.share = Number(argv[++i]);
     else if (argv[i] === "--broadcast") args.broadcast = Number(argv[++i]);
+    else if (argv[i] === "--api") args.api = true;
     else args.positional.push(argv[i]);
   }
   if (args.share !== undefined && !(Number.isFinite(args.share) && args.share > 0 && args.share <= 1))
@@ -251,19 +253,99 @@ function pickBroadcast(issue, ads, broadcasts, explicitId) {
   return [top[0].id, top[0].b];
 }
 
-// ---------- Report ----------
+// ---------- Kit API (--api) ----------
 
-function report(issue, args) {
-  const share = args.share ?? DEFAULT_WEBMAIL_SHARE;
-  const ads = readAds(issue);
-  if (!ads.length) fail(`No 💸 sponsor block or link found in #${issue}`);
+async function kitApi(path, body) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(`https://api.kit.com/v4${path}`, {
+      method: body ? "POST" : "GET",
+      headers: {
+        "X-Kit-Api-Key": process.env.KIT_API_KEY,
+        Accept: "application/json",
+        ...(body && { "Content-Type": "application/json" }),
+      },
+      body: body && JSON.stringify(body),
+    }).catch((error) => ({ ok: false, status: error.cause?.code ?? error.message }));
+    if (res.ok) return res.json();
+    // Rate limits and network hiccups: retry with a growing delay
+    if (attempt >= 5 || res.status === 401 || res.status === 404)
+      fail(`Kit API ${path}: ${res.status}${res.status === 401 ? " (check KIT_API_KEY)" : ""}`);
+    await new Promise((done) => setTimeout(done, 3000 * attempt));
+  }
+}
+
+async function apiBroadcastId(issue, explicitId) {
+  if (explicitId !== undefined) return explicitId;
+  const subject = new RegExp(`This Week In React #${issue}(?!\\d)`);
+  let after;
+  do {
+    const data = await kitApi(`/broadcasts?status=completed&per_page=20${after ? `&after=${after}` : ""}`);
+    const match = data.broadcasts.find((b) => subject.test(b.subject));
+    if (match) return match.id;
+    after = data.pagination.has_next_page ? data.pagination.end_cursor : null;
+  } while (after);
+  fail(`No sent Kit broadcast with "This Week In React #${issue}" in its subject: pass --broadcast <id>.`);
+}
+
+async function apiLinks(broadcastId) {
+  const links = [];
+  let after;
+  do {
+    const data = await kitApi(`/broadcasts/${broadcastId}/clicks?per_page=100${after ? `&after=${after}` : ""}`);
+    links.push(...data.broadcast.clicks);
+    after = data.pagination.has_next_page ? data.pagination.end_cursor : null;
+  } while (after);
+  return links;
+}
+
+async function apiClickQuery(ids) {
+  const emails = new Set();
+  let after;
+  do {
+    const data = await kitApi("/subscribers/filter", {
+      all: [{ type: "clicks", any: [{ type: "urls", ids }] }],
+      per_page: 1000,
+      sort_field: "id",
+      sort_order: "asc",
+      ...(after && { after }),
+    });
+    for (const s of data.subscribers) emails.add(s.email_address.trim().toLowerCase());
+    after = data.pagination.has_next_page ? data.pagination.end_cursor : null;
+  } while (after);
+  return { ids, emails, totalCount: emails.size, lastPage: true };
+}
+
+async function fromApi(issue, ads, explicitId) {
+  if (!process.env.KIT_API_KEY) fail("--api needs a KIT_API_KEY environment variable (a Kit v4 API key).");
+  const broadcastId = await apiBroadcastId(issue, explicitId);
+  const links = await apiLinks(broadcastId);
+  const queries = [];
+  for (const ad of ads) {
+    const ids = [...new Set(matchKitLinks(ad, links).map((l) => l.id))].sort();
+    if (ids.length) queries.push(await apiClickQuery(ids));
+  }
+  return { broadcastId, links, queries };
+}
+
+function fromTranscript(issue, ads, args) {
   const { broadcasts, queries } = readKitResults(findTranscript(args.transcript));
   const [broadcastId, broadcast] = pickBroadcast(issue, ads, broadcasts, args.broadcast);
-  const links = [...broadcast.links.values()];
   if (!broadcast.lastPage) {
     console.log(`Broadcast ${broadcastId} has more link pages: follow end_cursor in get_link_clicks_for_a_broadcast, then run this script again.`);
     process.exit(1);
   }
+  return { broadcastId, links: [...broadcast.links.values()], queries };
+}
+
+// ---------- Report ----------
+
+async function report(issue, args) {
+  const share = args.share ?? DEFAULT_WEBMAIL_SHARE;
+  const ads = readAds(issue);
+  if (!ads.length) fail(`No 💸 sponsor block or link found in #${issue}`);
+  const { broadcastId, links, queries } = args.api
+    ? await fromApi(issue, ads, args.broadcast)
+    : fromTranscript(issue, ads, args);
 
   console.log(`#${issue}, Kit broadcast ${broadcastId}, webmail share of the list: ${(share * 100).toFixed(1)}%\n`);
   console.log("| Placement | Ad | Kit clickers | Webmail clickers | Webmail % | Estimated real clicks |");
@@ -310,7 +392,7 @@ if (args.positional[0] === "share") {
   if (!args.positional[1]) fail("Usage: node sponsor-clicks.mjs share <kit-export.csv>");
   computeShare(args.positional[1]);
 } else if (/^\d+$/.test(args.positional[0] ?? "")) {
-  report(Number(args.positional[0]), args);
+  await report(Number(args.positional[0]), args);
 } else {
-  fail("Usage: node sponsor-clicks.mjs <issue> [--broadcast <id>] [--transcript <file.jsonl>] [--share 0.814]");
+  fail("Usage: node sponsor-clicks.mjs <issue> [--api] [--broadcast <id>] [--transcript <file.jsonl>] [--share 0.814]");
 }

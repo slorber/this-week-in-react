@@ -1,6 +1,6 @@
 ---
 name: twir-sponsor-stats
-description: Measure the real clicks of This Week In React (TWIR) sponsored links and sponsor blocks with the Kit connector - list who clicked each 💸 link, keep only webmail clickers to drop security-scanner clicks, and estimate the real unique clicks with the bundled script. Use when asked for sponsor stats, sponsored link clicks, ad performance, a sponsor report, or how well a placement did.
+description: Measure the real clicks of This Week In React (TWIR) sponsored links and sponsor blocks with the Kit connector or an optional Kit API key - list who clicked each 💸 link, keep only webmail clickers to drop security-scanner clicks, and estimate the real unique clicks with the bundled script. Use when asked for sponsor stats, sponsored link clicks, ad performance, a sponsor report, or how well a placement did.
 ---
 
 # TWIR sponsor stats (real clicks from Kit)
@@ -23,11 +23,25 @@ This repo is public. **Never commit sponsor stats**: no clicks, rates, rankings 
 
 ## Privacy
 
-Subscriber addresses are personal data. They pass through the agent's context when listing clickers. **Never repeat them in chat, copy them to another file, commit them or publish them.** The script prints counts only. Report counts, never names or addresses.
+Subscriber addresses are personal data. With the connector, they pass through the agent's context when listing clickers. With an API key, they stay inside the script. **Never repeat them in chat, copy them to another file, commit them or publish them.** The script prints counts only. Report counts, never names or addresses.
 
-Like every tool result, the Kit results are saved in the session transcript on the editor's machine (`~/.claude/projects/`), which is where the script reads them. Treat that file as sensitive: never share or upload it. Claude Code deletes old transcripts after a while (the `cleanupPeriodDays` setting). To remove them sooner, delete the session.
+Like every tool result, the Kit connector results are saved in the session transcript on the editor's machine (`~/.claude/projects/`), which is where the script reads them. Treat that file as sensitive: never share or upload it. Claude Code deletes old transcripts after a while (the `cleanupPeriodDays` setting). To remove them sooner, delete the session.
 
-## How to run it
+## With a Kit API key (fastest)
+
+When the editor has a Kit v4 API key in a `KIT_API_KEY` environment variable, one command does everything: it finds the broadcast, lists the clickers of every ad through the API and prints the table. No address reaches the chat, and it works whatever the number of clickers.
+
+```bash
+node .agents/skills/twir-sponsor-stats/scripts/sponsor-clicks.mjs 306 --api
+```
+
+- **Check for the key first** (`[ -n "$KIT_API_KEY" ]`), without printing it. If it's missing, use the connector below.
+- **The key is personal**: it lives in the editor's shell config, never in the repo or the chat.
+- **Behind the Claude Code sandbox**, Node's `fetch` ignores the proxy: add `NODE_USE_ENV_PROXY=1` and allow `api.kit.com`.
+
+Without a key, if the link clicks show an ad with more than about 500 clickers (usually a scanner wave), say that listing it through the connector takes about 10 calls per 1,000 clickers, and suggest setting up a key.
+
+## With the Kit connector
 
 Claude Code only: the script reads the Kit results from this session's transcript (found with `CLAUDE_CODE_SESSION_ID`), so no address is retyped or copied. Run every Kit call in the main session, not in a subagent.
 
