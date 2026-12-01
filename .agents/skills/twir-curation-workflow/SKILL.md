@@ -42,6 +42,7 @@ Ignore:
 - Missing links or backticks in a pasted item: copying from Google Docs often drops them. Never mention it. Review the item as if they were there, and put them back in the lines you propose.
 - Anything a formatter like Prettier or Oxfmt fixes on its own, like an extra space at the end of a sentence. Never mention it.
 - The 💸 sponsor blocks and links, and the 🤭 Fun section.
+- Short sentences in a row, in the intro or a comment. They're skimmable on purpose: never call them choppy (see "Wording rules" in `twir-writing-style`).
 
 Check:
 
@@ -63,3 +64,4 @@ Only when asked:
 4. Commit and push to the issue's pull request, with the issue number as the commit message (see "Commit and publish" in `twir-issue-file`).
 5. The editor may ask for the announcement tweet: see `twir-announcement-tweet`.
 6. At the very end, once they have reviewed everything, the maintainer publishes the issue by removing `unlisted: true` from the frontmatter. Don't do it yourself unless asked.
+7. Once the issue is published, the editor may ask for the LinkedIn post: see `twir-linkedin-post`.
