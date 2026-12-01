@@ -7,6 +7,8 @@ description: How to read the This Week In React (TWIR) Inoreader feeds - the pub
 
 The editor follows release feeds, blogs and other sources in Inoreader, and files them under tags. This skill explains how to fetch a tag's entries. What to do with them is in `twir-curation-feed`.
 
+**Rule: this skill is self-healing.** When a method below stops working (the stream URL fails, the format changes, `n` no longer reaches the date you need), find a new way to read the feed, without adding API keys or tokens to the repo. Finish the task with it. Then propose in chat to update this skill with the new method, and once approved, apply it in a side session (rule 8 of `AGENTS.md`).
+
 ## Tag streams
 
 | Tag | Stream URL |
