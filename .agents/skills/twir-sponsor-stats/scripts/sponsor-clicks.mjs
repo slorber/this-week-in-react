@@ -12,9 +12,10 @@ import { fileURLToPath } from "node:url";
 
 // Webmail share of the recipients, measured with WEBMAIL_REGEX (see "The webmail share" in SKILL.md)
 const DEFAULT_WEBMAIL_SHARE = 0.814;
-// The provider name must be the whole domain, so company subdomains like mail.acme.com don't match
+// Brand names with any country domain (gmail.com, yahoo.co.uk), and the generic-word ones
+// as exact domains, so company subdomains like mail.acme.com or mail.co.de don't match
 const WEBMAIL_REGEX =
-  /@(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|proton|protonmail|pm|qq|163|126|aol|gmx|web|mail|yandex|zoho|fastmail|hey)\.([a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/i;
+  /@((gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|proton|protonmail|qq|aol|gmx|yandex|zoho|fastmail)\.([a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})|me\.com|mac\.com|pm\.me|web\.de|mail\.com|mail\.ru|hey\.com|163\.com|126\.com)$/i;
 
 const isWebmail = (email) => WEBMAIL_REGEX.test(email.trim());
 
@@ -169,6 +170,7 @@ function plainClickQueryIds(input) {
 
 function readKitResults(transcript) {
   const calls = new Map();
+  const subjects = new Map();
   const broadcasts = new Map();
   const queries = new Map();
   for (const line of readFileSync(transcript, "utf8").split("\n")) {
@@ -192,6 +194,8 @@ function readKitResults(transcript) {
       } catch {
         continue;
       }
+      for (const b of [...(data.broadcasts ?? []), data.broadcast])
+        if (b?.id && typeof b.subject === "string") subjects.set(b.id, b.subject);
       if (call.name.endsWith("get_link_clicks_for_a_broadcast") && data.broadcast?.clicks) {
         // Pages of one broadcast are merged, later results replacing earlier counts
         const broadcast = broadcasts.get(data.broadcast.id) ?? { links: new Map(), lastPage: false };
@@ -211,8 +215,10 @@ function readKitResults(transcript) {
       }
     }
   }
-  return { broadcasts, queries: [...queries.values()] };
+  return { subjects, broadcasts, queries: [...queries.values()] };
 }
+
+const issueSubject = (issue) => new RegExp(`This Week In React #${issue}(?!\\d)`);
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, "");
 const normalizeUrl = (url) => url.replace(/&amp;/g, "&").trim();
@@ -227,30 +233,23 @@ function matchKitLinks(ad, links) {
   });
 }
 
-// The broadcast whose links match the most of the issue's ads. A sponsor URL can run in
-// several issues, so a tie is an error: pass --broadcast.
-function pickBroadcast(issue, ads, broadcasts, explicitId) {
-  if (explicitId !== undefined) {
-    if (!broadcasts.has(explicitId))
-      fail(`No get_link_clicks_for_a_broadcast result for broadcast ${explicitId} in this session yet.`);
-    return [explicitId, broadcasts.get(explicitId)];
+// The issue's broadcast, found by its subject in the list_broadcasts results: a sponsor URL can
+// run in several issues, so matching links alone could pick another issue's email
+function pickBroadcast(issue, subjects, broadcasts, explicitId) {
+  let id = explicitId;
+  if (id === undefined) {
+    const matches = [...subjects].filter(([, subject]) => issueSubject(issue).test(subject));
+    if (!matches.length)
+      fail(`No broadcast with "This Week In React #${issue}" in its subject in this session: run list_broadcasts (step 1) or pass --broadcast <id>.`);
+    if (matches.length > 1)
+      fail(`Several broadcasts are for #${issue} (${matches.map(([b]) => b).join(", ")}): pass --broadcast <id>.`);
+    [[id]] = matches;
   }
-  const scored = [...broadcasts].map(([id, b]) => {
-    const links = [...b.links.values()];
-    return { id, b, matched: ads.filter((ad) => matchKitLinks(ad, links).length).length };
-  });
-  const best = Math.max(0, ...scored.map((s) => s.matched));
-  const top = scored.filter((s) => s.matched === best);
-  if (!best) {
-    console.log(
-      `No get_link_clicks_for_a_broadcast result matching #${issue}'s sponsor URLs in this session yet.\n` +
-        `Call it on #${issue}'s broadcast (per_page 100), then run this script again.`,
-    );
+  if (!broadcasts.has(id)) {
+    console.log(`No get_link_clicks_for_a_broadcast result for #${issue}'s broadcast ${id} yet: call it (per_page 100), then run this script again.`);
     process.exit(1);
   }
-  if (top.length > 1)
-    fail(`Several broadcasts match #${issue}'s sponsor URLs (${top.map((s) => s.id).join(", ")}): pass --broadcast <id>.`);
-  return [top[0].id, top[0].b];
+  return [id, broadcasts.get(id)];
 }
 
 // ---------- Kit API (--api) ----------
@@ -276,11 +275,10 @@ async function kitApi(path, body) {
 
 async function apiBroadcastId(issue, explicitId) {
   if (explicitId !== undefined) return explicitId;
-  const subject = new RegExp(`This Week In React #${issue}(?!\\d)`);
   let after;
   do {
     const data = await kitApi(`/broadcasts?status=completed&per_page=20${after ? `&after=${after}` : ""}`);
-    const match = data.broadcasts.find((b) => subject.test(b.subject));
+    const match = data.broadcasts.find((b) => issueSubject(issue).test(b.subject));
     if (match) return match.id;
     after = data.pagination.has_next_page ? data.pagination.end_cursor : null;
   } while (after);
@@ -328,8 +326,8 @@ async function fromApi(issue, ads, explicitId) {
 }
 
 function fromTranscript(issue, ads, args) {
-  const { broadcasts, queries } = readKitResults(findTranscript(args.transcript));
-  const [broadcastId, broadcast] = pickBroadcast(issue, ads, broadcasts, args.broadcast);
+  const { subjects, broadcasts, queries } = readKitResults(findTranscript(args.transcript));
+  const [broadcastId, broadcast] = pickBroadcast(issue, subjects, broadcasts, args.broadcast);
   if (!broadcast.lastPage) {
     console.log(`Broadcast ${broadcastId} has more link pages: follow end_cursor in get_link_clicks_for_a_broadcast, then run this script again.`);
     process.exit(1);

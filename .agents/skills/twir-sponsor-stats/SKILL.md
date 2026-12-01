@@ -53,7 +53,7 @@ Claude Code only: the script reads the Kit results from this session's transcrip
    node .agents/skills/twir-sponsor-stats/scripts/sponsor-clicks.mjs 306
    ```
 
-   It prints the `all` filter to use for each ad that has no clicker list yet. It picks the broadcast whose links match the most ads. When several match as well, for example after checking two issues with the same sponsor, pass `--broadcast <id>`.
+   It prints the `all` filter to use for each ad that has no clicker list yet. It finds the issue's broadcast by its subject in the `list_broadcasts` result of step 1. If it can't, pass `--broadcast <id>`.
 4. **List the clickers of each ad**: `filter_subscribers` with exactly the `all` the script printed, `per_page: 100`, `sort_field: id`, `sort_order: asc`, and `include_total_count: true` on the first page. Follow `end_cursor` until `has_next_page` is false. Add no other condition: a reader who unsubscribed since still clicked, and the script ignores queries with extra conditions.
 5. **Run the script again.** It exits with 0 once every ad is complete and prints the table (made-up values):
 
