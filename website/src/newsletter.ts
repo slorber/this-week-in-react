@@ -41,11 +41,11 @@ const all: NewsletterSegment & NewsletterFuture = {
 
   // TODO improve this!
   nextMainSlot: {
-    date: "January 2027",
+    date: "February 2027",
     // projectedAudienceSize: 45000,
   },
   nextSecondSlot: {
-    date: "January 2027",
+    date: "February 2027",
     // projectedAudienceSize: 45000,
   },
 };
