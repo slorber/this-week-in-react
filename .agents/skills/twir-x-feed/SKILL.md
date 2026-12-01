@@ -9,6 +9,8 @@ The editor follows the ecosystem on X through a list. This skill collects its po
 
 On #308 (Nov 24 to Nov 30), the feed had 196 posts.
 
+**Rule: this skill is self-healing.** X and fxtwitter change often. When a method below stops working (the selectors find no posts, the export is refused, fxtwitter fails for every post), find a new way to read the feed, within the same limits: the editor's logged-in browser, a human scroll pace. Finish the task with it. Then propose in chat to update this skill with the new method, and once approved, apply it in a side session (rule 8 of `AGENTS.md`).
+
 ## The feed
 
 `https://slo.im/x/feed` redirects to an X search on the editor's list, on the Latest tab, already filtered: at least 10 retweets, links or media, and a few keyword exclusions. Read it back to the previous issue's date (see step 1 of `twir-curation-feed`).

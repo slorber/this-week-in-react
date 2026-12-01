@@ -97,7 +97,7 @@ Follow `twir-writing-style`:
 
 ## Output format
 
-Reply in chat with one heading per section, ⚛️ React, then 📱 React Native, then 🔀 Other, then optionally 🤭 Fun, then the lists of "After the sections". Put each section's items in a Markdown code block, ready to paste into the shared Google Doc. Skip a section with no item.
+Reply in chat with one heading per section, ⚛️ React, then 📱 React Native, then 🔀 Other, then 🤭 Fun, then the lists of "After the sections". Put each section's items in a Markdown code block, ready to paste into the shared Google Doc. Skip a section with no item, except Fun (see "Fun").
 
 - **One item per line.** No nested sub-items, and no blank lines between items.
 - **Every line starts with 🚧**, which marks AI output that still needs review: `- 🚧 <type emoji> [<title>](<url>)`. One space between the emojis, and before the link.
@@ -124,7 +124,7 @@ When an item duplicates or competes with this issue's 💸 content, say so in it
 
 ### Fun
 
-**Optional**: when the list has fun posts (memes, jokes about React or the week's news), add a 🤭 Fun section after Other, with the same line format. Lines linking to X start with 🐦 there too. The editor picks the memes (see `twir-issue-images`).
+**Always output a 🤭 Fun section** after Other, with the fun posts of the list (memes, jokes about React or the week's news), in the same line format. Lines linking to X start with 🐦 there too. When you found none, write "Empty: no fun post found". The editor picks the memes (see `twir-issue-images`).
 
 ### Examples
 
