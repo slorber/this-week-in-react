@@ -29,6 +29,8 @@ Anatomy: `- <emoji> [<title>](<url>)`, optionally followed by ` - <comment>`.
 
 Rule (curator guide): **what's inside the link is objective** (the release highlights, or a formal project description). **What's outside is your subjective comment**, if any.
 
+Rule from the editor: **a title or comment may use info that isn't on the main link itself**, as long as it's accurate and easy for the reader to reach from it, like a release post the main article links to directly. Read that page in full and list it in the ℹ️ sources, as for any source (see `twir-reading-links`). On #308, the Awesome Reveal 1.0 item linked to the author's rewrite story and kept "less than 2 kB core" in its title: that figure is only in the 1.0 release post, which the story links to in its intro.
+
 The ` \- ` separator comes from the Google Docs export and renders exactly like ` - `. Match the surrounding file, and don't churn existing lines just to change it.
 
 ### Titles by item type

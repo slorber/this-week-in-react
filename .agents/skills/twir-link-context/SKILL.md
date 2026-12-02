@@ -102,7 +102,7 @@ Every sub-item is `- 🤖 <type emoji> <text>`, nested under its item, on one li
 | ✍️ | From 2/5, even if the item ends up title-only: it tells the editors what the item is about | A proposed comment |
 | 📝 | When the input had a note or question from the editor | The note, quoted, then the answer |
 | 🔁 | When the repo has past coverage | The issues that covered it, and what that means for this item |
-| ⚠️ | When needed | Couldn't read or only partially read, a claim the sources don't support, vendor-tied, paywalled, only on X, links grouped by the editor with no obvious connection, a 👀 PR that's too early (draft, experiment, hard to understand) |
+| ⚠️ | When needed | Couldn't read or only partially read, a claim the sources don't support (a claim backed by a page one click from the main link is fine: flag it only when that info is hard to reach or inaccurate, see "The list item" in `twir-writing-style`), vendor-tied, paywalled, only on X, links grouped by the editor with no obvious connection, a 👀 PR that's too early (draft, experiment, hard to understand) |
 | ℹ️ | Always, last | Every input URL merged into this item, then the links you found and used (search results, a better main link), each labeled by type, the main link marked, and what was read in full (for a release, name the PRs you read: a release page alone isn't "read in full" when its notes are thin) |
 
 Score scale:
