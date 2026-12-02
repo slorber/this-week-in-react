@@ -95,6 +95,10 @@ See ya! 👋
 - A top-level item that starts with `🚧` followed by its emoji (`- 🚧 📦 [...]`), or a paragraph that starts with `🚧` (a headline draft), is agent work that an editor hasn't reviewed yet (see `twir-link-context`): none may remain in a published issue either. Once `unlisted: true` is removed, the build stops on a `🚧` followed by an emoji, but not on a headline draft's `🚧 [**Title**]`: check those by hand. Check by hand too that no line ends with the inline ` \- 🤖 …` context or a ` ℹ️ 𝕏 [tweet](…)` or ` ℹ️ 🦋 [post](…)` source trail or ✂️ cut marks of `twir-curation-feed`: only the nested 🤖 sub-items are stripped.
 - `---` renders as an image separator, both on the site and in the email.
 
+## Putting a section in the issue
+
+**Rule: whoever puts a section or an approved draft in the issue checks the placement of its 💸 links, whatever a handoff or the draft says.** In the ⚛️ React and 📱 React Native lists, a second 💸 link goes between the 📜 articles and the 📦 releases (see "Ordering inside a section list" in `twir-editorial-line`). Only move it: its content stays the editor's. When a handoff or the draft said otherwise, say so in chat. On #308, the React section's handoff said to put the second 💸 link (Meticulous) last, the main session followed it, and the editor had to move it after the 📜 articles.
+
 ## Images
 
 See the `twir-issue-images` skill: email-safe JPEG rules, conversion commands, headline images, sponsors, memes and the template placeholder.

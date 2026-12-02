@@ -58,7 +58,7 @@ Reply with a concise list of concrete problems, grouped by section, each with a 
 
 Only when asked:
 
-1. Write the content into `website/newsletter/<n>/index.mdx` following `twir-issue-file`. Always drop `\#` in the frontmatter title, and feel free to drop the other Google Docs escapes.
+1. Write the content into `website/newsletter/<n>/index.mdx` following `twir-issue-file`. Always drop `\#` in the frontmatter title, and feel free to drop the other Google Docs escapes. Check the 💸 links' placement, whatever the draft or a handoff says (see "Putting a section in the issue" in `twir-issue-file`).
 2. Add and convert the images (`twir-issue-images`).
 3. Run the build check and the email size check (`twir-email-size`).
 4. Commit and push to the issue's pull request, with the issue number as the commit message (see "Commit and publish" in `twir-issue-file`).
