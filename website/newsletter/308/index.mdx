@@ -40,9 +40,51 @@ Also supports Angular, Vue 3, and plain JavaScript.
 
 ## ⚛️ React {#react}
 
-<Todo />
+[**Next.js 16.5 \- Faster Turbopack builds, cross-deployment caching, Go Route Handlers**](https://nextjs.org/blog/next-16-5)
+
+Next.js 16.5 is out, just in time for tonight's [Next.js Nights](https://nextjs.org/nights) event in Berlin. Key highlights include:
+
+- **Faster Turbopack builds** \- On Vercel's dashboard, cold compilation is \~4.2x faster and uses 38% less memory. Turbopack's garbage collector is now on by default.
+- **Cross-deployment caching** \- `'use cache: remote'` functions reuse the cache entries of the previous deployment when their code and dependencies haven't changed.
+- **Bundle reports during builds** \- `next build --analyze` generates the report from your production build, with no second compilation.
+- **Per-link navigation prefetching** \- `<Link prefetch="navigation">` also prefetches the cached content that the recent `await navigation()` API would normally exclude from prefetches.
+- **Automatic upgrades in CI** \- `next upgrade --ci` sets up a GitHub Actions workflow where a coding agent upgrades your app and opens a PR when a new release ships.
+- **Experimental safe mode for image optimization** \- Memory-safe decoders and sandboxing for untrusted images.
+- **Experimental Go Route Handlers** \- Add a `route.go` file next to your TypeScript routes, and Turbopack compiles your Go routes into a single native executable. It's the first step of [**native language support**](https://nextjs.org/blog/native-languages-in-nextjs): the Next.js team is also rewriting `next start` in Go, and an experimental flag already lets it call Go routes without going through Node.js, for much higher request throughput. The goal is to move routing, static assets, ISR and caching to Go too, so self-hosted apps get faster even without Go routes. Other languages like Rust come next.
+
+---
+
+[**Storybook 11 \- The shared UI workshop for humans and agents**](https://storybook.js.org/blog/storybook-11/)
+
+The new major version is all about agents. Official skills let your coding agent learn your components, write stories, run them as component tests in a real browser, and fix what fails. A new UI review page then shows you only the UI states the agent changed. The skills work even without a running Storybook, so agents can work in parallel in git worktrees.
+
+Other key highlights include:
+
+- **Headless CLI** \- `npx storybook tools` gives you and your agents fast access to docs and stories, to build your own workflows.
+- **Type-safe CSF 4 stories** \- The factory API (`preview.meta()`, `meta.story()`) removes type casts, and addons can extend the types. Migrate with `npx storybook automigrate csf-factories`.
+- **Agent-ready docgen** \- Component data for React, Vue, Angular, Web Components and Svelte.
+- **Smaller and faster** \- A 29% smaller package, and context delivery up to 19x faster than v10.
+
+---
 
 - 💸 [build mode - You need to find product-market fit again (sorry)](https://go.posthog.com/twir-dec2)
+- 🔐 [Next.js \- Upcoming December 15 security release](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026) \- Will fix 8 high-severity vulnerabilities on v16.5. Upgrade to 16.5 now to be ready.
+- 👀 [React PR \- Flight Tee \- Faster SSR, skip parsing the RSC payload](https://github.com/react/react/pull/38313) \- Experimental, behind the `enableFlightTee` flag. Until now, SSR parsed the RSC payload the server had just produced in the same process. Skipping that parsing step gave 8–23% more SSR throughput and a 9–33% lower TTFB on a Next.js benchmark.
+- 📅 [React Miami 2027 CFP \- Open until Dec 22](https://docs.google.com/forms/d/e/1FAIpQLSe_aB6HVCocGrUA-m6caBbCLS8jkkhC0MFobCEH2znR2wACig/viewform)
+- 📜 [I Built a React Tool to Trace Where a 464 ms Click Spent Its Time](https://hackernoon.com/i-built-a-react-tool-to-trace-where-a-464-ms-click-spent-its-time) \- Introduces `react-inp-blame`, a tool that helps you find why an interaction is slow and has a bad INP score, whether it’s a slow handler or component. Comes with integrations for `web-vitals`, Next.js, Vite and OTel.
+- 📜 [How note inc. boosted modern web guideline adherence from 61% to 94% using Modern Web Guidance](https://developer.chrome.com/blog/mwg-with-internal-component) \- Case study on using Chrome's Modern Web Guidance skill on a Next.js codebase. They told agents to use their React design system first, and modern native platform features only where it falls short.
+- 📦 [Hyper Elements \- React components that render emails, web pages, PDFs and images](https://www.hyperelements.dev/) \- Looks like an interesting agent-centric alternative to React Email. Agents can validate their own work, lint emails, get a spam score, and see how they render thanks to the [email client emulator](https://www.hyperelements.dev/docs/email-client-emulator).
+- 📦 [GTKX 2.0 \- React for native GTK and Adwaita apps on Linux \- Adwaita by default, smaller builds, native Storybook explorer, tabbed documents](https://gtkx.dev/blog/gtkx-2-0) \- Renders real GTK widgets, with Vite hot reload and Vitest tests.
+- 📦 [Redux Toolkit 2.16 \- `upsertQueryEntries` options, guarded `undo()`, `api.util.removeQueryData`, max data age for `refetchOnFocus`](https://github.com/reduxjs/redux-toolkit/releases/tag/v2.16.0) \- Also upgrades to [Immer 11.2.14](https://github.com/immerjs/immer/releases/tag/v11.2.14), which is much faster on large frozen states like a Redux store.
+- 📦 [TanStack Start 1.170 \- Vite plugin now works in Vitest configs](https://github.com/TanStack/router/releases/tag/release-2026-11-28-1923) \- Tests can now import code that uses `createServerFn`.
+- 📦 [Jotai 3.1 \- Better React Activity support, internal state consistency fixes, remaining deprecated utilities removed](https://github.com/pmndrs/jotai/releases/tag/v3.1.0) \- A value set while a component was hidden in `<Activity>` now shows when it becomes visible again.
+- 📦 [Awesome Reveal 1.0 \- Scroll reveal animations \- Framework-agnostic rewrite of react-awesome-reveal on the Web Animations API, no Emotion, less than 2 kB core](https://morello.dev/blog/rewriting-awesome-reveal)
+- 📦 [Button Sounds \- 50+ recorded button and toggle sounds, with React bindings](https://buttons.joshwcomeau.com/)
+- 📦 [ESLint Plugin MobX 1.0 \- Flat config only, ESLint 9.10+ and 10, `missing-observer` removed in favor of MobX React Plugin](https://github.com/mobxjs/mobx/releases/tag/eslint-plugin-mobx%401.0.0)
+- 📦 [React Resizable Panels 4.25 → 4.27 \- Snap points, animated layout changes, keyboard move mode for tabs](https://github.com/bvaughn/react-resizable-panels/releases)
+- 📦 [Sashay \- Sliding panes layout for React, with snapping and layouts saved in the URL](https://vcarl.com/sashay/)
+- 🤖 [Stately skill \- Find implicit state machines, review changes for state bugs, model-check flows](https://stately.ai/docs/skills)
+- 🎙️ [This Month in React \- November 2026 \- End of an era, React Foundation’s goals, where React dev goes next](https://share.transistor.fm/s/ccb00547)
 - 💸 [Stop writing component tests: lessons from 1M+ lines of TypeScript at Palantir - let Meticulous do the rest](https://www.meticulous.ai/blog/lessons-from-a-decade?utm_source=react_link&utm_medium=newsletter&utm_campaign=26q4_3&utm_content=link)
 
 <SubscribeFormEmbed placement="middle" />
