@@ -74,7 +74,15 @@ Ask your agent to get started with [React Nitro](https://www.react-nitro.com/?ut
 
 ## 🔀 Other {#other}
 
-<Todo />
+- 📜 [CSS \- The beauty of mixins](https://patrickbrosset.com/articles/2026-11-25-the-beauty-of-css-mixins/) \- Microsoft is getting ready to ship CSS `@mixin` and `@apply` in Chromium-based browsers, already available behind a flag. Unlike CSS vars and functions, they let you apply multiple declarations at once, including nested rules.
+- 📜 [CSS \- Style queries as conditional modifiers](https://css-tricks.com/css-style-queries-as-conditional-modifiers/) \- Now Baseline Newly Available. Instead of a modifier class, set a custom property on any ancestor to switch a layout. Style queries shine when the condition and the styles live in different places, making your CSS more resilient.
+- 📜 [Taking request cancellation beyond the browser](https://www.amitmerchant.com/taking-request-cancellation-beyond-the-browser/) \- TIL that both Node.js 26.1+ and Cloudflare Workers expose an `AbortSignal` on incoming requests. This lets you cancel server-side work when the browser disconnects.
+- 📜 [Building a type-safe SDK with the Register pattern](https://www.growthbook.io/blog/building-a-type-safe-sdk-with-the-register-pattern) \- The pattern many type-safe libs use, such as TanStack Router. Let users augment an empty interface once with `declare module`, instead of passing generics everywhere.
+- 📦 [Effect 4.2 \- Effect UI, a frontend library based on the Elm Architecture, for web, terminal and native apps](https://effect.website/blog/effect-ui) \- Experimental APIs, and a first step toward a full-stack Effect framework. Routing, a query cache, SSR, DevTools and headless components are built in. Relies on RN for mobile.
+- 📦 [Vite 8.4 \- Allow-list for dev server file serving, CSS re-fetched on dynamic import retries](https://vite.dev/blog/announcing-vite8-4) \- Also, Vite now recommends subpath imports over `resolve.alias`.
+- 📦 [tidy \- A Rust formatter that prints what Prettier prints](https://tidy.lukeed.com/) \- Same output as Prettier, for every language it formats, plugins included. Faster than Bun and Oxfmt according to its own benchmark.
+- 📦 [Node.js 26.14 LTS \- `fs.mkstemp()`, `subprocess.timedOut`, faster `AbortSignal`, `--experimental-strip-private-modules`, test runner `mockReturnValue`, `zlib.crc32c()`](https://nodejs.org/en/blog/release/v26.14.0) \- `fs.mkstemp()` creates unique temporary files. Related: Node.js 24 enters maintenance with 24.23, its last minor release.
+- 📦 [Rolldown 1.4 \- Experimental `import defer` support](https://github.com/rolldown/rolldown/releases/tag/v1.4.0)
 
 ---
 
