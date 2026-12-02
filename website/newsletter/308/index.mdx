@@ -1,14 +1,18 @@
 ---
 slug: /308
-title: "This Week In React #308: ..."
+title: "This Week In React #308: Next.js, Storybook, Security, RSC, INP, Hyper Elements, GTKX, RTK, Immer, Jotai | NitroUI, Expo Router, Fabric, RTL, DevTools, Zalando, Safe Areas, Metro, Agents | Effect, Vite, CSS, Node.js, tidy, Rolldown"
 authors: [slorber, janjaworski]
 date: 12-02-2026
 unlisted: true
 ---
 
-Hi everyone!
+Hi everyone, [Seb](https://x.com/sebastienlorber) and [Jan](https://x.com/jaworek3211) here 👋!
 
-<Todo />
+This week, Next.js 16.5 dropped just in time for our email, with much faster Turbopack builds and experimental native language support. Storybook 11 is all about agents.
+
+On mobile, Margelo announced NitroUI, a new framework that renders real native views with React. Expo Router 58 rebuilt its navigation core for concurrent React, with Transitions and Activity. Zalando doubles down on React Native. There are also a few new RFCs to look at, and the usual stream of agent tooling releases.
+
+Elsewhere, CSS mixins are coming in Chrome/Edge. Effect UI is a new frontend library based on the Elm Architecture. Tidy is a new Rust formatter with the same output as Prettier.
 
 Let's dive in!
 
@@ -40,9 +44,55 @@ Also supports Angular, Vue 3, and plain JavaScript.
 
 ## ⚛️ React {#react}
 
-<Todo />
+![Next.js 16.5](/emails/issues/308/nextjs-16-5.jpg)
+
+[**Next.js 16.5 \- Faster Turbopack builds, cross-deployment caching, Go Route Handlers**](https://nextjs.org/blog/next-16-5)
+
+Next.js 16.5 is out, just in time for tonight's Next.js Nights event in Berlin. Key highlights include:
+
+- **Faster Turbopack builds** \- On Vercel's dashboard, cold compilation is \~4.2x faster and uses 38% less memory. Turbopack's garbage collector is now on by default.
+- **Cross-deployment caching** \- `'use cache: remote'` functions reuse the cache entries of the previous deployment when their code and dependencies haven't changed.
+- **Bundle reports during builds** \- `next build --analyze` generates the report from your production build, with no second compilation.
+- **Per-link navigation prefetching** \- `<Link prefetch="navigation">` also prefetches the cached content that the recent `await navigation()` API would normally exclude from prefetches.
+- **Automatic upgrades in CI** \- `next upgrade --ci` sets up a GitHub Actions workflow where a coding agent upgrades your app and opens a PR when a new release ships.
+- **Experimental safe mode for image optimization** \- Memory-safe decoders and sandboxing for untrusted images.
+- **Experimental Go Route Handlers** \- Add a `route.go` file next to your TypeScript routes, and Turbopack compiles your Go routes into a single native executable. It's the first step of [**native language support**](https://nextjs.org/blog/native-languages-in-nextjs): the Next.js team is also rewriting `next start` in Go, and an experimental flag already lets it call Go routes without going through Node.js, for much higher request throughput. The goal is to move routing, static assets, ISR and caching to Go too, so self-hosted apps get faster even without Go routes. Other languages like Rust come next.
+
+---
+
+![Storybook 11](/emails/issues/308/storybook-11.jpg)
+
+[**Storybook 11 \- The shared UI workshop for humans and agents**](https://storybook.js.org/blog/storybook-11/)
+
+The new major version is all about agents. Official skills let your coding agent learn your components, write stories, run them as component tests in a real browser, and fix what fails. A new UI review page then shows you only the UI states the agent changed. The skills work even without a running Storybook, so agents can work in parallel in git worktrees.
+
+Other key highlights include:
+
+- **Headless CLI** \- `npx storybook tools` gives you and your agents fast access to docs and stories, to build your own workflows.
+- **Type-safe CSF 4 stories** \- The factory API (`preview.meta()`, `meta.story()`) removes type casts, and addons can extend the types. Migrate with `npx storybook automigrate csf-factories`.
+- **Agent-ready docgen** \- Component data for React, Vue, Angular, Web Components and Svelte.
+- **Smaller and faster** \- A 29% smaller package, and context delivery up to 19x faster than v10.
+
+---
 
 - 💸 [build mode - You need to find product-market fit again (sorry)](https://go.posthog.com/twir-dec2)
+- 🔐 [Next.js \- Upcoming December 15 security release](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026) \- Will fix 8 high-severity vulnerabilities on v16.5. Upgrade to 16.5 now to be ready.
+- 👀 [React PR \- Flight Tee \- Faster SSR, skip parsing the RSC payload](https://github.com/react/react/pull/38313) \- Experimental, behind the `enableFlightTee` flag. Until now, SSR parsed the RSC payload the server had just produced in the same process. Skipping that parsing step gave 8–23% more SSR throughput and a 9–33% lower TTFB on a Next.js benchmark.
+- 📅 [React Miami 2027 CFP \- Open until Dec 22](https://docs.google.com/forms/d/e/1FAIpQLSe_aB6HVCocGrUA-m6caBbCLS8jkkhC0MFobCEH2znR2wACig/viewform)
+- 📜 [I Built a React Tool to Trace Where a 464 ms Click Spent Its Time](https://hackernoon.com/i-built-a-react-tool-to-trace-where-a-464-ms-click-spent-its-time) \- Introduces `react-inp-blame`, a tool that helps you find why an interaction is slow and has a bad INP score, whether it’s a slow handler or component. Comes with integrations for `web-vitals`, Next.js, Vite and OTel.
+- 📜 [How note inc. boosted modern web guideline adherence from 61% to 94% using Modern Web Guidance](https://developer.chrome.com/blog/mwg-with-internal-component) \- Case study on using Chrome's Modern Web Guidance skill on a Next.js codebase. They told agents to use their React design system first, and modern native platform features only where it falls short.
+- 📦 [Hyper Elements \- React components that render emails, web pages, PDFs and images](https://www.hyperelements.dev/) \- Looks like an interesting agent-centric alternative to React Email. Agents can validate their own work, lint emails, get a spam score, and see how they render thanks to the [email client emulator](https://www.hyperelements.dev/docs/email-client-emulator).
+- 📦 [GTKX 2.0 \- React for native GTK and Adwaita apps on Linux \- Adwaita by default, smaller builds, native Storybook explorer, tabbed documents](https://gtkx.dev/blog/gtkx-2-0) \- Renders real GTK widgets, with Vite hot reload and Vitest tests.
+- 📦 [Redux Toolkit 2.16 \- `upsertQueryEntries` options, guarded `undo()`, `api.util.removeQueryData`, max data age for `refetchOnFocus`](https://github.com/reduxjs/redux-toolkit/releases/tag/v2.16.0) \- Also upgrades to [Immer 11.2.14](https://github.com/immerjs/immer/releases/tag/v11.2.14), which is much faster on large frozen states like a Redux store.
+- 📦 [TanStack Start 1.170 \- Vite plugin now works in Vitest configs](https://github.com/TanStack/router/releases/tag/release-2026-11-28-1923) \- Tests can now import code that uses `createServerFn`.
+- 📦 [Jotai 3.1 \- Better React Activity support, internal state consistency fixes, remaining deprecated utilities removed](https://github.com/pmndrs/jotai/releases/tag/v3.1.0) \- A value set while a component was hidden in `<Activity>` now shows when it becomes visible again.
+- 📦 [Awesome Reveal 1.0 \- Scroll reveal animations \- Framework-agnostic rewrite of react-awesome-reveal on the Web Animations API, no Emotion, less than 2 kB core](https://morello.dev/blog/rewriting-awesome-reveal)
+- 📦 [Button Sounds \- 50+ recorded button and toggle sounds, with React bindings](https://buttons.joshwcomeau.com/)
+- 📦 [ESLint Plugin MobX 1.0 \- Flat config only, ESLint 9.10+ and 10, `missing-observer` removed in favor of MobX React Plugin](https://github.com/mobxjs/mobx/releases/tag/eslint-plugin-mobx%401.0.0)
+- 📦 [React Resizable Panels 4.25 → 4.27 \- Snap points, animated layout changes, keyboard move mode for tabs](https://github.com/bvaughn/react-resizable-panels/releases)
+- 📦 [Sashay \- Sliding panes layout for React, with snapping and layouts saved in the URL](https://vcarl.com/sashay/)
+- 🤖 [Stately skill \- Find implicit state machines, review changes for state bugs, model-check flows](https://stately.ai/docs/skills)
+- 🎙️ [This Month in React \- November 2026 \- End of an era, React Foundation’s goals, where React dev goes next](https://share.transistor.fm/s/ccb00547)
 - 💸 [Stop writing component tests: lessons from 1M+ lines of TypeScript at Palantir - let Meticulous do the rest](https://www.meticulous.ai/blog/lessons-from-a-decade?utm_source=react_link&utm_medium=newsletter&utm_campaign=26q4_3&utm_content=link)
 
 <SubscribeFormEmbed placement="middle" />
@@ -51,7 +101,7 @@ Also supports Angular, Vue 3, and plain JavaScript.
 
 ## 💸 Sponsor {#sponsor2}
 
-[![Meet NitroUI](/emails/issues/308/nitro.jpg)](https://www.react-nitro.com/?utm_source=margelo_newsletter&utm_medium=email&utm_campaign=react_nitro_alpha&utm_content=sponsor_ad)
+[![Meet NitroUI](/emails/issues/308/nitro.jpg)](https://nitro-ui.com/?utm_source=margelo_newsletter&utm_medium=email&utm_campaign=nitro_ui&utm_content=sponsor_ad)
 
 **[Meet NitroUI](https://nitro-ui.com/?utm_source=margelo_newsletter&utm_medium=email&utm_campaign=nitro_ui&utm_content=sponsor_ad)**
 
@@ -65,23 +115,68 @@ Ask your agent to get started with [NitroUI](https://nitro-ui.com/?utm_source=m
 
 ## 📱 React-Native {#react-native}
 
-<Todo />
+![Expo Router 58](/emails/issues/308/expo-router-58.jpg)
+
+[**Expo Router 58: even more native**](https://expo.dev/blog/expo-router-sdk-58-even-more-native)
+
+Expo Router 58 rebuilt its navigation core: navigation state used to live in individual navigators and require constant synchronization, but now it's driven by a single global state and reducer. The new architecture enables concurrent React features, lazy layouts, and screen error boundaries, while keeping the public API largely unchanged for most apps. The Router APIs for Transitions and Activity are still experimental: their names and options may change, but the behavior is ready. For most apps, the upgrade should be mostly mechanical.
+
+The server features graduate from experiment to default: data loaders, server rendering and middleware no longer need `unstable_` flags. Loader responses now use the platform's HTTP cache, and pending loader requests are canceled when you navigate away from a route. With `web.output: "server"`, HTML is now rendered on every request instead of at export time.
+
+Other key highlights include:
+
+- **React Transitions** - the current screen stays visible while the next one loads, instead of showing a loading state. On by default for preloading only. Enable them per navigation with `inTransition`, or globally.
+- **React Activity (opt-in)** - with `activityEnabled`, off-screen routes are frozen without losing their state, with subscriptions and timers paused until they become visible again. Works in `Stack` and `NativeTabs`.
+- **Native by default** - Native Tabs and the Toolbar are now stable. Stack headers get the iOS 26 Liquid Glass look by default. Being native, these components already adapt to iPhone Duo.
+- **Smaller bundles** - Hermes and assets are ~33% smaller. Async routes are now on by default on the web. The experimental granular chunking mode further reduces the JavaScript needed for each route's first load.
+- **Breaking change** - the experimental web modal API is removed. A new guide shows how to build custom modals instead.
+
+---
 
 - 💸 [DeployPulse - Hosted OTA updates for React Native. A drop-in replacement for CodePush and EAS Update.](https://deploypulse.io/)
+- 💬 [React Native RFC - Framework-agnostic C++ Fabric host contract - Non-React renderers drive Fabric without Fiber](https://github.com/react-native-community/discussions-and-proposals/pull/1041) - Useful for Solid Native, which drives Fabric without React. Fabric is already close to being framework-agnostic.
+- 💬 [React Native RFC - Rework `I18nManager` - Runtime `forceRTL`, no left/right swap, RTL from app config](https://github.com/react-native-community/discussions-and-proposals/pull/1042) - A visual breaking change for RTL apps: `marginLeft` would stay on the left, as on the web. Use `marginStart`.
+- 💬 [React Native RFC - Run unmodified Chrome DevTools extensions in React Native DevTools - Redux, Apollo, TanStack Query, Relay](https://github.com/react-native-community/discussions-and-proposals/pull/1039)
+- 💡 [Why RN press feedback feels non-native - Agent prompt to migrate to Gesture Handler 3.4 touchables](https://gist.github.com/janicduplessis/ebee359a6a625e23455529363bbbd05b)
+- 📜 [Why We're Doubling Down on One Codebase: Zalando's Mobile Apps on React Native](https://engineering.zalando.com/posts/2026/11/doubling-down-on-one-codebase.html) - Unlike Shopify and Discord, Zalando doubles down on React Native: over 90% of their app screens already run on it, and the web is next to join the same codebase. OTA updates still matter a lot to them, and one codebase means one implementation to review and one set of agent context.
+- 📜 [The problem of Safe Areas](https://reactnavigation.org/blog/2026/11/28/problem-of-safe-areas/) - A history of challenges related to handling safe areas and how React Navigation plans to rethink its approach in v8 by introducing `LayoutRegionView` (iOS) and `WindowInsetsView` (Android), to be ported to Screens later.
+- 📜 [Can you confidently ship to production from your phone?](https://expo.dev/blog/ship-to-production-from-your-phone) - A bug spotted on a walk. Instead of making a note to fix it later, the author fixed it straight from the agent chat and shipped it to production, all from a phone.
 - 💸 [Maestro MCP - How to get your coding agent to verify UI changes on iOS and Android](https://maestro.dev/blog/verify-ui-changes-with-your-coding-agent?utm_source=this-week-in-react&utm_medium=newsletter&utm_campaign=verify-ui-changes)
+- 📦 [Metro 0.88 → 0.88.1 - Package-root exports, runtime specifiers, 95% less lazy-route memory, faster Watchman-less startup](https://github.com/react/metro/releases)
+- 📦 [Sentry 8.37 - JS hang flame graphs on iOS (experimental), pause Session Replay touch tracking, uncaught render errors as fatal crashes](https://github.com/getsentry/sentry-react-native/releases/tag/8.37.0)
+- 📦 [View Shot 6.4 - `<MaskView>` hides sensitive content in captures](https://github.com/gre/react-native-view-shot/releases/tag/v6.4.0)
+- 📦 [Rozenite 2.7 → 2.8 - Zustand plugin, action creators in the Redux DevTools Dispatcher](https://github.com/callstackincubator/rozenite/releases)
+- 📦 [Maestro 2.13 - check-syntax for CI with JSON output, local record rendering, iOS 26/27 fixes](https://maestro.dev/blog/maestro-cli-2-13-0)
+- 📦 [Boost 2.2 → 2.3 - Text optimization for dynamic and element children, Unistyles Metro integration](https://github.com/kuatsu/react-native-boost/releases)
+- 📦 [Enriched HTML 1.2 → 1.3 - SPM support, `lineHeight`, `onImagePress`, `autoCorrect` and `spellCheck` props, many parser and editor fixes](https://github.com/software-mansion/react-native-enriched-html/releases)
+- 🤖 [Stim 2.0 → 2.2 - One resident daemon, copy-on-write worktrees, shared build caches, per-worktree services](https://github.com/appandflow/stim/releases) - The environment layer behind the device tools: where agent-device and Argent drive the app, Stim runs Metro, tunnels, device logs and disk cleanup across worktrees, so parallel agents don't collide on ports, devices or disk.
+- 🤖 [Mobile Dev ADE Plugin 0.1.197 → 0.1.201 - TraceSift Hermes profiling of RN release builds, physical devices in Testing Studio, standalone Mac app, visible hitches in iPhone recordings](https://github.com/callstackincubator/mobile-dev/releases)
+- 🤖 [Argent 0.35 - Physical iPhones over the network, network throttling, simulator mic input, Mac Catalyst and macOS debugging, app-launch analysis](https://github.com/software-mansion/argent/releases/tag/v0.35.0)
+- 🤖 [Agent Device 0.21.44 → 0.21.46 - Time zone and locale settings, USB iPhone recording, one-line keyboard snapshots, unattended device signing](https://github.com/callstack/agent-device/releases)
+- 🤖 [Simlock 0.9 - Remote farms with `--url`, phones-only platforms, worker tags, lease labels, Windows workers](https://github.com/callstackincubator/simlock/releases/tag/v0.9.0)
+- 🎥 [Elie Steinbock - This New Rust Framework Made My App 2x Faster](https://www.youtube.com/watch?v=s-SkdBi5b10)
+- 🎙️ [Software Mansion - Migrating React Native to Swift & Kotlin Without Stopping the Roadmap](https://www.youtube.com/watch?v=ZQx89q_a9Ag)
 
 ---
 
 ## 🔀 Other {#other}
 
-<Todo />
+- 📜 [CSS \- The beauty of mixins](https://patrickbrosset.com/articles/2026-11-25-the-beauty-of-css-mixins/) \- Microsoft is getting ready to ship CSS `@mixin` and `@apply` in Chromium-based browsers, already available behind a flag. Unlike CSS vars and functions, they let you apply multiple declarations at once, including nested rules.
+- 📜 [CSS \- Style queries as conditional modifiers](https://css-tricks.com/css-style-queries-as-conditional-modifiers/) \- Now Baseline Newly Available. Instead of a modifier class, set a custom property on any ancestor to switch a layout. Style queries shine when the condition and the styles live in different places, making your CSS more resilient.
+- 📜 [Taking request cancellation beyond the browser](https://www.amitmerchant.com/taking-request-cancellation-beyond-the-browser/) \- TIL that both Node.js 26.1+ and Cloudflare Workers expose an `AbortSignal` on incoming requests. This lets you cancel server-side work when the browser disconnects.
+- 📜 [Building a type-safe SDK with the Register pattern](https://www.growthbook.io/blog/building-a-type-safe-sdk-with-the-register-pattern) \- The pattern many type-safe libs use, such as TanStack Router. Let users augment an empty interface once with `declare module`, instead of passing generics everywhere.
+- 📦 [Effect 4.2 \- Effect UI, a frontend library based on the Elm Architecture, for web, terminal and native apps](https://effect.website/blog/effect-ui) \- Experimental APIs, and a first step toward a full-stack Effect framework. Routing, a query cache, SSR, DevTools and headless components are built in. Relies on RN for mobile.
+- 📦 [Vite 8.4 \- Allow-list for dev server file serving, CSS re-fetched on dynamic import retries](https://vite.dev/blog/announcing-vite8-4) \- Also, Vite now recommends subpath imports over `resolve.alias`.
+- 📦 [tidy \- A Rust formatter that prints what Prettier prints](https://tidy.lukeed.com/) \- Same output as Prettier, for every language it formats, plugins included. Faster than Bun and Oxfmt according to its own benchmark.
+- 📦 [Node.js 26.14 LTS \- `fs.mkstemp()`, `subprocess.timedOut`, faster `AbortSignal`, `--experimental-strip-private-modules`, test runner `mockReturnValue`, `zlib.crc32c()`](https://nodejs.org/en/blog/release/v26.14.0) \- `fs.mkstemp()` creates unique temporary files. Related: Node.js 24 enters maintenance with 24.23, its last minor release.
+- 📦 [Rolldown 1.4 \- Experimental `import defer` support](https://github.com/rolldown/rolldown/releases/tag/v1.4.0)
 
 ---
 
 ## 🤭 Fun {#fun}
 
-<Todo />
+![Nitro UI and Lynx are fast. Meanwhile my mobile app: a floppy Pink Panther plush](/emails/issues/308/meme.jpg)
 
-![alt](/emails/issues/ISSUENUMBER/meme.jpg)
+![Use your tokens wisely: sweating over two buttons, fix React Native or build my own framework](/emails/issues/308/meme2.jpg)
 
 See ya! 👋
