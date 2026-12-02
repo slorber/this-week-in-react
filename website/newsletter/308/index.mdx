@@ -65,10 +65,47 @@ Ask your agent to get started with [React Nitro](https://www.react-nitro.com/?ut
 
 ## 📱 React-Native {#react-native}
 
-<Todo />
+![Expo Router 58](/emails/issues/308/expo-router-58.jpg)
+
+[**Expo Router 58: even more native**](https://expo.dev/blog/expo-router-sdk-58-even-more-native)
+
+Expo Router 58 rebuilt its navigation core: navigation state used to live in individual navigators and require constant synchronization, but now it's driven by a single global state and reducer. The new architecture enables concurrent React features, lazy layouts, and screen error boundaries, while keeping the public API largely unchanged for most apps. The Router APIs for Transitions and Activity are still experimental: their names and options may change, but the behavior is ready. For most apps, the upgrade should be mostly mechanical.
+
+The server features graduate from experiment to default: data loaders, server rendering and middleware no longer need `unstable_` flags. Loader responses now use the platform's HTTP cache, and pending loader requests are canceled when you navigate away from a route. With `web.output: "server"`, HTML is now rendered on every request instead of at export time.
+
+Other key highlights include:
+
+- **React Transitions** - the current screen stays visible while the next one loads, instead of showing a loading state. On by default for preloading only. Enable them per navigation with `inTransition`, or globally.
+- **React Activity (opt-in)** - with `activityEnabled`, off-screen routes are frozen without losing their state, with subscriptions and timers paused until they become visible again. Works in `Stack` and `NativeTabs`.
+- **Native by default** - Native Tabs and the Toolbar are now stable. Stack headers get the iOS 26 Liquid Glass look by default. Being native, these components already adapt to iPhone Duo.
+- **Smaller bundles** - Hermes and assets are ~33% smaller. Async routes are now on by default on the web. The experimental granular chunking mode further reduces the JavaScript needed for each route's first load.
+- **Breaking change** - the experimental web modal API is removed. A new guide shows how to build custom modals instead.
+
+---
 
 - 💸 [DeployPulse - Hosted OTA updates for React Native. A drop-in replacement for CodePush and EAS Update.](https://deploypulse.io/)
+- 💬 [React Native RFC - Framework-agnostic C++ Fabric host contract - Non-React renderers drive Fabric without Fiber](https://github.com/react-native-community/discussions-and-proposals/pull/1041) - Useful for Solid Native, which drives Fabric without React. Fabric is already close to being framework-agnostic.
+- 💬 [React Native RFC - Rework `I18nManager` - Runtime `forceRTL`, no left/right swap, RTL from app config](https://github.com/react-native-community/discussions-and-proposals/pull/1042) - A visual breaking change for RTL apps: `marginLeft` would stay on the left, as on the web. Use `marginStart`.
+- 💬 [React Native RFC - Run unmodified Chrome DevTools extensions in React Native DevTools - Redux, Apollo, TanStack Query, Relay](https://github.com/react-native-community/discussions-and-proposals/pull/1039)
+- 💡 [Why RN press feedback feels non-native - Agent prompt to migrate to Gesture Handler 3.4 touchables](https://gist.github.com/janicduplessis/ebee359a6a625e23455529363bbbd05b)
+- 📜 [Why We're Doubling Down on One Codebase: Zalando's Mobile Apps on React Native](https://engineering.zalando.com/posts/2026/11/doubling-down-on-one-codebase.html) - Unlike Shopify and Discord, Zalando doubles down on React Native: over 90% of their app screens already run on it, and the web is next to join the same codebase. OTA updates still matter a lot to them, and one codebase means one implementation to review and one set of agent context.
+- 📜 [The problem of Safe Areas](https://reactnavigation.org/blog/2026/11/28/problem-of-safe-areas/) - A history of challenges related to handling safe areas and how React Navigation plans to rethink its approach in v8 by introducing `LayoutRegionView` (iOS) and `WindowInsetsView` (Android), to be ported to Screens later.
+- 📜 [Can you confidently ship to production from your phone?](https://expo.dev/blog/ship-to-production-from-your-phone) - A bug spotted on a walk. Instead of making a note to fix it later, the author fixed it straight from the agent chat and shipped it to production, all from a phone.
 - 💸 [Maestro MCP - How to get your coding agent to verify UI changes on iOS and Android](https://maestro.dev/blog/verify-ui-changes-with-your-coding-agent?utm_source=this-week-in-react&utm_medium=newsletter&utm_campaign=verify-ui-changes)
+- 📦 [Metro 0.88 → 0.88.1 - Package-root exports, runtime specifiers, 95% less lazy-route memory, faster Watchman-less startup](https://github.com/react/metro/releases)
+- 📦 [Sentry 8.37 - JS hang flame graphs on iOS (experimental), pause Session Replay touch tracking, uncaught render errors as fatal crashes](https://github.com/getsentry/sentry-react-native/releases/tag/8.37.0)
+- 📦 [View Shot 6.4 - `<MaskView>` hides sensitive content in captures](https://github.com/gre/react-native-view-shot/releases/tag/v6.4.0)
+- 📦 [Rozenite 2.7 → 2.8 - Zustand plugin, action creators in the Redux DevTools Dispatcher](https://github.com/callstackincubator/rozenite/releases)
+- 📦 [Maestro 2.13 - check-syntax for CI with JSON output, local record rendering, iOS 26/27 fixes](https://maestro.dev/blog/maestro-cli-2-13-0)
+- 📦 [Boost 2.2 → 2.3 - Text optimization for dynamic and element children, Unistyles Metro integration](https://github.com/kuatsu/react-native-boost/releases)
+- 📦 [Enriched HTML 1.2 → 1.3 - SPM support, `lineHeight`, `onImagePress`, `autoCorrect` and `spellCheck` props, many parser and editor fixes](https://github.com/software-mansion/react-native-enriched-html/releases)
+- 🤖 [Stim 2.0 → 2.2 - One resident daemon, copy-on-write worktrees, shared build caches, per-worktree services](https://github.com/appandflow/stim/releases) - The environment layer behind the device tools: where agent-device and Argent drive the app, Stim runs Metro, tunnels, device logs and disk cleanup across worktrees, so parallel agents don't collide on ports, devices or disk.
+- 🤖 [Mobile Dev ADE Plugin 0.1.197 → 0.1.201 - TraceSift Hermes profiling of RN release builds, physical devices in Testing Studio, standalone Mac app, visible hitches in iPhone recordings](https://github.com/callstackincubator/mobile-dev/releases)
+- 🤖 [Argent 0.35 - Physical iPhones over the network, network throttling, simulator mic input, Mac Catalyst and macOS debugging, app-launch analysis](https://github.com/software-mansion/argent/releases/tag/v0.35.0)
+- 🤖 [Agent Device 0.21.44 → 0.21.46 - Time zone and locale settings, USB iPhone recording, one-line keyboard snapshots, unattended device signing](https://github.com/callstack/agent-device/releases)
+- 🤖 [Simlock 0.9 - Remote farms with `--url`, phones-only platforms, worker tags, lease labels, Windows workers](https://github.com/callstackincubator/simlock/releases/tag/v0.9.0)
+- 🎥 [Elie Steinbock - This New Rust Framework Made My App 2x Faster](https://www.youtube.com/watch?v=s-SkdBi5b10)
+- 🎙️ [Software Mansion - Migrating React Native to Swift & Kotlin Without Stopping the Roadmap](https://www.youtube.com/watch?v=ZQx89q_a9Ag)
 
 ---
 
