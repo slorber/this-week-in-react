@@ -75,6 +75,8 @@ List item counts include the 💸 sponsored links.
 
 **When reviewing or drafting, ignore the sponsor blocks, the 💸 links and the Fun section.** Sponsors are the editor's responsibility, and the issue skeleton usually arrives with them already in place. The memes are picked at the end. Never write, rewrite, move or comment on them unless asked.
 
+**Exception: a sponsor's major news can make the issue title and the intro.** When a sponsor's content is major news for readers, like a new framework launch, the editor may want it in the issue title and the intro, even when it's the second sponsor. When drafting the title or the intro, propose it and let the editor decide. On #308, the editor put NitroUI (the second sponsor, Margelo's new React framework for native apps) in the React Native group of the title and in the intro.
+
 ## Other observed patterns
 
 - **News from ecosystem players** gets in when it changes something for React/RN devs: acquisitions (Margelo joining Callstack), foundation news, Expo launching a service. Vendor-tied items from these players are judgment calls: flag them as such.

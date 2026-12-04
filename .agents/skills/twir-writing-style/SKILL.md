@@ -147,6 +147,7 @@ Rules:
 - When Jan co-authors (check `authors` in the frontmatter), it opens with: `Hi everyone, [Seb](https://x.com/sebastienlorber) and [Jan](https://x.com/jaworek3211) here 👋!`.
 - It **always ends with `Let's dive in!`**. Include that line in every intro draft.
 - In between, it covers the week's biggest stories: React first, then mobile, then Other. Most often that's one short paragraph per section, but it's not mandatory.
+- It leaves the sponsors out, except a sponsor's major news: propose it and let the editor decide (see "Sponsors and Fun" in `twir-editorial-line`).
 - It's **skimmable**: readers scan it, they don't read it as prose. Short sentences, one per story, are the norm, not a flaw (see "Wording rules"). On #307, the editor kept "TanStack Query shared its v6 roadmap. Next.js is experimenting with a Go server." as two sentences.
 
 Observed:
@@ -165,6 +166,7 @@ title: "This Week In React #302: Next.js, React Router, DevTools, Security, shad
 - 5–10 keywords per group, usually 6–8 (observed).
 - Short names readers recognize at a glance: projects, libraries, topics ("Security", "Design Systems"). Versions rarely, mostly for RN and Expo (`RN 0.88`, `Expo 58`).
 - **Most impactful first** within each group: see "Ranking by impact" below.
+- Sponsors stay out of it, except a sponsor's major news, as for the intro.
 - Never put a backslash escape in it (`\#`, `\-`): it's a double-quoted YAML string.
 
 ## Ranking by impact
