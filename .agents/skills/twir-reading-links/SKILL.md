@@ -106,6 +106,16 @@ Without `gh`:
 | An RFC | The full proposal file, not only the PR description: `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>` |
 | A README | `https://raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md` |
 
+### Thin release notes
+
+Release notes are often too unclear, rough or short to back an item's title or comment: a one-line feature entry, a bare list of commit or changeset titles, a vague summary. Then the notes aren't enough:
+
+- **Read the linked PRs in full** before you write or judge the item, and the commits or docs when the PRs aren't enough either.
+- **Never extrapolate a claim from the notes' wording.** A one-liner says what changed, rarely what it means for users.
+- **In the `ℹ️` sources, name the PRs you read.** Don't write "read in full" when you only read the release page.
+
+On #308, a one-line TanStack Start release note ("run Start's Vite plugin in Vitest test runs") led to a comment claiming tests could import `createServerFn` code without mocking it. The PR behind it ([TanStack/router#8965](https://github.com/TanStack/router/pull/8965)) said that server functions still get mocked, and that the mocking helpers come in a later PR.
+
 ## Videos and podcasts
 
 Use the description, the chapters, the transcript when there is one, and the show notes for podcasts. Say what the summary is based on.

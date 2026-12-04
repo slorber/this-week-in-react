@@ -37,7 +37,7 @@ A list of entries, each with at least a link. The source skills collect them bac
 
 1. **Find the date range.** Open the previous issue's `website/newsletter/<n>/index.mdx`: its frontmatter `date` is `MM-DD-YYYY`. Collect the entries back to that day, included, with the source's skill: the issue goes out in the afternoon (UTC), so entries of that morning may be missing from it. Step 5 catches the ones it featured.
 2. **Set the off-topic entries aside**: keep the most interesting ones for the "Off-topic" list, and drop the rest (see "Off-topic entries").
-3. **Read every remaining entry in full** (`twir-reading-links`), and the page it links to. A release needs its full release notes, changelog or blog post, never a feed's excerpt. For a series of canaries or nightlies, read their notes together. Note every link you couldn't confidently check (see "After the sections").
+3. **Read every remaining entry in full** (`twir-reading-links`), and the page it links to. A release needs its full release notes, changelog or blog post, never a feed's excerpt, and its PRs when the notes are too thin to back a title (see "Thin release notes" in `twir-reading-links`). For a series of canaries or nightlies, read their notes together. Note every link you couldn't confidently check (see "After the sections").
 4. **Group and deduplicate.**
    - Several releases of one project become one `→` range that links to the releases index (see "Link budget" in `twir-editorial-line`). When only one release is left to feature, link to it directly.
    - Packages of one monorepo released together (`@scope/core@2.1`, `@scope/react@2.1`) are one item.
