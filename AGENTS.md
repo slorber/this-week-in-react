@@ -13,9 +13,9 @@ This repo is the Docusaurus website, and its main content is the weekly newslett
 ## The weekly cycle
 
 1. A skeleton `website/newsletter/<n>/index.mdx` is created from `website/newsletter/_template/`, with `unlisted: true` and the sponsors filled in.
-2. Curation starts on Monday, with one main session for the issue and one session per section (`/twir-issue <n>` sets them up). Links are sourced from X, RSS feeds and organic sources, collected in a shared Google Doc, then filtered, formatted and commented.
+2. Curation starts on Monday, with one main session for the issue and one sub-session per section, plus extra sub-sessions when asked (`/twir-issue <n>` sets them up). Links are sourced from X, RSS feeds and organic sources, collected in a shared Google Doc, then filtered, formatted and commented.
 3. Agents help in chat: reading and summarizing links, pre-filtering and pre-qualifying feeds (RSS tags, the X feed, batches of releases) before a human review pass, pre-contextualizing the remaining or raw links with 🤖 sub-items, preformatting sections, reviewing drafts.
-4. Each approved section is exported from Google Docs to Markdown and handed to the main session, which converts it to MDX and puts it in the issue. Images are added, the build is checked, the changes are committed to the issue's pull request (rule 6).
+4. Each approved section is exported from Google Docs to Markdown and handed to the main session, then its approved additions as the sources are checked again until the last minute. The main session converts them to MDX, puts them in the issue, adds the images, checks the build, and commits to the issue's pull request, which it handles (rule 6).
 5. The issue is published on Wednesday (on Tuesday from 2027): the editor merges the issue's pull request and removes `unlisted: true`, Vercel deploys, the email goes out with Kit (about 17:00 UTC), and the announcement tweet is posted.
 
 ## Working agreements
@@ -38,7 +38,7 @@ Detailed instructions live in [Agent Skills](https://agentskills.io) under `.age
 
 | Skill | Use it when you… |
 | --- | --- |
-| [`twir-issue`](.agents/skills/twir-issue/SKILL.md) | start an issue (`/twir-issue <n>`): set up the main session and one session per section, hand approved sections to the main session, assemble and review the issue |
+| [`twir-issue`](.agents/skills/twir-issue/SKILL.md) | start an issue (`/twir-issue <n>`): set up the main session and its sub-sessions, hand approved sections and additions to the main session, assemble and review the issue |
 | [`twir-editorial-line`](.agents/skills/twir-editorial-line/SKILL.md) | select, triage, rank or trim links; decide whether an item belongs; check the link budget |
 | [`twir-writing-style`](.agents/skills/twir-writing-style/SKILL.md) | draft, rewrite or review any TWIR text: item lines, comments, headlines, intro, issue title |
 | [`twir-reading-links`](.agents/skills/twir-reading-links/SKILL.md) | need the content of any link: articles, client-side rendered pages, X and Bluesky posts, threads, replies, GitHub, videos |
