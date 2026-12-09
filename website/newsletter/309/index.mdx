@@ -1,14 +1,18 @@
 ---
 slug: /309
-title: "This Week In React #309: ..."
+title: "This Week In React #309: Motion, shadcn, Laravel, Web Components, React Hook Form, Torph, CSS Hooks, Preact, React Aria | RN 0.89, NitroUI, Yoga, SwiftPM, RNW, Screens, Skia, Expo Orbit, Re.Pack | TypeScript, Node.js, TC39, ESLint, pnpm, Hono, ArkType"
 authors: [slorber, janjaworski]
 date: 12-09-2026
 unlisted: true
 ---
 
-Hi everyone!
+Hi everyone, [Seb](https://x.com/sebastienlorber) and [Jan](https://x.com/jaworek3211) here 👋!
 
-<Todo />
+This week is rather quiet on the React side. Motion 15 ships an adaptive acceleration engine and debunks some animation performance myths. shadcn/ui now supports Vercel's new UI SDK. Laravel was reimplemented in Rust and Go, with Inertia-based React pages out of the box.
+
+On mobile, React Native 0.89 is out: its template now uses SwiftPM instead of CocoaPods, and layout animations can now run natively. Callstack and Margelo unveiled NitroUI, a React framework that runs on the UI thread and isn't React Native.
+
+Elsewhere, TypeScript 7.1 RC brings the new TypeScript API and Content Mappers. Import Text reached stage 4 at TC39. ESLint explained why it won't be rewritten in Rust.
 
 Let's dive in!
 
@@ -41,10 +45,24 @@ Engineers at Notion save 5 hours per week and feel like they work twice as fast.
 
 ## ⚛️ React {#react}
 
-<Todo />
-
 - 💸 [The No BS rich text editor for business-critical content | TinyMCE](https://www.tiny.cloud/?utm_source=react_newsletter&utm_medium=email&utm_campaign=tiny_2026q4_react_newsletter_collab&utm_content=newsletter_feature)
+- 📜 [React Loves Web Components (Mostly)](https://marmelab.com/blog/2026/12/03/react-loves-web-components-mostly.html) \- Running 9 experiments to see if React 19's Custom Element support is good enough to ship a design system with it. Mostly: custom event names, load order and SSR hydration still need care.
+- 📜 [Visual regression testing for Next.js App Router](https://argos-ci.com/blog/nextjs-visual-regression-testing) \- Recipes to stabilize Playwright screenshots despite lazy `next/image` placeholders, streamed Suspense boundaries, and Server Component data that `page.route()` can't mock.
+- 📜 [React Forms Beyond onSubmit: action Prop With and Without useActionState](https://www.gmoniava.com/blog/react-forms-beyond-onsubmit-useactionstate)
+- 📜 [How React Fiber Works](https://www.bengubler.com/posts/2026-12-05-react-fiber-architecture)
 - 💸 [Sentry - Metric changed? Find out why. Join our live workshop Dec. 10 to instrument metrics, traces, logs, and errors. Save your spot.](https://sentry.io/resources/metrics-workshop/?utm_source=thisweekinreact&utm_medium=paid-community&utm_campaign=metrics-fy27q4-metricsworkshop&utm_content=newsletter-react-link-register)
+- 📦 [Motion 15 \- Adaptive acceleration engine, 30% smaller `motion.div`, drag and layout loaded on demand, faster layout and SVG animations](https://motion.dev/magazine/surprising-findings-of-motion-performance-lab) \- Motion built a Performance Lab and debunks some myths, such as hardware-accelerated animations always being faster. Motion's new adaptive acceleration engine uses the GPU by default, but relies more on the main thread when that gives higher frame rates.
+- 📦 [CSS Hooks 4.0 \- CSS-only inherited flags, `mergeStyles` with property conflict checks, serializable conditional styles, `@scope` hooks](https://nsaunders.dev/posts/css-hooks-v4/) \- This innovative library coming with React bindings pushes the state of the art of what we can do with pure inline styles.
+- 📦 [shadcn CLI 4.24 \- New UI SDK base (beta)](https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.0) \- shadcn/ui now supports 4 headless libraries: Base UI, Radix, React Aria and Vercel's new UI SDK.
+- 📦 [Laravel Rust and Laravel Go \- Laravel reimplemented in Rust and Go (beta)](https://laravel.com/blog/introducing-laravel-for-go) \- Laravel bets that teams building with AI will pick fast, type-safe, compiled languages over PHP. Both come with React and Inertia out of the box: server handlers pass props straight to your React pages, with no API in between.
+- 📦 [React Aria 1.23 \- ProgressList and Wizard components, editable Slider, handle-only drag and drop, custom focus restoration](https://react-aria.adobe.com/releases/v1-23-0)
+- 📦 [React Hook Form 7.93 \- Built-in DevTools, bug fixes, performance improvements](https://github.com/react-hook-form/react-hook-form/releases/tag/v7.93.0)
+- 📦 [ESLint Plugin React “You Might Not Need An Effect” 1.4 \- `useReducer` state support, React 19 `use(Context)` treated like `useContext`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect/releases/tag/v1.4.0)
+- 📦 [Torph \- Animated text morphing for React, Vue, Svelte and vanilla JS, now with 25+ transition plugins](https://torph.dev/)
+- 📦 [Preact 11.3 \- Faster JSX creation in React compat mode, deep invalid nesting warnings, useId fixes](https://github.com/preactjs/preact/releases/tag/11.3.0)
+- 📦 [React Chaos 2.0 \- Chaos engineering, makes components throw while they render \- Rebuilt, seeded, replayable](https://github.com/jchiatt/react-chaos/releases/tag/v2.0.0)
+- 📦 [dx-styles 1.6 → 1.7 \- Atomic CSS output option, cascade layer option, faster class joining at render time](https://dx-styles.dev/blog/atomic-css-in-dx-styles/)
+- 🎥 [Kent C. Dodds \- I Migrated Kody From Remix to TanStack Start and Redact](https://www.youtube.com/watch?v=ouYp-wz0K0w) \- Redact is Tanner Linsley's experimental, smaller React.
 
 <SubscribeFormEmbed placement="middle" />
 
@@ -67,23 +85,92 @@ OTA updates without the hit-and-hope. With Patch you can:
 
 ## 📱 React-Native {#react-native}
 
-<Todo />
+![React Native 0.89](/emails/issues/309/react-native-089.jpg)
+
+[**React Native 0.89**](https://reactnative.dev/blog/2026/12/09/react-native-0.89)
+
+React Native 0.89 is out with React 19.3. The biggest changes are in the iOS build setup and native animations, alongside a handful of smaller additions to the APIs and developer tools.
+
+Key callouts:
+
+- **Swift Package Manager by default:** New apps created with the Community CLI now use SwiftPM instead of CocoaPods. The first build after adding a native library now works without extra commands. CocoaPods is still fully supported: new projects can opt out, and existing apps keep it until they switch.
+- **Animations on the native driver:** The Shared Animation Backend is now on by default, so layout animations (height, margin, padding and more) can run natively instead of on the JS thread.
+- **iPhone Duo:** `ScrollView` and `FlatList` can now handle the iPhone Duo's side rail on their own, so most lists no longer need a nested `SafeAreaView`.
+- **Faster dev server:** Metro 0.88 speeds up the dev server for projects that don't use Watchman, the file-watching tool Metro picks up when it's installed. Without it, the dev server is now ready to bundle about 2.5–3x sooner on Linux and Windows, and about 15% sooner on macOS.
+- **`structuredClone` and `DOMException`** are globals now, like on the web, so you can deep-copy objects out of the box.
+- **`useAppState`:** A new hook that re-renders your component when the app state changes.
+- **DevTools:** The Performance panel gets a Frames track with screenshots, while React DevTools 8 adds a Suspense panel.
+- **Breaking changes:** Android targetSdk 37, `@react-native/community-cli-plugin` required in devDependencies, more Legacy Architecture APIs removed.
+
+---
+
+![NitroUI Puts React on the UI Thread](/emails/issues/309/nitroui.jpg)
+
+[**NitroUI Puts React on the UI Thread**](https://www.callstack.com/blog/nitroui-puts-react-on-the-ui-thread)
+
+Callstack and Margelo's "secret React mobile framework" now has a name. NitroUI is an open-source framework for building native iOS and Android apps with React and TypeScript. It is React, but it is not React Native: React runs on the UI thread and updates native views synchronously, with no asynchronous render pass to wait for. Native code can call your JavaScript and use the result in the same frame, so long lists scroll without blank rows and controlled text inputs stay in sync.
+
+Key callouts:
+
+- **Fast launches:** Release builds compile React, its reconciler, and the NitroUI renderer to native code with Static Hermes, while your app code ships as Hermes bytecode and keeps fast refresh and OTA updates.
+- **Nitro underneath:** Existing Nitro Modules work with minor changes once they're on Nitro V1.
+- **Adopt it screen by screen:** It runs inside an existing native app, so you can start small and migrate flow by flow.
+- **A young ecosystem:** A [community directory](https://www.nitro.directory/) already lists dozens of packages. Web support is planned, with no date yet.
+
+Callstack doesn't position it against React Native, but against a native rewrite: "React Native is not going anywhere, and neither is our work on it". The launch still sparked a debate: a community benchmark put NitroUI ahead on app size and launch speed, and 𝕏 [Krzysztof Magiera](https://x.com/kzzzf/status/2128534560015048962) questioned its methodology. Expo engineers replied that 𝕏 [React Native can be made faster too](https://x.com/zoontek/status/2129889288020169029).
+
+Related resources:
+
+- 📦 [Unistyles for NitroUI 0.1](https://github.com/jpudysz/react-native-unistyles/releases/tag/unistyles%400.1.0)
+- 🎥 [Code with Beto \- I Tried NitroUI: Is It Better Than Expo's Exact?](https://www.youtube.com/watch?v=ZoVVEPBopmA)
+- 🎥 [Callstack Livestream \- To React or Not to React: Expo Exact vs. NitroUI](https://www.youtube.com/watch?v=4gklZZdnlNc)
+
+---
 
 - 💸 [PostHog - Multimodal models need video. We froze time to give it to them](https://go.posthog.com/twir-dec9)
+- 🐦 [Yoga's upcoming features \- CSS Grid and Lanes, block layout, flexbox fixes, 30% fewer CPU instructions](https://x.com/JI/status/2128387938916700396)
+- 💬 [React Native proposal \- Sync and async events from native to JS \- Proposed `on<Event>Sync` props for flicker-free controlled inputs](https://github.com/react-native-community/discussions-and-proposals/discussions/1043) \- The same async-event lag NitroUI sidesteps by running React on the UI thread.
+- 📖 [React Navigation 8 docs \- Framework integrations guide for React-based frameworks](https://reactnavigation.org/docs/8.x/framework-integrations/)
+- 📜 [Native Buffers and the Heartbeat of a Frame](https://wcandillon.dev/article/native-buffers-and-the-heartbeat-of-a-frame) \- A deep dive into native buffers and how Skia uses them, from camera and video feeds to charts that only redraw when their data changes. It also explains why, unlike in the browser, React Native's `requestAnimationFrame` isn't tied to the screen.
+- 📜 [Re.Pack Cut Expensify's Warm Production Bundling by 82%](https://www.callstack.com/blog/re-pack-cut-expensifys-warm-production-bundling-by-82) \- Web and native now build on the same Rspack \+ OXC React Compiler setup, so compiler behavior is verified once and the config is shared.
 - 💸 [Maestro MCP - Agentic UI testing for React Native apps, free and open source, about 5 minutes to set up](https://docs.maestro.dev/get-started/maestro-mcp?utm_source=this-week-in-react)
+- 📦 [React Native Web 0.22 RC \- React 19 required, ESM-only, built-in TypeScript types, `PlatformColor` and `useAnimatedValue`](https://github.com/necolas/react-native-web/releases/tag/0.22.0-rc.0)
+- 📦 [Screens 4.31 \- SPM support, RN 0.89, tab-switch animation toggle, `SplitView` and `Stack` v4 improvements](https://github.com/software-mansion/react-native-screens/releases/tag/4.31.0)
+- 📦 [Nano Icons 1.1 \- Opt-in `viewBox` fit for symbols, faster iOS drawing, Next.js support](https://swmansion.com/changelog/react-native-nano-icons-1-1-0/)
+- 📦 [Voltra 2.8 \- Redraw at known times, runtime widget choices, Android Home Screen reconfigure](https://github.com/callstackincubator/voltra/releases/tag/v2.8.0)
+- 📦 [Stim 2.3 \- Project plugins build iOS apps, Exact moves to a plugin, idle workspaces keep outputs](https://github.com/appandflow/stim/releases/tag/v2.3.0)
+- 📦 [Skia 3.14 \- Named errors instead of null results, image decoding off the JS thread, GPU memory budgets, faster animated replays](https://github.com/wcandillon/react-native-skia/releases/tag/v3.14.0)
+- 📦 [Test Renderer 1.3.2 → 1.3.3 \- `createPortal` and native containers, `flushSync`, `createRefValue`](https://github.com/mdjastrzebski/test-renderer/releases)
+- 📦 [e2e Desktop \- Test native macOS apps with the same API, 4x faster than XCUITest](https://e2e.com/blog/test-your-macos-app-with-e2e)
+- 📦 [Keyboard Controller 1.25 \- `onSync` keyboard state, late-attached selection, consistent Android events](https://kirillzyusko.github.io/react-native-keyboard-controller/blog/release-1-25)
+- 📦 [Expo Orbit 2.10 \- Install any IPA with a free Apple ID over Wi-Fi, auto-renewing profiles, iOS simulator virtual camera](https://github.com/expo/orbit/releases/tag/expo-orbit-v2.10.0)
+- 📦 [Re.Pack 5.5 \- `jsonParse` option bundles JSON as objects, faster on Hermes](https://github.com/callstack/repack/releases/tag/%40callstack%2Frepack%405.5.0)
+- 📦 [Sentry 8.38 \- Report Android JS thread hangs as errors, Hermes reload crash fix, sleep-proof timestamps](https://github.com/getsentry/sentry-react-native/releases/tag/8.38.0)
+- 🤖 [Agent Sim \- iOS simulators for AI agents on Linux VMs, no Mac or GPU](https://github.com/Developing-Gamer/agent-sim)
+- 🤖 [Argent 0.36 → 0.38 \- Physical iPhone profiling and JS debugging, bundled Cloud client, E2E test vars and `shutdown:` steps, `system-settings` tool](https://github.com/software-mansion/argent/releases)
+- 🤖 [Simlock 0.10 → 0.11 \- Sandboxed iOS simulators, lease handover credentials, phone enrolment, viewer role, warm pool deprecated](https://github.com/callstackincubator/simlock/releases)
+- 🎙️ [RNR 378 \- SwiftPM for React Native](https://infinite.red/react-native-radio/rnr-378-swiftpm-for-react-native)
 
 ---
 
 ## 🔀 Other {#other}
 
-<Todo />
+- 🔐 [Node.js security releases \- 26.15, 24.24 and 22.24 fix 4 high severity vulnerabilities](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
+- 👀 [TC39 \- 117th meeting outcome \- Import Text stage 4, `Math.fma` stage 2.7, Bitwise Counting stage 2](https://github.com/tc39/proposals/commits/main?since=2026-11-30&until=2026-12-04) \- There’s now a standard way to import files (including code) as text, particularly useful for documentation websites.
+- 💬 [ESLint \- Modernization plan and “Why not rewrite ESLint in Rust?”](https://github.com/eslint/eslint/discussions) \- ESLint plans TypeScript in core, async rules, multi-file rules and dependency-aware caching. It won't be rewritten in Rust: its plugin ecosystem is written in JS, and JS isn't that slow. Rust may still come through native modules, starting with the new parser.
+- 📜 [WebGPU for Two Computers](https://wcandillon.dev/articles/webgpu-for-two-computers) \- William Candillon treats the CPU/GPU bus like the client/server boundary of Dan Abramov’s “React for Two Computers”. His Rétine compiler splits one TypeScript program into JS and WGSL.
+- 📜 [What if your SVG could take arguments?](https://patrickbrosset.com/articles/2026-12-07-what-if-your-svg-could-take-arguments/) \- CSS Linked Parameters let you pass CSS values to an external SVG. All major browsers are actively working on this upcoming feature.
+- 📜 [Shopify \- How swapping a CSS selector for an attribute improved mobile INP by 20%](https://performance.shopify.com/blogs/blog/how-swapping-a-css-selector-for-an-attribute-improved-mobile-inp-by-20) \- A single selector like `:has(.active) > .child *` made Chrome restyle thousands of elements on each tap.
+- 📦 [TypeScript 7.1 RC \- New TypeScript API, Content Mappers, Import Attributes in Ambient Modules, source phase imports, stable `es2026` lib/target](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/) \- Stable in about two weeks. Very exciting release introducing the new TypeScript API. Content Mappers are really useful to typecheck external files such as MDX, Astro, CSS Modules, SQL, and more. New since the beta: TS can now run in the browser through WebAssembly (experimental), already powering the playground.
+- 📦 [pnpm 12.23 → 12.28 \- Install CLI tools with `aqua:` and `gh-release:`, Rust crates, `pnpm audit deprecations`, install checks footer, security fixes](https://pnpm.io/blog?type=releases) \- Can now install tools like `jq` or the GitHub CLI as dev dependencies.
+- 📦 [Hono 5.0 \- Smaller, agent-first CLI, ESM-only, `defineHandler()`, Signals for Hono JSX](https://github.com/honojs/hono/releases/tag/v5.0.0)
+- 📦 [ArkType 3.0 \- Precompiled validators, faster than Zod 4, one-prompt Zod migration, codecs](https://arktype.io/docs/blog/3.0)
+- 📦 [Valibot 1.6 \- Faster TypeScript checks, faster runtime validation, `trimmed` and `nonTrimmed` actions, stricter format validation](https://valibot.dev/blog/valibot-v1.6-release-notes/)
 
 ---
 
 ## 🤭 Fun {#fun}
 
-<Todo />
-
-![alt](/emails/issues/ISSUENUMBER/meme.jpg)
+![We used to “read” the “diff” before approving the “PR”. All 40 lines of it: Grampa Simpson telling stories to kids](/emails/issues/309/meme.jpg)
 
 See ya! 👋
