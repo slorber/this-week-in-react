@@ -176,6 +176,7 @@ title: "This Week In React #302: Next.js, React Router, DevTools, Security, shad
 
 - Three keyword groups (React | React Native | Other), separated by ` | `, with keywords separated by `, `.
 - 5–10 keywords per group, usually 6–8 (observed).
+- Rule from the editor: **keep the whole title under about 230 characters**, including the `This Week In React #<n>: ` prefix. Titles of #290–#308 measure 194–250. Trim first by shortening names readers still recognize (`Hook Form`, `Orbit`), then by dropping the last keywords of the Other group, which can go down to 5. On #309, the editor cut a 251-character draft to 216 this way.
 - Short names readers recognize at a glance: projects, libraries, topics ("Security", "Design Systems"). Versions rarely, mostly for RN and Expo (`RN 0.88`, `Expo 58`).
 - **Most impactful first** within each group: see "Ranking by impact" below.
 - Sponsors stay out of it, except a sponsor's major news, as for the intro.
