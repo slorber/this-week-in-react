@@ -40,6 +40,7 @@ The ` \- ` separator comes from the Google Docs export and renders exactly like 
 | 📦 Release | `<Name> <version> - <keyword highlights>` | `React Router 8.5 - Deprecated view transition APIs, unstable API-only mode` |
 | 📦 Release range | `<Name> <from> → <to> - <highlights>` | `Vinext 1.2 → 1.3 - 69% fewer JS requests per page, 5x faster cold starts, cache key collision fixes` |
 | 📦 New project | `<Name> - <objective description>` | `React Trees Playground - Paste React code, see its parent and owner trees` |
+| 📦 Release of a little-known project | `<Name> <version> - <what it is> - <highlights>` | `Talata 0.4 - Drop-in faster replacement for remark - Now parses MDX` |
 | 📜 Article | The article's title, cleaned up if needed | `Pure UI in the Agentic Era` |
 | 👀 PR | `<Project> PR - <what>` | `` Next.js PR - `<Link prefetch="navigation">` ``, `React Native PR - ResizeObserver` |
 | 👀 / 📖 Docs | `<Project> docs - <topic>` | `React docs - React DevTools for agents` |
@@ -60,6 +61,12 @@ Releases (curator guide):
 - Don't include a release with nothing interesting to highlight.
 
 New projects, or projects featured for the first time (curator guide): replace the keywords with an **objective project description**, inspired by the GitHub repo description, the landing page or the SEO tags. Format it as a release even if there's an introduction blog post.
+
+Rule from the editor: when readers likely don't know the project, but the release has highlights worth listing, **combine both parts** with two separators: `<Name> <version> \- <what it is> \- <highlights>`.
+
+- **Keep the description very concise**, a few words: the link label must not end up much longer than a usual release title. Cut highlights rather than lengthen the description.
+- **Keep the two parts apart with the second ` \- `.** Never merge the description into the highlights: it makes the label unreadable. The second dash isn't a mistake, so don't "fix" it in reviews.
+- Examples: `Ink 8.0 \- React CLI renderer \- React 19.3+, scrollable Box views, any Node stream for stdio, many rendering fixes` (#300), `Talata 0.4 \- Drop-in faster replacement for remark \- Now parses MDX` (#307), `GTKX 2.0 \- React for native GTK and Adwaita apps on Linux \- Adwaita by default, smaller builds, native Storybook explorer, tabbed documents` (#308). On #309, the editor kept `React Chaos 2.0 \- Chaos engineering, makes components throw while they render \- Rebuilt, seeded, replayable` over an agent rewrite that merged the description into the highlights and treated the second dash as a mistake.
 
 Articles (curator guide): if a title is too long, click-bait or weirdly capitalized, rewrite it so that all titles are consistent. **Title case isn't weird capitalization**: keep the original title case of an article or announcement, like webpack's "CSS and HTML Are Built In", instead of lowercasing it to match the other items, and don't flag it in reviews. Rewrite only truly odd casing, like all caps or random capitals.
 
