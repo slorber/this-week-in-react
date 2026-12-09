@@ -76,7 +76,17 @@ OTA updates without the hit-and-hope. With Patch you can:
 
 ## 🔀 Other {#other}
 
-<Todo />
+- 🔐 [Node.js security releases \- 26.15, 24.24 and 22.24 fix 4 high severity vulnerabilities](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
+- 👀 [TC39 \- 117th meeting outcome \- Import Text stage 4, `Math.fma` stage 2.7, Bitwise Counting stage 2](https://github.com/tc39/proposals/commits/main?since=2026-11-30&until=2026-12-04) \- There’s now a standard way to import files (including code) as text, particularly useful for documentation websites.
+- 💬 [ESLint \- Modernization plan and “Why not rewrite ESLint in Rust?”](https://github.com/eslint/eslint/discussions) \- ESLint plans TypeScript in core, async rules, multi-file rules and dependency-aware caching. It won't be rewritten in Rust: its plugin ecosystem is written in JS, and JS isn't that slow. Rust may still come through native modules, starting with the new parser.
+- 📜 [WebGPU for Two Computers](https://wcandillon.dev/articles/webgpu-for-two-computers) \- William Candillon treats the CPU/GPU bus like the client/server boundary of Dan Abramov’s “React for Two Computers”. His Rétine compiler splits one TypeScript program into JS and WGSL.
+- 📜 [What if your SVG could take arguments?](https://patrickbrosset.com/articles/2026-12-07-what-if-your-svg-could-take-arguments/) \- CSS Linked Parameters let you pass CSS values to an external SVG. All major browsers are actively working on this upcoming feature.
+- 📜 [Shopify \- How swapping a CSS selector for an attribute improved mobile INP by 20%](https://performance.shopify.com/blogs/blog/how-swapping-a-css-selector-for-an-attribute-improved-mobile-inp-by-20) \- A single selector like `:has(.active) > .child *` made Chrome restyle thousands of elements on each tap.
+- 📦 [TypeScript 7.1 RC \- New TypeScript API, Content Mappers, Import Attributes in Ambient Modules, source phase imports, stable `es2026` lib/target](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/) \- Stable in about two weeks. Very exciting release introducing the new TypeScript API. Content Mappers are really useful to typecheck external files such as MDX, Astro, CSS Modules, SQL, and more. New since the beta: TS can now run in the browser through WebAssembly (experimental), already powering the playground.
+- 📦 [pnpm 12.23 → 12.28 \- Install CLI tools with `aqua:` and `gh-release:`, Rust crates, `pnpm audit deprecations`, install checks footer, security fixes](https://pnpm.io/blog?type=releases) \- Can now install tools like `jq` or the GitHub CLI as dev dependencies.
+- 📦 [Hono 5.0 \- Smaller, agent-first CLI, ESM-only, `defineHandler()`, Signals for Hono JSX](https://github.com/honojs/hono/releases/tag/v5.0.0)
+- 📦 [ArkType 3.0 \- Precompiled validators, faster than Zod 4, one-prompt Zod migration, codecs](https://arktype.io/docs/blog/3.0)
+- 📦 [Valibot 1.6 \- Faster TypeScript checks, faster runtime validation, `trimmed` and `nonTrimmed` actions, stricter format validation](https://valibot.dev/blog/valibot-v1.6-release-notes/)
 
 ---
 
