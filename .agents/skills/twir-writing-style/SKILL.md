@@ -67,6 +67,9 @@ Rule from the editor: when readers likely don't know the project, but the releas
 - **Keep the description very concise**, a few words: the link label must not end up much longer than a usual release title. Cut highlights rather than lengthen the description.
 - **Keep the two parts apart with the second ` \- `.** Never merge the description into the highlights: it makes the label unreadable. The second dash isn't a mistake, so don't "fix" it in reviews.
 - Examples: `Ink 8.0 \- React CLI renderer \- React 19.3+, scrollable Box views, any Node stream for stdio, many rendering fixes` (#300), `Talata 0.4 \- Drop-in faster replacement for remark \- Now parses MDX` (#307), `GTKX 2.0 \- React for native GTK and Adwaita apps on Linux \- Adwaita by default, smaller builds, native Storybook explorer, tabbed documents` (#308). On #309, the editor kept `React Chaos 2.0 \- Chaos engineering, makes components throw while they render \- Rebuilt, seeded, replayable` over an agent rewrite that merged the description into the highlights and treated the second dash as a mistake.
+- **The same goes for the comment.** When readers likely don't know the project, the comment first explains what it is, even if the title already lists the features. Don't replace that with another feature: a feature only means something once readers know the project. On #309, the editor kept a CSS Hooks 4.0 comment that reminds readers what the library is ("This innovative library coming with React bindings pushes the state of the art of what we can do with pure inline styles"), over an agent suggestion that described the new flags feature instead.
+
+The idea behind both, in the editor's words: a reader must understand what a project is about before seeing a list of features for a project they don't know.
 
 Articles (curator guide): if a title is too long, click-bait or weirdly capitalized, rewrite it so that all titles are consistent. **Title case isn't weird capitalization**: keep the original title case of an article or announcement, like webpack's "CSS and HTML Are Built In", instead of lowercasing it to match the other items, and don't flag it in reviews. Rewrite only truly odd casing, like all caps or random capitals.
 
@@ -81,7 +84,7 @@ Observed: titles have a median length of 70 characters, and 90% are under 110 (#
 ### Comments
 
 - **Optional** (curator guide): it's not needed to comment on everything, and it's better not to comment than to make a wrong or useless comment. About half the items have none (observed).
-- **What the title doesn't say**: why it matters, the main change, who should care. Never repeat the title.
+- **What the title doesn't say**: why it matters, the main change, who should care. Never repeat the title. For a project readers likely don't know, start with what it is (see the release title rules above).
 - **Length** (observed): median 138 characters, rarely more than 270. One sentence by default, two or three for items that deserve it (see "How much space an item gets" in `twir-editorial-line`).
 - **Who adopts it next**: for a new tool or a big rewrite, say so when the sources do, like "Coming in Rspack 2.3" for SWC Next.
 - **Lead with the angle** for important items: "Exciting news for SPA / client-side routing frameworks!", "The real highlight is…", "Upgrade now!" for severe vulnerabilities.
