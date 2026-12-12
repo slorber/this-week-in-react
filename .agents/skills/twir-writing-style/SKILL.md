@@ -40,6 +40,7 @@ The ` \- ` separator comes from the Google Docs export and renders exactly like 
 | 📦 Release | `<Name> <version> - <keyword highlights>` | `React Router 8.5 - Deprecated view transition APIs, unstable API-only mode` |
 | 📦 Release range | `<Name> <from> → <to> - <highlights>` | `Vinext 1.2 → 1.3 - 69% fewer JS requests per page, 5x faster cold starts, cache key collision fixes` |
 | 📦 New project | `<Name> - <objective description>` | `React Trees Playground - Paste React code, see its parent and owner trees` |
+| 📦 Release of a little-known project | `<Name> <version> - <what it is> - <highlights>` | `Talata 0.4 - Drop-in faster replacement for remark - Now parses MDX` |
 | 📜 Article | The article's title, cleaned up if needed | `Pure UI in the Agentic Era` |
 | 👀 PR | `<Project> PR - <what>` | `` Next.js PR - `<Link prefetch="navigation">` ``, `React Native PR - ResizeObserver` |
 | 👀 / 📖 Docs | `<Project> docs - <topic>` | `React docs - React DevTools for agents` |
@@ -61,6 +62,15 @@ Releases (curator guide):
 
 New projects, or projects featured for the first time (curator guide): replace the keywords with an **objective project description**, inspired by the GitHub repo description, the landing page or the SEO tags. Format it as a release even if there's an introduction blog post.
 
+Rule from the editor: when readers likely don't know the project, but the release has highlights worth listing, **combine both parts** with two separators: `<Name> <version> \- <what it is> \- <highlights>`.
+
+- **Keep the description very concise**, a few words: the link label must not end up much longer than a usual release title. Cut highlights rather than lengthen the description.
+- **Keep the two parts apart with the second ` \- `.** Never merge the description into the highlights: it makes the label unreadable. The second dash isn't a mistake, so don't "fix" it in reviews.
+- Examples: `Ink 8.0 \- React CLI renderer \- React 19.3+, scrollable Box views, any Node stream for stdio, many rendering fixes` (#300), `Talata 0.4 \- Drop-in faster replacement for remark \- Now parses MDX` (#307), `GTKX 2.0 \- React for native GTK and Adwaita apps on Linux \- Adwaita by default, smaller builds, native Storybook explorer, tabbed documents` (#308). On #309, the editor kept `React Chaos 2.0 \- Chaos engineering, makes components throw while they render \- Rebuilt, seeded, replayable` over an agent rewrite that merged the description into the highlights and treated the second dash as a mistake.
+- **The same goes for the comment.** When readers likely don't know the project, the comment first explains what it is, even if the title already lists the features. Don't replace that with another feature: a feature only means something once readers know the project. On #309, the editor kept a CSS Hooks 4.0 comment that reminds readers what the library is ("This innovative library coming with React bindings pushes the state of the art of what we can do with pure inline styles"), over an agent suggestion that described the new flags feature instead.
+
+The idea behind both, in the editor's words: a reader must understand what a project is about before seeing a list of features for a project they don't know.
+
 Articles (curator guide): if a title is too long, click-bait or weirdly capitalized, rewrite it so that all titles are consistent. **Title case isn't weird capitalization**: keep the original title case of an article or announcement, like webpack's "CSS and HTML Are Built In", instead of lowercasing it to match the other items, and don't flag it in reviews. Rewrite only truly odd casing, like all caps or random capitals.
 
 Security items:
@@ -74,7 +84,7 @@ Observed: titles have a median length of 70 characters, and 90% are under 110 (#
 ### Comments
 
 - **Optional** (curator guide): it's not needed to comment on everything, and it's better not to comment than to make a wrong or useless comment. About half the items have none (observed).
-- **What the title doesn't say**: why it matters, the main change, who should care. Never repeat the title.
+- **What the title doesn't say**: why it matters, the main change, who should care. Never repeat the title. For a project readers likely don't know, start with what it is (see the release title rules above).
 - **Length** (observed): median 138 characters, rarely more than 270. One sentence by default, two or three for items that deserve it (see "How much space an item gets" in `twir-editorial-line`).
 - **Who adopts it next**: for a new tool or a big rewrite, say so when the sources do, like "Coming in Rspack 2.3" for SWC Next.
 - **Lead with the angle** for important items: "Exciting news for SPA / client-side routing frameworks!", "The real highlight is…", "Upgrade now!" for severe vulnerabilities.
@@ -166,6 +176,7 @@ title: "This Week In React #302: Next.js, React Router, DevTools, Security, shad
 
 - Three keyword groups (React | React Native | Other), separated by ` | `, with keywords separated by `, `.
 - 5–10 keywords per group, usually 6–8 (observed).
+- Rule from the editor: **keep the whole title under about 230 characters**, including the `This Week In React #<n>: ` prefix. Titles of #290–#308 measure 194–250. Trim first by shortening names readers still recognize (`Hook Form`, `Orbit`), then by dropping the last keywords of the Other group, which can go down to 5. On #309, the editor cut a 251-character draft to 216 this way.
 - Short names readers recognize at a glance: projects, libraries, topics ("Security", "Design Systems"). Versions rarely, mostly for RN and Expo (`RN 0.88`, `Expo 58`).
 - **Most impactful first** within each group: see "Ranking by impact" below.
 - Sponsors stay out of it, except a sponsor's major news, as for the intro.
