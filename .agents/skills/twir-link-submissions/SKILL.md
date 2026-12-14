@@ -108,7 +108,7 @@ Reply in chat:
 
 **Keep the review concise.** Each line is one or two short sentences, with only the one or two facts that decide it. No nested bullets, no wall of text: the editor asks for the details when he wants them.
 
-**Link the rejection reasons instead of explaining them.** On the 📰 line, name each reason that applies as a link to its section of the submit page: "❌ reject, [commercial product](https://thisweekinreact.com/submit#rejected-commercial), [too new](https://thisweekinreact.com/submit#rejected-too-new)".
+**Link the rejection reasons instead of explaining them.** On the 📰 line, name each reason that applies as a link to its section of the submit page: "❌ reject, [commercial product](https://thisweekinreact.com/submit#rejected-commercial), [too new](https://thisweekinreact.com/submit#rejected-too-new)". This verdict format is for the editor only, never for a reply draft.
 
 Link every profile you found, always in this order: Kit, X, GitHub, LinkedIn. The Kit link is the subscriber's page, `https://app.kit.com/subscribers/<id>`, with the `id` the Kit connector returns.
 
@@ -119,10 +119,11 @@ Link every profile you found, always in this order: Kit, X, GitHub, LinkedIn. Th
 The submit page promises a reply to everyone who respects the rules, and we can reply to the others too. **Draft a reply for every submission, in chat.**
 
 - **Up to 3/5, draft two replies**: a short one, 2 to 4 short sentences, and a more detailed one. The editor picks one, edits it and sends it. Accepted: say in which issue it should appear, without promising it. Rejected: only say why the link doesn't match.
-- **In the short reply, favor a link to the rejection section over a longer explanation.** Give the primary reason in one sentence, linked to its section of the submit page (`https://thisweekinreact.com/submit#rejected-too-new`). Only name the other reasons, as links to their sections: "There are other reasons: [commercial product](…), [too niche](…)".
+- **In the short reply, favor a link to the rejection section over a longer explanation.** Give the primary reason in one sentence, linked to its section of the submit page (`https://thisweekinreact.com/submit#rejected-too-new`). Only name the other reasons, as links to their sections: "It's also a [commercial product](…), and quite [niche](…)."
 - **The detailed reply can explain each reason**, in a sentence or two, with the same links.
 - **Never say what would change our mind, and never suggest how to change the project**, in either reply. We explain why the link doesn't match. We don't encourage the sender to reshape their project until it borderline matches the editorial line.
 - **Lay each reply out in short paragraphs separated by blank lines**: the greeting, the reason, the link, the sign-off. Never one single block of text.
 - **From 4/5, draft a very short reply that only links to the submit page**, with no explanation: a sender who doesn't respect the rules has to figure it out on their own. For example: "Thanks, but it's not a fit. See https://thisweekinreact.com/submit".
+- **We answer a real human being, not as robots.** A reply never borrows the review's format: no "❌ reject", no verdict label, no score, no list of labels. The reasons come in normal sentences.
 - **Write in the editor's voice**: short, plain, a bit casual (see "Wording rules" in `twir-writing-style`).
 - **Never send a reply yourself.** The editor sends it.
