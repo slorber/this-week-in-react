@@ -110,7 +110,7 @@ Link every profile you found, always in this order: Kit, X, GitHub, LinkedIn. Th
 
 ## Reply drafts
 
-The submit page makes a promise: we reply to everyone who respects the rules. **Draft a reply for every submission, in chat.**
+The submit page makes a promise: we reply to everyone who respects the rules, and tell them why we feature their link or not. **Draft a reply for every submission, in chat.**
 
 - **Up to 3/5, draft a short reply**, 2 to 4 short sentences. Accepted: say in which issue it should appear, without promising it. Rejected: only say why the link doesn't match, and link the matching anchor of the submit page (`https://thisweekinreact.com/submit#rejected-too-new`).
 - **A rejection gives the primary reason only.** When there are other reasons, don't list them: say there are others, and point to the submit page.
