@@ -2,6 +2,10 @@
   // This file is not used in compilation. It is here just for a nice editor experience.
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": "."
-  }
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    // TypeScript 6 turns strict on by default, and the site code isn't strict yet
+    "strict": false
+  },
+  "exclude": [".docusaurus", "build"]
 }

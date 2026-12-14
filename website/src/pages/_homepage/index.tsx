@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type ReactNode } from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 import Quotes from "./quotes";
@@ -16,7 +16,7 @@ function HomeContent() {
   );
 }
 
-export default function Home(): JSX.Element {
+export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
   const experiment = useExperiment();
 

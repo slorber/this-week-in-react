@@ -32,7 +32,7 @@ function useSyncExternalStore<Snapshot>(
 ): Snapshot;`;
 
 export default function EmailCodeBlock(props: any) {
-  const ref = useRef<HTMLDivElement>();
+  const ref = useRef<HTMLDivElement>(null);
 
   const [copiedHTML, setCopiedHTML] = useState("");
 
@@ -45,7 +45,6 @@ export default function EmailCodeBlock(props: any) {
     // Seems useful to render code blocks in emails :/
     function divToSpan(div) {
       const span = document.createElement("span");
-      // @ts-expect-error
       span.style = `font-size: ${fontSize}px; line-height: ${lineHeight}px;`;
       while (div.firstChild) {
         span.appendChild(div.firstChild);

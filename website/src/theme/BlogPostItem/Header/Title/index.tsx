@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type ReactNode } from "react";
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import { useBlogPost } from "@docusaurus/plugin-content-blog/client";
@@ -9,7 +9,7 @@ import styles from "./styles.module.css";
 
 export default function BlogPostItemHeaderTitle({
   className,
-}: Props): JSX.Element {
+}: Props): ReactNode {
   const { metadata, isBlogPostPage } = useBlogPost();
   const { permalink, title: longTitle } = metadata;
   const TitleHeading = isBlogPostPage ? "h1" : "h2";
