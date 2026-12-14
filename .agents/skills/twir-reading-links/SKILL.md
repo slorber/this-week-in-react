@@ -61,6 +61,8 @@ x.com can't be read without logging in. The fxtwitter API is a public mirror tha
 | A single post | `curl -s https://api.fxtwitter.com/<user>/status/<id>` | `tweet.text`, `tweet.author`, `tweet.created_at`, `tweet.quote` (the quoted post), `tweet.media` |
 | The author's thread | `curl -s https://api.fxtwitter.com/2/thread/<id>` | `thread` (list of posts), `status` with `replies`, `quotes`, `likes` counts and `community_note` |
 
+**X articles** (`x.com/i/article/...` links): the request of the post that shares the article returns its full text in `tweet.article`, with the `title` and the paragraphs in `content.blocks[].text`. They often end with "Originally published at <url>": that URL is the canonical link (see "Find the canonical version of every post").
+
 The thread endpoint was only checked on single posts so far (it then returns a list of one). Update this table once it's confirmed on a real multi-post thread.
 
 fxtwitter limits: it doesn't return the content of replies or quote posts (only their counts), nor images, videos or protected accounts. It's a third-party service: when it's down, use a real browser.
