@@ -43,6 +43,7 @@ Ignore:
 - Anything a formatter like Prettier or Oxfmt fixes on its own, like an extra space at the end of a sentence. Never mention it.
 - The 💸 sponsor blocks and links, and the 🤭 Fun section.
 - Short sentences in a row, in the intro or a comment. They're skimmable on purpose: never call them choppy (see "Wording rules" in `twir-writing-style`).
+- A comment that explains what a little-known project is, instead of a feature. Never propose to swap it for a feature (see the release title rules in `twir-writing-style`).
 
 Check:
 
