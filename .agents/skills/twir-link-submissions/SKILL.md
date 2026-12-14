@@ -17,7 +17,7 @@ The working agreements of `AGENTS.md` apply, chat first in particular. Read ever
 
 **Each submission is reviewed in its own session**: it's easier for the editor to review, and to come back to.
 
-- **The `<n> - Link submissions` session only gathers.** The editor pastes the submissions there: emails from the shared inbox, DMs, screenshots. For each one, it starts a session with the brief below, and keeps a table of them: link, session, then the editorial verdict and the greediness score once known. It reviews nothing itself, and hands nothing to another session unless the editor tells it to.
+- **The `<n> - Submissions` session only gathers.** The editor pastes the submissions there: emails from the shared inbox, DMs, screenshots. For each one, it starts a session with the brief below, and keeps a table of them: link, session, then the editorial verdict and the greediness score once known. It reviews nothing itself, and hands nothing to another session unless the editor tells it to.
 - **A submission session reviews one submission** ("Reviewing a submission" below), in chat with the editor.
 - **Keep the submission session's title short**, 20 to 50 characters when possible: `<n> - Submission: <project>`, like `310 - Submission: Nexity`. Use the project or the site, never the sender's name or the whole link.
 - A sender who submits several links gets one session for all of them.
