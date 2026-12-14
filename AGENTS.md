@@ -54,9 +54,9 @@ Detailed instructions live in [Agent Skills](https://agentskills.io) under `.age
 | [`twir-linkedin-post`](.agents/skills/twir-linkedin-post/SKILL.md) | draft the weekly LinkedIn announcement post |
 | [`twir-sponsor-stats`](.agents/skills/twir-sponsor-stats/SKILL.md) | measure the real clicks of sponsored links and sponsor blocks in Kit, without the security-scanner clicks |
 
-**The editorial line is public**: [`website/src/pages/editorial.mdx`](website/src/pages/editorial.mdx), served at https://thisweekinreact.com/editorial. It's written for readers too. It's the single source of truth: the `twir-editorial-line` skill only adds internal examples and measured patterns on top of it.
+**The editorial line is public**: [`website/src/pages/editorial.mdx`](website/src/pages/editorial.mdx), served at [thisweekinreact.com/editorial](https://thisweekinreact.com/editorial). It's written for readers too. It's the single source of truth: the `twir-editorial-line` skill only adds internal examples and measured patterns on top of it.
 
-**The page for link submitters** is [`website/src/pages/submit.mdx`](website/src/pages/submit.mdx), served at https://thisweekinreact.com/submit: how to submit a link, and the most common reasons a submission is rejected. It only sums up the editorial line and links to it, so a new selection rule goes to the editorial line first.
+**The page for link submitters** is [`website/src/pages/submit.mdx`](website/src/pages/submit.mdx), served at [thisweekinreact.com/submit](https://thisweekinreact.com/submit): how to submit a link, and the most common reasons a submission is rejected. It only sums up the editorial line and links to it, so a new selection rule goes to the editorial line first.
 
 The formatting rules and the emoji palette come from the [curator guide](website/src/pages/curator.mdx). When you change them in a skill, check whether the guide needs the same change.
 
