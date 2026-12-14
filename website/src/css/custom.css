@@ -73,8 +73,3 @@ TODO add navbar item config option to Docusaurus
 svg[class*="iconLanguage_"] {
   display: none;
 }
-
-/* Empty <Link id> anchors in MDX pages: keep the target below the sticky navbar */
-a[id]:not([href]) {
-  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
-}

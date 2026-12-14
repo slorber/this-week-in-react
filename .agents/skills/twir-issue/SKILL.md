@@ -13,12 +13,12 @@ Each issue is worked on by several sessions (or chats) in parallel:
 | React | `<n> - React` | Curation of the ⚛️ React section |
 | React Native | `<n> - React Native` | Curation of the 📱 React-Native section |
 | Other | `<n> - Other` | Curation of the 🔀 Other section |
-| Link submissions | `<n> - Link submissions` | Review of the links people send us (`twir-link-submissions`): rules check, greediness score, reply drafts |
+| Link submissions | `<n> - Link submissions` | The links people send us (`twir-link-submissions`): it gathers them, and starts one session per submission for the rules check, the greediness score and the reply draft |
 | Extra, when asked | `<n> - <topic>`, like `309 - Headline image` | Whatever the editor asks for: a feed, a headline, an image… |
 
 The sections are worked on independently and incrementally, in chat with the editor: reading feeds, pre-qualifying, qualifying, edits and iterations. When the editor approves a first version of a section, its session hands it to the main session, which puts it in the issue. The editors keep checking the news sources until the last minute, so more links come later: each section session hands its approved additions over the same way, until the send. The main session does no curation that belongs to a section.
 
-The link submissions session reviews the links people send us, in chat with the editor. It hands nothing to the main session: the editor pastes the links worth featuring into the draft, and their section's session takes them from there.
+The link submissions session is isolated by default. It gathers the links people send us, and starts one session per submission to review it (`twir-link-submissions`). It hands nothing over unless it's told to: when a link is good, the editors may paste it into its section themselves.
 
 The workflow works with any agent, or by hand: open one chat per sub-session, name it, and paste the brief below. The Claude Code specifics are at the end.
 
@@ -76,13 +76,12 @@ Work incrementally: when the editor approves a first version of the section, han
 ```md
 You are the `<n> - Link submissions` session of This Week In React issue #<n>. Name yourself `<n> - Link submissions` (rule 9 of AGENTS.md).
 
-Your job: review the link submissions the editor pastes in chat, with the twir-link-submissions skill. Read AGENTS.md, then load the skills as you need them: twir-link-submissions, twir-link-context, twir-reading-links, twir-editorial-line, twir-writing-style.
+Your job: gather the link submissions the editor pastes in chat, and start one session per submission to review it, as the twir-link-submissions skill says. Read AGENTS.md, then that skill.
 
 Rules:
 - Chat only (rule 1). Never edit the issue file, never commit, never push, never switch branches: the main session `<main>` owns the file and the PR.
 - The senders' names, addresses and messages stay in chat. Never send a reply yourself: the editor sends it.
-- No handoff: the editor pastes the links worth featuring into the draft, and their section's session takes them from there.
-- Setup changes (new rules, skill fixes) go to a separate session (rule 8).
+- You work on your own: hand nothing to another session unless the editor tells you to.
 ```
 
 ## Sub-session handoff
