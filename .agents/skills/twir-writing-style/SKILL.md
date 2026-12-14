@@ -15,6 +15,7 @@ Same sources as the `twir-editorial-line` skill: **rules** come from the editor,
 - **One short, plain sentence** that says why the item matters to React devs. The editor rejected dense, jargon-heavy lines several times.
 - **Write like the editor: short, simple sentences, as a non-native English speaker would.** Prefer two short sentences over one with a relative clause. Name the thing instead of using a vague "it": "a flag to remove the static content from the Flight payload", not "a flag that leaves it out of the payload".
 - **Never copy an announcement's sentences or verbosity.** Compress them into keywords (titles) or your own short sentence (comments).
+- **The editor's notes are ideas, not copy.** When the editor gives rough notes for a text, don't paste his wording as is, but keep his voice: plain, direct and a bit casual, like his newsletter intros and the FAQ of the [sponsor page](../../../website/src/pages/sponsor.mdx). Fix the grammar and the structure, and never polish his notes into formal prose: it reads like AI-generated content. Keep his wording only when he says it's the final text.
 - **Call out the React angle** of significant releases rather than generic features. For the R3F v10 alpha: works with React 19 `<Activity>`, StrictMode no longer rebuilds the Canvas.
 - **Never quote a number out of context.** On #302, a "2.9% lower cost" figure was quoted from a post that said the whole-app numbers weren't attributable to the work being described.
 

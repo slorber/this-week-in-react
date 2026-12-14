@@ -4,6 +4,7 @@ import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
 import BrowserWindow from "@site/src/components/BrowserWindow";
+import Anchor from "@site/src/components/Anchor";
 
 import SponsoringTabs, {
   SponsoringTabsStats,
@@ -22,6 +23,7 @@ export default {
   Tabs,
   TabItem,
   BrowserWindow,
+  Anchor,
   SponsoringTabs,
   SponsoringTabsStats,
   SponsoringTabsTestimonials,
