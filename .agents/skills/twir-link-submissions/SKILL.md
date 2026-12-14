@@ -53,7 +53,7 @@ In Claude Code desktop, start it as `twir-issue` starts its sub-sessions (see "I
 1. **Read the message.** Note the channel (a reply to a newsletter email, a cold email, a DM), what the sender claims (a reader? the author of the link? a free or open source project?) and what they ask for.
 2. **Read the link in full**, and what it takes to check the claims: the pricing page, the license, the sign-up flow, the repo's age and activity, the author's other projects.
 3. **Check who the sender is.** Never take "I love the newsletter" for granted. With the Kit connector, `list_subscribers` with their `email_address` and `status: "all"` tells if they are subscribed and since when, and `list_stats_for_a_subscriber` tells if they open the emails. Ask for nothing more than that. Without the connector, or for a DM without an address, write "not checked".
-4. **Find the sender's profiles**, to link them in the output: their Kit subscriber page first, then X, GitHub and LinkedIn. Take them from the message, its signature, the link and its author pages. Don't search the web for the sender's name.
+4. **Find the sender's profiles**, to link them in the output: Kit, X, GitHub and LinkedIn. Take them from the message, its signature, the link and its author pages. Don't search the web for the sender's name.
 5. **Check past coverage and the current draft**, as in step 4 of `twir-link-context`. A link we already featured, or that is already in the draft, needs no editorial verdict: say so.
 6. **Check the rules, score the greediness, give the editorial verdict** (below).
 7. **Write the output** in chat.
@@ -100,7 +100,7 @@ Reply in chat:
 - 💬 Reply: <the draft>
 ```
 
-Link only the profiles you found, in that order. The Kit link is the subscriber's page, `https://app.kit.com/subscribers/<id>`.
+Link every profile you found, always in this order: Kit, X, GitHub, LinkedIn. The Kit link is the subscriber's page, `https://app.kit.com/subscribers/<id>`, with the `id` the Kit connector returns.
 
 **For a link worth featuring (✅ or 🤔), add its draft item**: a `🚧` line with its 🤖 sub-items, in the format of `twir-link-context`, with the section it belongs to. It holds nothing about the sender. When the editors want it, they paste it into that section themselves.
 
