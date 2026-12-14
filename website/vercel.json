@@ -111,6 +111,16 @@
       "destination": "/newsletter/rss.xml",
       "permanent": true
     },
+    {
+      "source": "/editorial-line",
+      "destination": "/editorial",
+      "permanent": true
+    },
+    {
+      "source": "/fr/editorial-line",
+      "destination": "/fr/editorial",
+      "permanent": true
+    },
 
     {
       "source": "/social/x",

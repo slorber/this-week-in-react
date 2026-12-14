@@ -5,7 +5,7 @@ description: Apply the This Week In React (TWIR) editorial line - the public sel
 
 # TWIR editorial line
 
-**The editorial line itself is public**: [`website/src/pages/editorial-line.mdx`](../../../website/src/pages/editorial-line.mdx), served at https://thisweekinreact.com/editorial-line. **Read it first, every time.** It says what TWIR looks for, what it filters out, and what goes in each section.
+**The editorial line itself is public**: [`website/src/pages/editorial.mdx`](../../../website/src/pages/editorial.mdx), served at https://thisweekinreact.com/editorial. **Read it first, every time.** It says what TWIR looks for, what it filters out, and what goes in each section.
 
 This skill adds what agents need on top of it:
 
