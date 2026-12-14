@@ -22,7 +22,7 @@ export default function BrowserWindow({
   minHeight,
   url = "http://localhost:3000",
   className,
-}: Props): JSX.Element {
+}: Props): ReactNode {
   return (
     <div
       className={clsx(styles.browserWindow, className)}

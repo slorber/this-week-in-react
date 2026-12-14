@@ -37,7 +37,7 @@ export default function TweetQuote({
   job,
   children,
   ...props
-}: Props): JSX.Element {
+}: Props): ReactNode {
   const { withBaseUrl } = useBaseUrlUtils();
 
   const githubAvatar = github ? `https://github.com/${github}.png` : undefined;

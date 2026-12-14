@@ -44,7 +44,7 @@ function prepareFormHiddenElements(form: HTMLFormElement) {
 }
 
 export default function SubscribeForm(props: ComponentProps<"div">) {
-  const ref = useRef<HTMLDivElement>();
+  const ref = useRef<HTMLDivElement>(null);
   const { i18n } = useDocusaurusContext();
   const formHtml =
     i18n.currentLocale === "fr"
