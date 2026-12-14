@@ -1,6 +1,6 @@
 ---
 name: twir-issue
-description: Bootstrap and run the per-issue session workflow of This Week In React (TWIR) - one main session per issue that owns the issue file, its pull request, the build, the email size and the final review, plus sub-sessions (one per section for React, React Native and Other, and any extra one the editor asks for), with a brief template and a handoff protocol to gather the approved sections and their later additions. Use when asked to start an issue, bootstrap issue <n>, set up the sessions for an issue, or when invoked as /twir-issue <n>.
+description: Bootstrap and run the per-issue session workflow of This Week In React (TWIR) - one main session per issue that owns the issue file, its pull request, the build, the email size and the final review, plus sub-sessions (one per section for React, React Native and Other, one for the link submissions, and any extra one the editor asks for), with a brief template and a handoff protocol to gather the approved sections and their later additions. Use when asked to start an issue, bootstrap issue <n>, set up the sessions for an issue, or when invoked as /twir-issue <n>.
 ---
 
 # Running an issue: one main session and its sub-sessions
@@ -13,9 +13,12 @@ Each issue is worked on by several sessions (or chats) in parallel:
 | React | `<n> - React` | Curation of the ⚛️ React section |
 | React Native | `<n> - React Native` | Curation of the 📱 React-Native section |
 | Other | `<n> - Other` | Curation of the 🔀 Other section |
+| Link submissions | `<n> - Link submissions` | Review of the links people send us (`twir-link-submissions`): rules check, greediness score, reply drafts |
 | Extra, when asked | `<n> - <topic>`, like `309 - Headline image` | Whatever the editor asks for: a feed, a headline, an image… |
 
 The sections are worked on independently and incrementally, in chat with the editor: reading feeds, pre-qualifying, qualifying, edits and iterations. When the editor approves a first version of a section, its session hands it to the main session, which puts it in the issue. The editors keep checking the news sources until the last minute, so more links come later: each section session hands its approved additions over the same way, until the send. The main session does no curation that belongs to a section.
+
+The link submissions session reviews the links people send us, in chat with the editor. It hands nothing to the main session: the editor pastes the links worth featuring into the draft, and their section's session takes them from there.
 
 The workflow works with any agent, or by hand: open one chat per sub-session, name it, and paste the brief below. The Claude Code specifics are at the end.
 
@@ -26,7 +29,7 @@ The skill's argument is the issue number: `/twir-issue 309`.
 1. **Name the session** `<n> - Main` (rule 9 of `AGENTS.md`). Without a number, use the issue in progress: the newest `website/newsletter/<n>/` with `unlisted: true`.
 2. **Check the skeleton** in `website/newsletter/<n>/index.mdx` (see `twir-issue-file`): frontmatter date, `unlisted: true`, both 💸 sponsor blocks and the 💸 links in place. Report what's missing in one line, and leave the sponsors to the editor (rule 4).
 3. **Find the issue PR**: `gh pr list --search "<n> in:title" --state all`. If one is open, work on its branch, even when an earlier session opened it from another branch: rebase onto it and push with `git push origin HEAD:<pr-branch>`. If it's merged, fixes go to `main`. If there is none, open it only when you first write to the file (see "Commit and publish" in `twir-issue-file`).
-4. **Start the three section sessions** with the brief template below, one per section. Start extra sub-sessions whenever the editor asks, with the same brief adapted to their task.
+4. **Start the three section sessions** with the brief template below, one per section, **and the link submissions session** with its own brief. Start extra sub-sessions whenever the editor asks, with the same brief adapted to their task.
 5. **Give the baseline email size**: the skeleton projected with the previous issue's sections (see `twir-email-size`).
 
 ## Main session: while the sections run
@@ -66,6 +69,20 @@ Rules:
 - Setup changes (new rules, skill fixes) go to a separate session (rule 8).
 
 Work incrementally: when the editor approves a first version of the section, hand it off, then keep checking the sources with the editor until the last minute, and hand off each approved addition. Follow "Sub-session handoff" of the twir-issue skill: write the handoff file in <handoff folder>, then message the main session.
+```
+
+### Link submissions brief
+
+```md
+You are the `<n> - Link submissions` session of This Week In React issue #<n>. Name yourself `<n> - Link submissions` (rule 9 of AGENTS.md).
+
+Your job: review the link submissions the editor pastes in chat, with the twir-link-submissions skill. Read AGENTS.md, then load the skills as you need them: twir-link-submissions, twir-link-context, twir-reading-links, twir-editorial-line, twir-writing-style.
+
+Rules:
+- Chat only (rule 1). Never edit the issue file, never commit, never push, never switch branches: the main session `<main>` owns the file and the PR.
+- The senders' names, addresses and messages stay in chat. Never send a reply yourself: the editor sends it.
+- No handoff: the editor pastes the links worth featuring into the draft, and their section's session takes them from there.
+- Setup changes (new rules, skill fixes) go to a separate session (rule 8).
 ```
 
 ## Sub-session handoff
