@@ -57,7 +57,7 @@ Detailed instructions live in [Agent Skills](https://agentskills.io) under `.age
 
 **The editorial line is public**: [`website/src/pages/editorial.mdx`](website/src/pages/editorial.mdx), served at [thisweekinreact.com/editorial](https://thisweekinreact.com/editorial). It's written for readers too. It's the single source of truth: the `twir-editorial-line` skill only adds internal examples and measured patterns on top of it.
 
-**The page for link submitters** is [`website/src/pages/submit.mdx`](website/src/pages/submit.mdx), served at [thisweekinreact.com/submit](https://thisweekinreact.com/submit): how to submit a link, and the most common reasons a submission is rejected. It only sums up the editorial line and links to it, so a new selection rule goes to the editorial line first. The `twir-link-submissions` skill reviews submissions against both pages.
+**The page for link submitters** is [`website/src/pages/submit.mdx`](website/src/pages/submit.mdx), served at [thisweekinreact.com/submit](https://thisweekinreact.com/submit): how to submit a link, how to behave, and the most common reasons a submission is rejected. For the selection rules, it only links to the editorial line, so a new selection rule goes there, and a new rule about submitting goes to the submit page. The `twir-link-submissions` skill reviews submissions against both pages.
 
 The formatting rules and the emoji palette come from the [curator guide](website/src/pages/curator.mdx). When you change them in a skill, check whether the guide needs the same change.
 
