@@ -130,6 +130,8 @@ Check past coverage before calling something old. On #303, neither Biome 2.6 (bl
 The writing:
 
 - **Convoluted past-tense sentences**, often in headings: "The Boilerplate That Quietly Went Away", "Where the Re-renders Actually Came From". A plain "I tested it on three apps" is fine.
+- **The passive voice, with no subject**: "Each release is checked", "Regressions are caught early". Nobody does anything, and it reads like a generated summary.
+- **Headings that all follow one template.** Look at the set, not one heading: "The framework nobody patches", "Side effects nobody wrote down", "The experiment that changed my mind", "Where the agents worked well", "Where I had to slow down", "What went wrong". Two "The X nobody Y", a "Where… / Where… / What…" run, and a stock story beat. On #310, Miro's Angular.js migration post had first-hand facts but only templated headings: slop 3/5.
 - **A punchy cadence**: short contrast lines ("It didn't.", "That's not a bug. It's the design."), a bold one-liner closing each section, tics like "worth calling out" or "here's the thing".
 - **Many dashes (– —) or semicolons.** Newer AI text often avoids dashes, and leaves comma splices instead.
 

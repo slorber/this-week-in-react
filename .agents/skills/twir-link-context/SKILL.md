@@ -49,7 +49,7 @@ Output only the items you prepared, grouped by section: the others stay in the D
 
 ## Output
 
-Reply in chat with a Markdown code block ready to paste into the Doc, grouped by section, headline drafts first. In a section session, also keep the whole latest list in a draft file, and repost it in chat only when the editor asks or a round changes several items (see "Section sessions: working with the editor" in `twir-issue`).
+Reply in chat with a Markdown code block ready to paste into the Doc, grouped by section, headline drafts first. In a section session, also keep the whole latest list in a draft file, with the content only (no 💸 lines, MDX components or heading anchors), and repost it in chat only when the editor asks or a round changes several items (see "Section sessions: working with the editor" in `twir-issue`).
 
 ```md
 ## 📱 React Native
@@ -94,8 +94,8 @@ Put one space between emojis, and between the last emoji and the link or text: `
 
 **`🚧` marks AI work in progress that an editor must review.** Put it on every item and headline you prepare. The editor removes it once the item is ready for publication, and may delete the 🤖 sub-items or leave them (the website strips them).
 
-- Never remove a `🚧` yourself, and never put one back on an item an editor already reviewed.
-- Never remove the 🤖 sub-items yourself either, even from an item the editor approved or trimmed: every version of the list you share keeps them. Only the editor removes them.
+- Never remove a `🚧` yourself, and never put one back on an item an editor already reviewed. An editor's "validate" is the exception: see "Section sessions: working with the editor" in `twir-issue`.
+- Never remove the 🤖 sub-items yourself either, even from an item the editor approved or trimmed: every version of the list you share keeps them. Only the editor removes them, or asks you to by validating the item.
 - A top-level item without `🚧` counts as reviewed, including items an editor wrote by hand: don't annotate or rewrite it unless asked. Report the problems you notice in chat, as in the review workflow of `twir-curation-workflow`.
 
 On an item, the marker is always followed by the item's emoji. Old issues (#116–#120, #166) used 🚧 as an item emoji, directly followed by a link: that's not the marker.
