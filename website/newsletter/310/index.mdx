@@ -34,10 +34,35 @@ AI-generated code can introduce vulnerabilities that are easy to miss in a pull 
 
 ## ⚛️ React {#react}
 
-<Todo />
+![What's coming in React?](/emails/issues/310/whats-coming-in-react.jpg)
+
+**What's coming in React?**
+
+To close the year, here's a look at what the React team is working on. These are experimental PRs, and only the Suspense throttle is merged:
+
+- [**Concurrent Stores**](https://github.com/react/react/pull/38728) \- a `createStore()` API to define React state outside of components. Unlike external stores and `useSyncExternalStore`, it would integrate with concurrent features like Transitions. Components would read a store with `use(store)`. `store.update()` would run in a Transition, unless you wrap it in `flushSync()`. [Early benchmarks on React Redux scenarios](https://github.com/reduxjs/react-redux-benchmarks/pull/44) suggest `use(store)` does about half the JS work of React Redux per update, mostly by skipping selectors.
+- [**Client `cache()`**](https://github.com/react/react/pull/38698) \- `cache()` only deduplicates calls in Server Components today. These PRs would make it work on the client and during SSR too.
+- [**Configurable Suspense throttle**](https://github.com/react/react/pull/38688) \- in experimental builds, you can change the 300ms delay React waits before revealing Suspense content, per root, server render or `<Suspense>` boundary, or turn it off entirely.
+- [**Research release channel**](https://github.com/react/react/pull/38756) \- research builds would let apps outside Meta test early React features by toggling feature flags at runtime.
+
+---
 
 - 💸 [Stop writing component tests: lessons from 1M+ lines of TypeScript at Palantir - let Meticulous do the rest](https://www.meticulous.ai/blog/lessons-from-a-decade?utm_source=react_link&utm_medium=newsletter&utm_campaign=26q4_3&utm_content=link)
+- 🔐 [Next.js \- December 2026 security release \- 16.5.2 and 15.5.31 fix 5 high and 3 medium severity vulnerabilities](https://nextjs.org/blog/december-2026-security-release) \- Next.js no longer treats Proxy (middleware) bypasses as vulnerabilities, but as regular bugs. Proxy isn't an authorization boundary.
+- 👀 [Rspack PR \- Smaller bundles for CommonJS packages like React: drop the `(0, fn)()` wrapper on hook and `jsx()` calls](https://github.com/web-infra-dev/rspack/pull/17245) \- Rspack found a way to [shrink the bundles of React apps](https://x.com/jiahan_c/status/2133085343020982330), even though React still doesn't ship ES Modules. It will be on by default in the next release.
+- 📊 [State of JavaScript 2026 \- Survey Results](https://2026.stateofjs.com/en-US/) \- React is still the most used front-end framework, but its satisfaction has dropped for the 10th year in a row. Next.js now ranks last in satisfaction among meta-frameworks, with lock-in complaints despite recent improvements, while newcomer TanStack Start makes a strong entrance. Thanks for voting: we're the 5th most popular JS newsletter\!
+- 📅 [React Conf Japan 2027 \- April 24, Tokyo](https://reactconf.jp/)
+- 📜 [What startTransition can and can't do for INP](https://calendar.perfplanet.com/2026/what-starttransition-can-and-cant-do-for-inp/) \- `startTransition` can greatly improve INP when rendering is slow, but not when the DOM is too big, because React can't interrupt the DOM commit, layout and paint. In that case, render fewer elements.
+- 📜 [Building the React future we want, inside the Ember app we have](https://fin.ai/blog/building-the-react-future-inside-the-ember-app) \- Fin (formerly Intercom) is moving its 2M-line Ember app to React incrementally, shipping React pages as "islands" inside Ember.
+- 📜 [How Next.js makes your apps safer, faster, and better with every release](https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release) \- They check each release with security audits, daily benchmarks that automatically find the PR behind each regression, and tough agent evals that frontier models only pass 8–42% of the time.
+- 📜 [Cross-Bundle Asset Linking: The Hidden Job of Every Metaframework](https://ebey.dev/blog/3n47pb7p2uc2b) \- Every metaframework imposes a routing convention and duplicates the same logic to link server-rendered pages to their browser assets. Bundlers could own this logic instead, with a standard `import … with {type: "assets"}`. This could let Server Components load their own assets.
+- 📜 [Does your Next.js app really "use cache"?](https://blog.sentry.io/nextjs-use-cache/) \- By default, `"use cache"` stores request-time results in memory, but some hosts don't store them at all. Use `"use cache: remote"` for slow work instead.
 - 💸 [Nexity - open source Next.js + Sanity system. Agents build sections from your DESIGN.md and BRAND.md, reviewers catch any drift. MIT](https://github.com/Pagepro/nexity)
+- 📦 [TanStack Hotkeys 1.0 \- Stable API, type-safe shortcuts that work on every keyboard layout, scopes, sequences, user rebinding, devtools](https://tanstack.com/blog/announcing-tanstack-hotkeys-v1) \- Framework-agnostic keyboard shortcut library with first-class React bindings. Handles tricky cases like international keyboard layouts, IME composition, macOS Option keys, and focused text fields.
+- 📦 [Next.js 16.5.1 \- Experimental `proxy.go`, run Go code before routing](https://nextjs.org/docs/app/api-reference/file-conventions/proxy-go) \- The Go equivalent of `proxy.ts`, behind an `experimental.goRoutes` flag, App Router only.
+- 📦 [MDX Analyzer \- VS Code extension 2.0, rewritten language server, TypeScript 7.1 content mapper](https://github.com/mdx-js/mdx-analyzer/releases) \- Type-check the React components and props of your MDX files with `tsc`.
+- 📦 [React Router 8.5.2 → 8.5.4 \- Set response headers and status from RSC Server Functions (unstable), many fixes](https://reactrouter.com/changelog)
+- 📦 [Fate 2.1 → 2.9 \- Modern data client \- DevTools, faster cache hits, selective hydration, field-level error handling, client mutations, live subscription authorization, request complexity limits](https://github.com/nkzw-tech/fate/releases)
 
 <SubscribeFormEmbed placement="middle" />
 
