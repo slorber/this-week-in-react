@@ -1,6 +1,6 @@
 ---
 name: twir-email-size
-description: Estimate whether a This Week In React (TWIR) issue will be clipped by Gmail (102KB HTML limit) with the bundled calibrated script, and proactively suggest which links to cut. Use whenever an issue or a draft has content (after preformatting a section, when reviewing a draft, before the final review), and whenever email size, Gmail clipping or truncation, or the link budget comes up.
+description: Estimate whether a This Week In React (TWIR) issue will be clipped by Gmail (102KB HTML limit) with the bundled calibrated script, and proactively suggest which links to cut. Use in the issue's main session whenever the issue has content (after putting a section in, when reviewing the whole issue, before the final review), never in a section session, and whenever email size, Gmail clipping or truncation, or the link budget comes up.
 ---
 
 # TWIR email size check (Gmail clipping)
@@ -13,11 +13,13 @@ The editor copy-pastes the website page into Kit (ConvertKit) to send it. Kit's 
 
 ## When to run it
 
-The editor wants an advance warning, so he can remove links before sending. **Run the check without being asked:**
+The editor wants an advance warning, so he can remove links before sending. **The session that owns the whole issue (the main session, see `twir-issue`) runs the check without being asked:**
 
-- after preformatting a section for an issue,
-- when reviewing a draft or an issue,
+- after putting a section or an addition in the issue,
+- when reviewing the whole issue,
 - before the final review.
+
+**Section sessions and other sub-sessions don't run it**, even when asked to preformat or review their section: estimated without the whole issue, the size means little. They trim to the section's typical size instead (see `twir-editorial-line`).
 
 Always report the result line. When the estimate reaches 95%, propose links to cut (see below).
 

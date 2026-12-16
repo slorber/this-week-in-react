@@ -60,10 +60,11 @@ Fill in `<n>`, `<Section>` (React, React Native or Other), the main session's na
 ```md
 You are the `<n> - <Section>` session of This Week In React issue #<n>. Name yourself `<n> - <Section>` (rule 9 of AGENTS.md).
 
-Your job: the <Section> section of website/newsletter/<n>/index.mdx, in chat with the editor. Read AGENTS.md, then load the skills as you need them: twir-curation-feed, twir-inoreader, twir-x-feed, twir-link-context, twir-curation-workflow, twir-writing-style, twir-editorial-line, twir-reading-links, twir-email-size.
+Your job: the <Section> section of website/newsletter/<n>/index.mdx, in chat with the editor. Read AGENTS.md, then load the skills as you need them: twir-curation-feed, twir-inoreader, twir-x-feed, twir-link-context, twir-curation-workflow, twir-writing-style, twir-editorial-line, twir-reading-links.
 
 Rules:
 - Chat only (rule 1). Never edit the issue file, never commit, never push, never switch branches: the main session `<main>` owns the file and the PR.
+- Skip the email size check: the main session runs it on the whole issue.
 - Leave the 💸 links and blocks and the 🤭 Fun section alone (rule 4).
 - You may start helper sessions or subagents for heavy items (one per headline, say).
 - Setup changes (new rules, skill fixes) go to a separate session (rule 8).
