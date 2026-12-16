@@ -158,6 +158,10 @@ const config: Config = {
   baseUrl: "/",
   onBrokenLinks: "throw",
 
+  customFields: {
+    isVercelPreview: process.env.VERCEL_ENV === "preview",
+  },
+
   // See https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs
   // favicon: "/favicon/favicon.ico",
   headTags: [
