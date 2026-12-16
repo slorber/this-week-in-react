@@ -85,10 +85,60 @@ OTA updates without the hit-and-hope. With Patch you can:
 
 ## 📱 React-Native {#react-native}
 
-<Todo />
+![What's coming in React Native?](/emails/issues/310/whats-coming-in-react-native.jpg)
+
+**What's coming in React Native?**
+
+To close the year, here's a look at React Native's upcoming release in 2027. All of the following are already merged:
+
+- [**Touchables deprecated**](https://github.com/react/react-native/pull/60424) \- `TouchableOpacity` and the other `Touchable*` components are marked `@deprecated` in favor of `Pressable`, with [migration examples](https://reactnative.dev/docs/next/pressable). There are no runtime warnings yet.
+- [**Smart Replies on iOS**](https://github.com/react/react-native/pull/60742) \- the new `conversationContext` and `onInsertInputSuggestion` props on `TextInput` let the keyboard suggest replies (iOS 18.4+).
+- [**Synchronous text layout**](https://github.com/react/react-native/pull/60414) \- `getTextLayout()` on `<Text>` refs returns the lines before the first frame.
+- [**SwiftUI filters by default**](https://github.com/react/react-native/pull/60499) \- on iOS 16.4+, `filter` now supports `blur`, `grayscale`, `dropShadow`, `saturate`, `contrast` and `hueRotate`. They were Android-only.
+- [**More web APIs**](https://github.com/react/react-native/pull/60858) \- the global object is now an `EventTarget`, and [`ResizeObserver`](https://github.com/react/react-native-website/pull/5356) is documented as a Canary API. React DOM's [`flushSync`](https://github.com/react/react-native-website/pull/5368) is also coming to `react-native`, for example to update the UI on the same frame as a resize.
+
+---
+
+**[React Native ExecuTorch 1.0](https://swmansion.com/changelog/react-native-executorch-1-0-0/)**
+
+React Native ExecuTorch, Software Mansion's library for on-device AI inference, has reached 1.0! It brings support for LLMs, speech, and computer vision under one API, with inference running entirely on-device.
+
+What's new:
+
+- **On-device translation:** smaller Opus-MT models for individual language pairs, or larger EuroLLM and Hy-MT2 models supporting up to 35 and 38 languages, respectively
+- **Structured LLM output:** constrain generation to a JSON Schema, ensuring the model's output matches a structure your app expects
+- **New models:** Liquid AI's LFM 3 in text, vision, and audio variants, plus Qwen3-ASR for speech-to-text
+
+The 1.0 release also makes the 0.10 API rewrite the only supported entry point. The legacy v0.9 API and WebRTC support have been removed. There's a [migration guide](https://docs.swmansion.com/react-native-executorch/docs/fundamentals/migrating-from-v0-9) for projects still using the old API. Custom models must also be re-exported for ExecuTorch 1.6.
+
+Related resources:
+
+- 📦 [Release notes](https://github.com/software-mansion/react-native-executorch/releases/tag/v1.0.0)
+- 𝕏 [Software Mansion's announcement](https://x.com/swmansion/status/2129971775383519375)
+
+---
 
 - 💸 [build mode - Can software factories actually work?](https://go.posthog.com/twir-dec16)
+- 🐦 [Legend List 4 preview \- Synchronous rendering removes blank areas, instant 1M+ item lists](https://x.com/jmeistrich/status/2131686051609747530) \- Not `flushSync`: a [native `ScrollView` subclass](https://x.com/jmeistrich/status/2131700148258701643) holds the viewport until rows are ready, so you get dropped frames instead of blank areas.
+- 🐦 [Android CLI's hidden apksim runs an Android app on a Mac, with no emulator](https://x.com/evowizz/status/2131792944692625779)
+- 👀 [Yoga PR \- `display: grid-lanes` \- Masonry-style layout behind an experimental flag](https://github.com/react/yoga/pull/2135)
+- 👀 [Uniwind supports NitroUI \- Tailwind classes for NitroUI components, themes, CSS variables and safe area insets (alpha)](https://docs.uniwind.dev/nitro-ui)
+- 📊 [State of React Native Skia & WebGPU 2026](https://wcandillon.dev/survey/2026)
+- 📣 [DeviceRouter \- One API for cloud iOS simulators and Android emulators from Expo, Limrun, Revyl and more, for AI agents](https://router.agent-device.dev/) \- Paid product but interesting to abstract away from simulator vendors.
+- 📜 [Scaling React Native Binary Downloads with a Maven Proxy](https://reactnative.dev/blog/2026/12/10/scaling-react-native-binary-downloads) \- Daily downloads grew almost 5x in a year, which the team largely attributes to AI coding agents and the CI runs they trigger. The new proxy takes that load off Maven Central, serving 240+ TB a week.
+- 📜 [Error and crash reporting in Expo Observe is now generally available](https://expo.dev/blog/observe-error-and-crash-reporting-ga) \- New at GA: a new error group can trigger an Expo Workflow, where an agent investigates and suggests a fix.
+- 📜 [Instructions-in-Picture: the proper way to guide your user through the permissions jungle](https://brainsandbeards.com/blog/2026-picture-in-picture/) \- Record the permission steps as a short video and play it in Picture-in-Picture, so the instructions float over Settings while the user follows them.
+- 📜 [React Native in 2026: Why Sharing Code with Web Still Wins](https://binaryheap.com/posts/react-native-expo-share-code-web-mobile) \- Unlike Flutter or Kotlin Multiplatform, React Native can share logic with the TypeScript web app you already have, so web and mobile stay in sync.
+- 📜 [Google Play \- Apps must meet the Tier 3 adaptive quality guidelines from April 2027](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards) \- Apps created before React Native 0.68 should check `configChanges` in their manifest, or folding can restart the app. RN 0.89 already targets API 37, so a portrait lock won't help on large screens.
 - 💸 [Maestro MCP - Agentic UI testing for React Native apps, free and open source, about 5 minutes to set up](https://docs.maestro.dev/get-started/maestro-mcp?utm_source=this-week-in-react)
+- 📦 [RN Web 0.22 \- Joins the React Foundation, TypeScript rewrite, PlatformColor, useAppState, React 19 and ESM only](https://github.com/react/react-native-web/releases/tag/0.22.0)
+- 📦 [One 3 (alpha) \- All-in-one framework, rebuilt on its own engine \- React on the main thread, Bun AOT machine code, C++ core over native views, React Native now optional](https://onestack.dev/)
+- 📦 [BakeNative \- New cross-platform framework that paints a build-time first screen before JS boots, React or Octane on iOS, Android, macOS, Windows and web](https://github.com/gronxb/bake-native)
+- 📦 [Ibex \- Expo's tiny JIT-less TypeScript VM for Rust apps, near-native `.ibx.ts`, per-package capability security](https://github.com/expo/ibex) \- Built to power Expo Exact.
+- 📦 [Simpane \- iOS Simulator and Android Emulator in a Ghostty pane](https://github.com/Garume/simpane)
+- 📦 [Xcode 27.3 \- iOS 27.3 SDKs, last .xip release before .aea archives, iPhone Duo hinge in UI tests](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
+- 📦 [Voltra 2.9 \- Runtime widget choices and Android configuration screen for React Native CLI apps, bundling fix](https://github.com/callstackincubator/voltra/releases/tag/v2.9.0)
+- 🎙️ [RNR 379 \- e2e with Szymon Rybczak & Oskar Kwaśniewski](https://infinite.red/react-native-radio/rnr-379-e2e)
 
 ---
 
