@@ -192,7 +192,7 @@ Rule (editor): **keyword order matters**, in the issue title and in the announce
 - **Exciting news first: a deprecation isn't exciting.** Rule (editor): keywords are ordered by how exciting the news is. A deprecation or a removal ranks below new features and releases, even when it comes from core and touches many readers. On #310, the editor moved `Touchables` (the `Touchable*` components, deprecated in React Native core) from first to third in the React Native group, behind `ExecuTorch` (a 1.0 release) and `RN Web` (0.22, joining the React Foundation).
 - **Popularity isn't impact.** Rank by how many readers the news can change something for, not by the project's install count. A styled UI library release (Material UI) ranks low, even when it's popular: the editorial line keeps those at the edge of scope. A tool that could replace part of a widely used pipeline ranks higher, even when it's small. On #307, the editor kept Talata (a faster drop-in replacement for remark, now parsing MDX) in the title over Material UI 9.6.
 
-The same principle orders 📦 releases inside a section list.
+The same principle orders 📦 releases inside a section list. The deprecation rule applies there too, in every emoji group: a 📣 deprecation ranks below the more exciting 📣 announcements.
 
 ## Typography
 
