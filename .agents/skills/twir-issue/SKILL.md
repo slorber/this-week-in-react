@@ -16,7 +16,7 @@ Each issue is worked on by several sessions (or chats) in parallel:
 | Submissions | `<n> - Submissions` | The links people send us (`twir-link-submissions`): it gathers them, and starts one session per submission for the rules check, the greediness score and the reply draft |
 | Extra, when asked | `<n> - <topic>`, like `309 - Headline image` | Whatever the editor asks for: a feed, a headline, an image… |
 
-The sections are worked on independently and incrementally, in chat with the editor: reading feeds, pre-qualifying, qualifying, edits and iterations. When the editor approves a first version of a section, its session hands it to the main session, which puts it in the issue. The editors keep checking the news sources until the last minute, so more links come later: each section session hands its approved additions over the same way, until the send. The main session does no curation that belongs to a section.
+The sections are worked on independently and incrementally, in chat with the editor: reading feeds, pre-qualifying, qualifying, edits and iterations (see "Section sessions: working with the editor"). When the editor approves a first version of a section and asks for the handoff, its session hands it to the main session, which puts it in the issue. The editors keep checking the news sources until the last minute, so more links come later: each section session hands its approved additions over the same way, until the send. The main session does no curation that belongs to a section.
 
 The submissions session is isolated by default. It gathers the links people send us, and starts one session per submission to review it (`twir-link-submissions`). It hands nothing over unless it's told to: when a link is good, the editors may paste it into its section themselves.
 
@@ -60,15 +60,16 @@ Fill in `<n>`, `<Section>` (React, React Native or Other), the main session's na
 ```md
 You are the `<n> - <Section>` session of This Week In React issue #<n>. Name yourself `<n> - <Section>` (rule 9 of AGENTS.md).
 
-Your job: the <Section> section of website/newsletter/<n>/index.mdx, in chat with the editor. Read AGENTS.md, then load the skills as you need them: twir-curation-feed, twir-inoreader, twir-x-feed, twir-link-context, twir-curation-workflow, twir-writing-style, twir-editorial-line, twir-reading-links, twir-email-size.
+Your job: the <Section> section of website/newsletter/<n>/index.mdx, in chat with the editor. Read AGENTS.md, then load the skills as you need them: twir-curation-feed, twir-inoreader, twir-x-feed, twir-link-context, twir-curation-workflow, twir-writing-style, twir-editorial-line, twir-reading-links.
 
 Rules:
 - Chat only (rule 1). Never edit the issue file, never commit, never push, never switch branches: the main session `<main>` owns the file and the PR.
+- Skip the email size check: the main session runs it on the whole issue.
 - Leave the 💸 links and blocks and the 🤭 Fun section alone (rule 4).
 - You may start helper sessions or subagents for heavy items (one per headline, say).
 - Setup changes (new rules, skill fixes) go to a separate session (rule 8).
 
-Work incrementally: when the editor approves a first version of the section, hand it off, then keep checking the sources with the editor until the last minute, and hand off each approved addition. Follow "Sub-session handoff" of the twir-issue skill: write the handoff file in <handoff folder>, then message the main session.
+Work incrementally, in rounds with the editor, as "Section sessions: working with the editor" of the twir-issue skill says: keep the whole current list in the draft file <handoff folder>/<n>-<section>-draft.md, and repost it in chat only when the editor asks or a round changes several items. Keep checking the sources with the editor until the last minute. Hand off the section, then each approved addition, only when the editor asks for it: never suggest it yourself. Follow "Sub-session handoff" of the twir-issue skill: write the handoff file in <handoff folder>, then message the main session.
 ```
 
 ### Submissions brief
@@ -84,13 +85,27 @@ Rules:
 - You work on your own: hand nothing to another session unless the editor tells you to.
 ```
 
+## Section sessions: working with the editor
+
+A section session works on its list in rounds: the editor reviews it, trims it, edits it and adds links. In every round:
+
+- **Keep the draft file up to date**: a file the editor can open rendered and quote inline to suggest edits (he can't quote inside a code block). It's `<n>-<section>-draft.md` (`react`, `rn` or `other`) in the shared notes folder of the issue's main session, outside the repo. Rewrite it after each round and each edit, so it always holds the whole latest list, and show it rendered.
+- **Give the whole current list in chat** when the editor asks for it, or when a round changes several items, as a Markdown code block ready to paste into the Doc. Never give a partial list as if it were the section: on #310, the editor asked "how can I review the whole thing if you just give me partial things?".
+- **When the editor asks about or edits a single item, answer about that item only**, and update the draft file. On #310, after a session reposted the whole section to answer a one-item question, the editor said "no need to output everything constantly, I'm just asking you about a single item".
+- **Keep the qualification context.** The 🤖 sub-items (or the inline ` \- 🤖 …` context of a feed line) stay in every version you share, including after the editor approves or trims items. Only the editor removes them (see "The top line" in `twir-link-context`). On #310, a session shared a "final" list with only the top lines and comments, and the editor answered "I want the qualified list, not the final list".
+- **Account for every link**: the draft file ends with a "Moved or cut" part (see "Output" in `twir-link-context`).
+- **Keep the open questions in the draft file**, in an "Open questions" part, instead of repeating them every turn. Ask one again in chat only when its answer changes the output.
+- **Check the edits the editor pastes back** for what the Google Docs export breaks, and fix them in the draft file (see "Edits pasted back" in `twir-link-context`).
+- **Never suggest a handoff on your own**, and don't end your turns with "hand off now?". Hand the section off only when the editor asks for it.
+
 ## Sub-session handoff
 
-Only once the editor has approved it, in their own words:
+Only when the editor asks for it, in their own words, for a version he approved:
 
 1. **Write the Markdown** to `<n>-<section>-<k>.md` (`react`, `rn` or `other`; `k` is 1 for the first handoff, then 2, 3…) in the shared notes folder, or wherever the brief says. The first handoff holds the whole section, a later one only the new or changed items. Normalize it:
    - a `—` separator line becomes `---`,
    - drop the trailing double spaces of Google Docs,
+   - keep the 🤖 sub-items the editor left (the website strips them), and leave out the draft file's "Moved or cut" and "Open questions" parts,
    - in the first handoff, copy the 💸 lines verbatim from the issue file's skeleton, at the place `twir-editorial-line` gives them, never rewritten.
 2. **Message the main session** with:
    - exactly where it goes: for the first handoff, between which headings (for example from `## ⚛️ React {#react}` to the `---` before `## 💸 Sponsor {#sponsor2}`, keeping `<SubscribeFormEmbed placement="middle" />`); for an addition, after which item,
@@ -103,6 +118,7 @@ The main session checks the handoff before using it: see "Receiving a handoff".
 
 - **Rename**: `set_session_title` on `self`.
 - **Start a sub-session**: `start_session` with `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: false` (so it shares the main session's checkout and the main session sees what it leaves), the title `<n> - <Section>`, the filled brief as `prompt`, and a short `background`.
-- **Shared notes folder**: the app gives each started session a notes folder of the main session's group (`~/Library/Application Support/Claude/side-session-notes/<main session id>/`). Handoff files go there.
+- **Shared notes folder**: the app gives each started session a notes folder of the main session's group (`~/Library/Application Support/Claude/side-session-notes/<main session id>/`). Draft files and handoff files go there.
+- **Show the draft file rendered**: `SendUserFile` with `display: "render"`, after each rewrite.
 - **Handoff message**: `SendMessage` to the main session's `local_…` ID. Sub-sessions' end-of-turn notes reach the main session on their own.
 - **Check the approval**: `list_events` on the sub-session, and look for the editor's own words. On #308, auto mode blocked a push that only a peer session had asked for, until the editor confirmed it in the main session.

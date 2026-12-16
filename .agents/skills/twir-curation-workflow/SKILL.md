@@ -27,8 +27,7 @@ To prepare raw links for the editors instead (draft items with 🤖 context sub-
 2. Triage with `twir-editorial-line`. Don't silently drop or write up questionable items (out of scope, vendor-tied, minor, duplicates). List them as **suggested cuts**, each with a one-line reason.
 3. Merge several releases of the same project into one `→` range link.
 4. Write each item with `twir-writing-style`, and order the list as described in `twir-editorial-line`.
-5. Run the email size check on the whole issue with that section in it (`twir-email-size`).
-6. Reply in chat with the section Markdown ready to paste, then the suggested cuts, then the links you couldn't read, then the email size line (and the links to cut if it reaches 95%).
+5. Reply in chat with the section Markdown ready to paste, then the suggested cuts, then the links you couldn't read. Skip the email size check: only the issue's main session runs it, on the whole issue (`twir-email-size`).
 
 Expect heavy trimming: the editor cuts more than you'd think (Other on #302 went from 20 drafted items to about 10).
 
@@ -39,7 +38,7 @@ The editor drafts in Google Docs, exports to Markdown, and pastes a section or t
 Ignore:
 
 - The Google Docs escapes (`\-`, `\!`, `\#`, `\~`, `7\.`, `https\://`). Never mention them.
-- Missing links or backticks in a pasted item: copying from Google Docs often drops them. Never mention it. Review the item as if they were there, and put them back in the lines you propose.
+- Missing links or backticks in a pasted item: copying from Google Docs often drops them. Never mention it in the review. Review the item as if they were there, and put them back in the lines you propose. A section session that keeps a draft file fixes them there instead (see "Edits pasted back" in `twir-link-context`).
 - Anything a formatter like Prettier or Oxfmt fixes on its own, like an extra space at the end of a sentence. Never mention it.
 - The 💸 sponsor blocks and links, and the 🤭 Fun section.
 - Short sentences in a row, in the intro or a comment. They're skimmable on purpose: never call them choppy (see "Wording rules" in `twir-writing-style`).
@@ -51,9 +50,9 @@ Check:
 - Scope and editorial line: anything that should be cut or moved to another section.
 - Wording rules ("plus"…), title formats, emoji choice and ordering.
 - MDX pitfalls: bare `<Tag>` or `{`, `.js` autolinks (see `twir-issue-file`).
-- The email size, always (`twir-email-size`).
+- The email size, only when you review the whole issue in its main session (`twir-email-size`). A section session skips it.
 
-Reply with a concise list of concrete problems, grouped by section, each with a proposed replacement line. Keep the editor's voice: don't rewrite lines that are fine. Name the links you couldn't read. End with the email size line and, if it reaches 95%, the links you propose to cut. Don't apply anything to the file unless asked.
+Reply with a concise list of concrete problems, grouped by section, each with a proposed replacement line. Keep the editor's voice: don't rewrite lines that are fine. Name the links you couldn't read. For the whole issue, end with the email size line and, if it reaches 95%, the links you propose to cut. Don't apply anything to the file unless asked.
 
 ## From an approved draft to publication
 

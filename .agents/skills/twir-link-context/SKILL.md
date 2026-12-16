@@ -45,11 +45,11 @@ Output only the items you prepared, grouped by section: the others stay in the D
 5. **Write each item**: the top line with its `🚧` marker, then its 🤖 sub-items (format below). Write headline candidates as headline drafts instead. For a browser release, first check which of its features become cross-browser, alone or with the other browser releases of the input (see "Browser releases" in `twir-editorial-line`).
 6. **Keep the sections, and order** the items as `twir-editorial-line` says. Within an emoji group, higher scores first. Never move an item to another section on your own. When you think it belongs elsewhere, say so in its 🎯 sub-item and in chat. Links that come without a section heading get one from you: once you've read a link, pick ⚛️ React, 📱 React Native or 🔀 Other as the "Sections" part of the public editorial line defines them, give it in 🎯, and group the output by section. When your output or a handoff says where a 💸 link goes, follow that same ordering: a second 💸 link goes between the 📜 articles and the 📦 releases.
 7. **Trim to the typical size.** When a section goes over its typical size (see "Section details" in `twir-editorial-line`), propose a trimmed list at that size in chat, lowest scores out first.
-8. **Run the email size check** (`twir-email-size`) on the whole issue with these items. The script ignores the 🤖 sub-items. When the issue is still mostly empty, project it with the previous issue's missing sections. From 95%, propose cuts, lowest scores first.
+8. **Skip the email size check** (`twir-email-size`): only the issue's main session runs it, on the whole issue.
 
 ## Output
 
-Reply in chat with Markdown ready to paste into the Doc, grouped by section, headline drafts first:
+Reply in chat with a Markdown code block ready to paste into the Doc, grouped by section, headline drafts first. In a section session, also keep the whole latest list in a draft file, and repost it in chat only when the editor asks or a round changes several items (see "Section sessions: working with the editor" in `twir-issue`).
 
 ```md
 ## 📱 React Native
@@ -66,13 +66,23 @@ Reply in chat with Markdown ready to paste into the Doc, grouped by section, hea
   - 🤖 ✅ …
 ```
 
-After the Markdown block, give the notes on each headline draft, then your questions for the editors (unclear groupings, suggested section moves), then list what you didn't process (links you couldn't read, TODOs left as they were), then the email size line.
+After the Markdown block, give the notes on each headline draft, then your questions for the editors (unclear groupings, suggested section moves), then list what you didn't process (links you couldn't read, TODOs left as they were).
 
-**Ask only questions whose answer changes the output**, and give the reason in the question. On #303, a question comparing two unrelated items only got "???" back.
+**Ask only questions whose answer changes the output**, and give the reason in the question. On #303, a question comparing two unrelated items only got "???" back. Don't repeat an open question every turn: keep it in the draft file's "Open questions" part, and ask it again only when its answer changes the output.
 
-**Every input URL ends up in exactly one ℹ️ line or headline draft, or in the "not processed" list.** Nothing gets dropped silently.
+**Every input URL ends up in exactly one ℹ️ line or headline draft, or in the "not processed" list.** Nothing gets dropped silently. Across rounds, items get cut or moved: list them in a "Moved or cut" part at the end of the draft file (or of the list, when there's no draft file), each with where it went and who decided it (the editor, or a suggestion of yours he accepted). An item moved to another section keeps its full qualified block there, with 🎯 updated, so the editor can paste it in that section.
 
 Writing straight into the Doc isn't supported yet. The Docs API rejects writes to `.md` files ("The document must not be an Office file", checked on 2026-10-28), and native Docs need more testing first.
+
+### Edits pasted back
+
+When the editor pastes his own version of items back, exported from Google Docs, check it for what the export breaks:
+
+- lost backticks around code, or lost links,
+- an empty nested `- ` item, or stray empty items,
+- a nested sub-item that lost its `🤖`: it would be published (see "Cleanup before publication").
+
+Fix them in the draft file, or in the list you share when there's none, without changing his wording. List the fixes in one line, so he can fix the Doc too.
 
 ### The top line
 
@@ -85,6 +95,7 @@ Put one space between emojis, and between the last emoji and the link or text: `
 **`🚧` marks AI work in progress that an editor must review.** Put it on every item and headline you prepare. The editor removes it once the item is ready for publication, and may delete the 🤖 sub-items or leave them (the website strips them).
 
 - Never remove a `🚧` yourself, and never put one back on an item an editor already reviewed.
+- Never remove the 🤖 sub-items yourself either, even from an item the editor approved or trimmed: every version of the list you share keeps them. Only the editor removes them.
 - A top-level item without `🚧` counts as reviewed, including items an editor wrote by hand: don't annotate or rewrite it unless asked. Report the problems you notice in chat, as in the review workflow of `twir-curation-workflow`.
 
 On an item, the marker is always followed by the item's emoji. Old issues (#116–#120, #166) used 🚧 as an item emoji, directly followed by a link: that's not the marker.

@@ -51,7 +51,7 @@ A list of entries, each with at least a link. The source skills collect them bac
 8. **Write each item's title** (see "Titles"), pick its section, and add the context when it's useful.
 9. **Order** each section (see "Output format").
 
-Skip the email size check (`twir-email-size`): the list shrinks a lot during the human review pass. Run it on the draft once the kept items are in.
+Skip the email size check (`twir-email-size`): only the issue's main session runs it, on the whole issue.
 
 ## Off-topic entries
 
