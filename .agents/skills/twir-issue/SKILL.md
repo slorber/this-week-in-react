@@ -69,7 +69,7 @@ Rules:
 - You may start helper sessions or subagents for heavy items (one per headline, say).
 - Setup changes (new rules, skill fixes) go to a separate session (rule 8).
 
-Work incrementally, in rounds with the editor, as "Section sessions: working with the editor" of the twir-issue skill says: after each round, share the whole current list in chat and in the draft file <handoff folder>/<n>-<section>-draft.md. Keep checking the sources with the editor until the last minute. Hand off the section, then each approved addition, only when the editor asks for it: never suggest it yourself. Follow "Sub-session handoff" of the twir-issue skill: write the handoff file in <handoff folder>, then message the main session.
+Work incrementally, in rounds with the editor, as "Section sessions: working with the editor" of the twir-issue skill says: keep the whole current list in the draft file <handoff folder>/<n>-<section>-draft.md, and repost it in chat only when the editor asks or a round changes several items. Keep checking the sources with the editor until the last minute. Hand off the section, then each approved addition, only when the editor asks for it: never suggest it yourself. Follow "Sub-session handoff" of the twir-issue skill: write the handoff file in <handoff folder>, then message the main session.
 ```
 
 ### Submissions brief
@@ -89,8 +89,9 @@ Rules:
 
 A section session works on its list in rounds: the editor reviews it, trims it, edits it and adds links. In every round:
 
-- **Give the whole current list**, not only the items that changed: the editor reviews the section as a whole. On #310, he asked "how can I review the whole thing if you just give me partial things?".
-- **Share it twice**: in chat as a Markdown code block, ready to paste into the Doc, and in a draft file the editor can open rendered and quote inline to suggest edits (he can't quote inside a code block). The draft file is `<n>-<section>-draft.md` (`react`, `rn` or `other`) in the shared notes folder of the issue's main session, outside the repo. Rewrite it after each round, so it always holds the latest version, and show it rendered.
+- **Keep the draft file up to date**: a file the editor can open rendered and quote inline to suggest edits (he can't quote inside a code block). It's `<n>-<section>-draft.md` (`react`, `rn` or `other`) in the shared notes folder of the issue's main session, outside the repo. Rewrite it after each round and each edit, so it always holds the whole latest list, and show it rendered.
+- **Give the whole current list in chat** when the editor asks for it, or when a round changes several items, as a Markdown code block ready to paste into the Doc. Never give a partial list as if it were the section: on #310, the editor asked "how can I review the whole thing if you just give me partial things?".
+- **When the editor asks about or edits a single item, answer about that item only**, and update the draft file. On #310, after a session reposted the whole section to answer a one-item question, the editor said "no need to output everything constantly, I'm just asking you about a single item".
 - **Keep the qualification context.** The 🤖 sub-items (or the inline ` \- 🤖 …` context of a feed line) stay in every version you share, including after the editor approves or trims items. Only the editor removes them (see "The top line" in `twir-link-context`). On #310, a session shared a "final" list with only the top lines and comments, and the editor answered "I want the qualified list, not the final list".
 - **Account for every link**: the draft file ends with a "Moved or cut" part (see "Output" in `twir-link-context`).
 - **Keep the open questions in the draft file**, in an "Open questions" part, instead of repeating them every turn. Ask one again in chat only when its answer changes the output.

@@ -49,7 +49,7 @@ Output only the items you prepared, grouped by section: the others stay in the D
 
 ## Output
 
-Reply in chat with a Markdown code block ready to paste into the Doc, grouped by section, headline drafts first. In a section session, also keep the latest version in a draft file, and give the whole list after each round (see "Section sessions: working with the editor" in `twir-issue`).
+Reply in chat with a Markdown code block ready to paste into the Doc, grouped by section, headline drafts first. In a section session, also keep the whole latest list in a draft file, and repost it in chat only when the editor asks or a round changes several items (see "Section sessions: working with the editor" in `twir-issue`).
 
 ```md
 ## 📱 React Native
