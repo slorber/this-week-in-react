@@ -108,6 +108,8 @@ Observed usual order (#290–#302):
 
 Severe security advisories go first among the news.
 
+Rule (editor): **a deprecation or a removal isn't exciting**. Inside its emoji group, it ranks below new features and releases, even when it comes from core. See "Ranking by impact" in `twir-writing-style`.
+
 Rule (editor): **in the ⚛️ React and 📱 React Native lists, a second 💸 link goes between the 📜 articles and the 📦 releases**, never at the top next to the first one. On #306, the second 💸 link of the React Native list sat at the top with the first one, and the editor moved it after the articles.
 
 ## Freshness
