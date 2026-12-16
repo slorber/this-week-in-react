@@ -8,11 +8,11 @@ unlisted: true
 
 Hi everyone, [Seb](https://x.com/sebastienlorber) and [Jan](https://x.com/jaworek3211) here 👋!
 
-To close the year, we give you a **sneak peek of what's coming in React and React Native**.
+To close the year, we give you a **sneak peek of what's coming in React and React Native**. Some of these PRs aren't merged yet, and others are experimental: things may still change before they get released.
 
 On the React side, the team is experimenting with Concurrent Stores, a client-side `cache()`, a configurable Suspense throttle and a research release channel.
 
-On mobile, the next React Native release deprecates Touchables, brings Smart Replies on iOS and synchronous text layout. React Native ExecuTorch reached 1.0. RN Web 0.22 joins the React Foundation.
+On mobile, React Native has merged the deprecation of Touchables, Smart Replies on iOS and synchronous text layout. They should ship in the next release. React Native ExecuTorch reached 1.0. RN Web 0.22 joins the React Foundation.
 
 Elsewhere, Safari 27.3 brings `Temporal`, `using` and text imports to all major browsers. Node.js is working on a built-in logger, and on YAML and JSONC parsers. SWC Next now supports plugins written in JS.
 
@@ -97,7 +97,7 @@ OTA updates without the hit-and-hope. With Patch you can:
 
 **What's coming in React Native?**
 
-Here's what's already merged for the next React Native release, coming in 2027:
+Here's what's already merged, and should ship in the next React Native release in 2027:
 
 - [**Touchables deprecated**](https://github.com/react/react-native/pull/60424) \- `TouchableOpacity` and the other `Touchable*` components are marked `@deprecated` in favor of `Pressable`, with [migration examples](https://reactnative.dev/docs/next/pressable). There are no runtime warnings yet.
 - [**Smart Replies on iOS**](https://github.com/react/react-native/pull/60742) \- the new `conversationContext` and `onInsertInputSuggestion` props on `TextInput` let the keyboard suggest replies (iOS 18.4+).
