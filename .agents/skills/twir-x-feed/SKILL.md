@@ -7,7 +7,7 @@ description: How to collect the posts of the This Week In React (TWIR) editor's 
 
 The editor follows the ecosystem on X through a list. This skill collects its posts for an issue. What to do with them is in `twir-curation-feed`: once collected, hand the list to it.
 
-On #308 (Nov 24 to Nov 30), the feed had 196 posts.
+On #310 (Dec 9 to Dec 14), the feed had 218 posts, collected in about 110 scroll steps.
 
 **Rule: this skill is self-healing.** X and fxtwitter change often. When a method below stops working (the selectors find no posts, the export is refused, fxtwitter fails for every post), find a new way to read the feed, within the same limits: the editor's logged-in browser, a human scroll pace. Finish the task with it. Then propose in chat to update this skill with the new method, and once approved, apply it in a side session (rule 8 of `AGENTS.md`).
 
@@ -23,25 +23,33 @@ x.com needs an account: open the feed in a real browser where the editor is logg
 
 **Collect once per issue.** Expect about 10 minutes for a week of the feed (about 200 posts). Don't scroll the feed again: the collected posts stay on `window`, and the fxtwitter reads don't touch the editor's account.
 
+**Rule: the collector only needs the status links.** A status link (`/<handle>/status/<id>`) gives the post ID, and the ID gives the date. fxtwitter gives the rest afterwards: the text, the links, the quoted post and the media. So when X changes its markup again, any way to get the status links of the timeline is enough.
+
+The timeline's markup, as seen on #310:
+
+- Each post is an `<article>`, with no `<time>` element and no `data-testid` attribute.
+- A quoted post is an `<article>` nested in the post's `<article>`. Both contain status links.
+- The post's permalink is the first `<a>` whose `href` is a status link. Its text is a relative date ("2h", "Dec 13"): the DOM has no machine-readable date.
+
 Keep the state on `window`, so it survives the tool's call timeouts:
 
 ```js
 window.__twir = window.__twir || new Map();
 window.__collect = () => {
   for (const a of document.querySelectorAll('article')) {
-    const timeEl = a.querySelector('time');
-    if (!timeEl) continue;
-    const statusLink = timeEl.closest('a')?.getAttribute('href') || '';
+    // Quoted posts are nested articles
+    if (a.parentElement.closest('article')) continue;
+    const st = [...a.querySelectorAll('a')].find(l => /^\/[^/]+\/status\/\d+$/.test(l.getAttribute('href') || ''));
+    if (!st) continue;
+    const statusLink = st.getAttribute('href');
     if (window.__twir.has(statusLink)) continue;
-    const texts = [...a.querySelectorAll('[data-testid="tweetText"]')].map(e => e.innerText);
-    const user = a.querySelector('[data-testid="User-Name"]')?.innerText.replace(/\n/g,' ') || '';
+    const id = statusLink.split('/')[3];
+    // No <time> element: the date comes from the snowflake ID
+    const t = new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString();
     // "<name> reposted": the reposter, never the author
-    const repostedBy = a.querySelector('[data-testid="socialContext"]')?.innerText || '';
-    const links = [...a.querySelectorAll('a[href^="https://t.co"]')].map(l => (l.innerText||'').trim()).filter(Boolean);
-    const card = a.querySelector('[data-testid="card.wrapper"]')?.innerText.replace(/\n/g,' | ') || '';
-    const media = a.querySelectorAll('[data-testid="tweetPhoto"], video').length;
-    const stats = a.querySelector('[role="group"]')?.getAttribute('aria-label') || '';
-    window.__twir.set(statusLink, {t: timeEl.getAttribute('datetime'), status: statusLink, user, repostedBy, text: texts.join('\n>> QUOTE: '), links, card, media, stats});
+    const repostedBy = [...a.querySelectorAll('span')].map(s => s.innerText).find(x => / reposted$/.test(x)) || '';
+    // Fallback text, for the posts that fxtwitter can't read
+    window.__twir.set(statusLink, {t, status: statusLink, repostedBy, text: a.innerText.slice(0, 400)});
   }
 };
 window.__steps = window.__steps || 0;
@@ -61,7 +69,17 @@ window.__run = async (n) => {
 await window.__run(6);
 ```
 
-Then call `await window.__run(6)` until `oldest` is older than the previous issue's date. A call times out after about 45 seconds: 6 steps stay under it, even with a long pause. The data stays on `window` anyway. **A call that times out keeps running in the page**: wait about a minute before the next call, or two runs scroll at once, twice as fast.
+Then call `await window.__run(6)` until `oldest` is older than the previous issue's date. A call times out after about 45 seconds: 6 steps stay under it, even with a long pause. The data stays on `window` anyway.
+
+**A batch of 3 runs is the most that works.** In Claude in Chrome, one `browser_batch` can chain 3 `await window.__run(6)` calls (about 2 minutes). On #310, a batch of 4 lost the tool connection.
+
+**Rule: a call that times out or loses the connection keeps running in the page.** Start a new run too early, and two runs scroll at once, twice as fast. Before a new run, check that `window.__steps` no longer changes over about 20 seconds (the longest pause is 15):
+
+```js
+const s = window.__steps;
+await new Promise(r => setTimeout(r, 20000));
+window.__steps === s
+```
 
 ## Export the post IDs
 
@@ -80,13 +98,18 @@ Read each post with the fxtwitter API (see X in `twir-reading-links`), saved to 
 curl -s https://api.fxtwitter.com/i/status/<id> > fx/<id>.json
 ```
 
+A sandboxed shell blocks `api.fxtwitter.com` by default, and `pbs.twimg.com` (the meme images): in Claude Code, pass both in the command's allowed domains.
+
 The text is in `.tweet.raw_text.text`, the expanded URLs in `.tweet.raw_text.facets[] | select(.type=="url") | .replacement`, and the quoted post in `.tweet.quote`. A one-line digest per post makes triage fast:
 
 ```bash
-jq -r '.tweet // empty | "#### \(.created_at[4:16]) @\(.author.screen_name) (\(.author.name)) id:\(.id) ♥\(.likes) RT\(.retweets) media:\((.media.all // [])|length)\n\(.raw_text.text // .text)\(if .quote then "\n  >> QUOTE @\(.quote.author.screen_name): \(.quote.raw_text.text // .quote.text)" else "" end)\(if .raw_text.facets then "\n  URLs: " + ([.raw_text.facets[]? | select(.type=="url") | .replacement] | join(" ")) else "" end)"' fx/*.json
+for f in fx/*.json; do jq -r '.tweet // empty | "#### \(.created_at[4:16]) @\(.author.screen_name) (\(.author.name)) id:\(.id) ♥\(.likes) RT\(.retweets) media:\((.media.all // [])|length)\n\(.raw_text.text // .text)\(if .quote then "\n  >> QUOTE @\(.quote.author.screen_name): \(.quote.raw_text.text // .quote.text)" else "" end)\(if .raw_text.facets then "\n  URLs: " + ([.raw_text.facets[]? | select(.type=="url") | .replacement] | join(" ")) else "" end)"' "$f" 2>/dev/null; done
 ```
 
-- **fxtwitter sometimes returns an HTML error page** instead of JSON: on #308, one post out of 196 failed twice. Put it in the list of links not checked (see `twir-curation-feed`).
+- **Run `jq` one file at a time**, as above: over `fx/*.json`, it stops at the first file that isn't JSON.
+- **fxtwitter sometimes returns an HTML error page** instead of JSON: on #310, one post out of 218 failed twice. List these files with `for f in fx/*.json; do jq -e .tweet "$f" >/dev/null 2>&1 || echo "$f"; done`. Read such a post from the timeline text kept by the collector (`text`), and put it in the list of links not checked (see `twir-curation-feed`).
+- **X articles** (a post with an `x.com/i/article/...` link): fxtwitter returns their full text in `.tweet.article` (see X in `twir-reading-links`).
+- **Videos can't be watched from the shell**: fxtwitter only gives a thumbnail, in `.tweet.media.all[].thumbnail_url`. Put the posts whose only content is a video in the list of links not checked.
 - **Resolve short links** (goo.gle and others) to their final URL: `curl -sIL -o /dev/null -w '%{url_effective}' <url>`.
 - **Read the linked pages too**: the post is often only the announcement of a better link (see "Better links" in `twir-curation-feed`).
 

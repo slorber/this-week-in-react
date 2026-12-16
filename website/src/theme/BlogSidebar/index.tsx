@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { type ReactNode, useMemo } from "react";
 import BlogSidebar from "@theme-original/BlogSidebar";
 import type BlogSidebarType from "@theme/BlogSidebar";
 import type { WrapperProps } from "@docusaurus/types";
@@ -19,7 +19,7 @@ function useCustomizedSidebar(sidebar: Props["sidebar"]): Props["sidebar"] {
   }, [sidebar]);
 }
 
-export default function BlogSidebarWrapper(props: Props): JSX.Element {
+export default function BlogSidebarWrapper(props: Props): ReactNode {
   // @ts-expect-error
   const sidebar = useCustomizedSidebar(props.sidebar);
   return (

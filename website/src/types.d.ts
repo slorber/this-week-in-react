@@ -1,1 +1,1 @@
-/// <reference path="@docusaurus/theme-live-codeblock" />
+/// <reference types="@docusaurus/theme-live-codeblock" />
