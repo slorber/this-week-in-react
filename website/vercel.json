@@ -279,7 +279,7 @@
 
     {
       "source": "/calendar",
-      "destination": "https://docs.google.com/spreadsheets/d/16aQqZV4pJbrm0zvvT9qFm0B1NwLUPQuVFzijt4zSJCk",
+      "destination": "/calendar/2027",
       "permanent": true
     },
     {
