@@ -11,7 +11,7 @@ To close the year, we give you a **sneak peek of what's coming in React and Reac
 
 On the React side, the team is experimenting with Concurrent Stores, a client-side `cache()`, a configurable Suspense throttle and a research release channel.
 
-On mobile, React Native has merged the deprecation of Touchables, Smart Replies on iOS and synchronous text layout. They should ship in the next release. React Native ExecuTorch reached 1.0. RN Web 0.22 joins the React Foundation.
+On mobile, React Native has merged Smart Replies on iOS, synchronous text layout and the deprecation of Touchables. They should ship in the next release. React Native ExecuTorch reached 1.0. RN Web 0.22 joins the React Foundation.
 
 Elsewhere, the Safari 27.3 and Firefox 162 releases unlock many features in all major browsers, including `Temporal`, `using`, text imports, cross-document View Transitions and more. Node.js is getting a built-in logger and YAML/JSONC parsers. SWC Next now supports plugins written in JS.
 
@@ -98,12 +98,12 @@ OTA updates without the hit-and-hope. With Patch you can:
 
 Here's what's already merged, and should ship in the next React Native release in 2027:
 
-- [**Touchables deprecated**](https://github.com/react/react-native/pull/60424) \- `TouchableOpacity` and the other `Touchable*` components are marked `@deprecated` in favor of `Pressable`, with [migration examples](https://reactnative.dev/docs/next/pressable). There are no runtime warnings yet.
 - [**Smart Replies on iOS**](https://github.com/react/react-native/pull/60742) \- the new `conversationContext` and `onInsertInputSuggestion` props on `TextInput` let the keyboard suggest replies (iOS 18.4+).
 - [**Synchronous text layout**](https://github.com/react/react-native/pull/60414) \- `getTextLayout()` on `<Text>` refs returns the lines before the first frame.
 - [**SwiftUI filters by default**](https://github.com/react/react-native/pull/60499) \- on iOS 16.4+, `filter` now supports `blur`, `grayscale`, `dropShadow`, `saturate`, `contrast` and `hueRotate`. They were Android-only.
 - [**More web APIs**](https://github.com/react/react-native/pull/60858) \- the global object is now an `EventTarget`, and [`ResizeObserver`](https://github.com/react/react-native-website/pull/5356) is documented as a Canary API.
 - [**`flushSync()`**](https://github.com/react/react-native-website/pull/5368) \- React DOM's `flushSync()` is also coming to `react-native`, for example to update the UI on the same frame as a resize.
+- [**Touchables deprecated**](https://github.com/react/react-native/pull/60424) \- `TouchableOpacity` and the other `Touchable*` components are marked `@deprecated` in favor of `Pressable`, with [migration examples](https://reactnative.dev/docs/next/pressable). There are no runtime warnings yet.
 
 ---
 
