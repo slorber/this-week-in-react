@@ -3,7 +3,7 @@ export const sponsorshipCalendarLink = "https://thisweekinreact.com/calendar";
 
 export const testimonialsLink = "https://thisweekinreact.com/testimonials";
 
-// TODO automate this!
+// TODO automate this
 export const lastIssueLink = "/newsletter/310";
 
 ///////////////////////////////////////////////
