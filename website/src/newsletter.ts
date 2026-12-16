@@ -35,7 +35,7 @@ export type NewsletterFuture = {
 
 const all: NewsletterSegment & NewsletterFuture = {
   name: "All",
-  subscribersCount: 39697,
+  subscribersCount: 39297,
   openRate: 51,
   clickRate: 9,
 
