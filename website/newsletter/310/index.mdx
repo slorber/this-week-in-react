@@ -1,14 +1,20 @@
 ---
 slug: /310
-title: "This Week In React #310: ..."
+title: "This Week In React #310: Concurrent Stores, cache(), Suspense, Next.js, Security, Rspack, INP, Hotkeys | Touchables, ExecuTorch, RN Web, Legend List, One, BakeNative, Ibex, Xcode | Safari, Node.js, Firefox, SWC, pnpm, Rolldown"
 authors: [slorber, janjaworski]
 date: 12-16-2026
 unlisted: true
 ---
 
-Hi everyone!
+Hi everyone, [Seb](https://x.com/sebastienlorber) and [Jan](https://x.com/jaworek3211) here 👋!
 
-<Todo />
+To close the year, we give you a **sneak peek of what's coming in React and React Native**.
+
+On the React side, the team is experimenting with Concurrent Stores, a client-side `cache()`, a configurable Suspense throttle and a research release channel. Next.js fixed 8 vulnerabilities in its December security release. The State of JS 2026 results are out.
+
+On mobile, the next React Native release deprecates Touchables, and brings Smart Replies on iOS and synchronous text layout. React Native ExecuTorch reached 1.0. RN Web 0.22 joins the React Foundation.
+
+Elsewhere, Safari 27.3 brings `Temporal`, `using` and text imports to all major browsers. Node.js is working on a built-in logger, and on YAML and JSONC parsers. SWC Next now supports plugins written in JS.
 
 Let's dive in!
 
@@ -49,7 +55,7 @@ To close the year, here's a look at what the React team is working on. These are
 
 - 💸 [Stop writing component tests: lessons from 1M+ lines of TypeScript at Palantir - let Meticulous do the rest](https://www.meticulous.ai/blog/lessons-from-a-decade?utm_source=react_link&utm_medium=newsletter&utm_campaign=26q4_3&utm_content=link)
 - 🔐 [Next.js \- December 2026 security release \- 16.5.2 and 15.5.31 fix 5 high and 3 medium severity vulnerabilities](https://nextjs.org/blog/december-2026-security-release) \- Next.js no longer treats Proxy (middleware) bypasses as vulnerabilities, but as regular bugs. Proxy isn't an authorization boundary.
-- 👀 [Rspack PR \- Smaller bundles for CommonJS packages like React: drop the `(0, fn)()` wrapper on hook and `jsx()` calls](https://github.com/web-infra-dev/rspack/pull/17245) \- Rspack found a way to [shrink the bundles of React apps](https://x.com/jiahan_c/status/2133085343020982330), even though React still doesn't ship ES Modules. It will be on by default in the next release.
+- 👀 [Rspack PR \- Smaller bundles for CommonJS packages like React: drop the `(0, fn)()` wrapper on hook and `jsx()` calls](https://github.com/web-infra-dev/rspack/pull/17245) \- Rspack found a way to 𝕏 [shrink the bundles of React apps](https://x.com/jiahan_c/status/2133085343020982330), even though React still doesn't ship ES Modules. It will be on by default in the next release.
 - 📊 [State of JavaScript 2026 \- Survey Results](https://2026.stateofjs.com/en-US/) \- React is still the most used front-end framework, but its satisfaction has dropped for the 10th year in a row. Next.js now ranks last in satisfaction among meta-frameworks, with lock-in complaints despite recent improvements, while newcomer TanStack Start makes a strong entrance. Thanks for voting: we're the 5th most popular JS newsletter\!
 - 📅 [React Conf Japan 2027 \- April 24, Tokyo](https://reactconf.jp/)
 - 📜 [What startTransition can and can't do for INP](https://calendar.perfplanet.com/2026/what-starttransition-can-and-cant-do-for-inp/) \- `startTransition` can greatly improve INP when rendering is slow, but not when the DOM is too big, because React can't interrupt the DOM commit, layout and paint. In that case, render fewer elements.
@@ -62,7 +68,7 @@ To close the year, here's a look at what the React team is working on. These are
 - 📦 [Next.js 16.5.1 \- Experimental `proxy.go`, run Go code before routing](https://nextjs.org/docs/app/api-reference/file-conventions/proxy-go) \- The Go equivalent of `proxy.ts`, behind an `experimental.goRoutes` flag, App Router only.
 - 📦 [MDX Analyzer \- VS Code extension 2.0, rewritten language server, TypeScript 7.1 content mapper](https://github.com/mdx-js/mdx-analyzer/releases) \- Type-check the React components and props of your MDX files with `tsc`.
 - 📦 [React Router 8.5.2 → 8.5.4 \- Set response headers and status from RSC Server Functions (unstable), many fixes](https://reactrouter.com/changelog)
-- 📦 [Fate 2.1 → 2.9 \- Modern data client \- DevTools, faster cache hits, selective hydration, field-level error handling, client mutations, live subscription authorization, request complexity limits](https://github.com/nkzw-tech/fate/releases)
+- 📦 [Fate 2.1 → 2.9 \- Modern data client \- DevTools, faster cache hits, selective hydration, field-level error handling, client mutations](https://github.com/nkzw-tech/fate/releases)
 
 <SubscribeFormEmbed placement="middle" />
 
@@ -121,7 +127,7 @@ Related resources:
 ---
 
 - 💸 [build mode - Can software factories actually work?](https://go.posthog.com/twir-dec16)
-- 🐦 [Legend List 4 preview \- Synchronous rendering removes blank areas, instant 1M+ item lists](https://x.com/jmeistrich/status/2131686051609747530) \- Not `flushSync`: a [native `ScrollView` subclass](https://x.com/jmeistrich/status/2131700148258701643) holds the viewport until rows are ready, so you get dropped frames instead of blank areas.
+- 🐦 [Legend List 4 preview \- Synchronous rendering removes blank areas, instant 1M+ item lists](https://x.com/jmeistrich/status/2131686051609747530) \- Not `flushSync`: a 𝕏 [native `ScrollView` subclass](https://x.com/jmeistrich/status/2131700148258701643) holds the viewport until rows are ready, so you get dropped frames instead of blank areas.
 - 🐦 [Android CLI's hidden apksim runs an Android app on a Mac, with no emulator](https://x.com/evowizz/status/2131792944692625779)
 - 👀 [Yoga PR \- `display: grid-lanes` \- Masonry-style layout behind an experimental flag](https://github.com/react/yoga/pull/2135)
 - 👀 [Uniwind supports NitroUI \- Tailwind classes for NitroUI components, themes, CSS variables and safe area insets (alpha)](https://docs.uniwind.dev/nitro-ui)
@@ -133,7 +139,7 @@ Related resources:
 - 📜 [React Native in 2026: Why Sharing Code with Web Still Wins](https://binaryheap.com/posts/react-native-expo-share-code-web-mobile) \- Unlike Flutter or Kotlin Multiplatform, React Native can share logic with the TypeScript web app you already have, so web and mobile stay in sync.
 - 📜 [Google Play \- Apps must meet the Tier 3 adaptive quality guidelines from April 2027](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards) \- Apps created before React Native 0.68 should check `configChanges` in their manifest, or folding can restart the app. RN 0.89 already targets API 37, so a portrait lock won't help on large screens.
 - 💸 [Maestro MCP - Agentic UI testing for React Native apps, free and open source, about 5 minutes to set up](https://docs.maestro.dev/get-started/maestro-mcp?utm_source=this-week-in-react)
-- 📦 [RN Web 0.22 \- Joins the React Foundation, TypeScript rewrite, PlatformColor, useAppState, React 19 and ESM only](https://github.com/react/react-native-web/releases/tag/0.22.0)
+- 📦 [RN Web 0.22 \- Joins the React Foundation, TypeScript rewrite, `PlatformColor`, `useAppState`, React 19 and ESM only](https://github.com/react/react-native-web/releases/tag/0.22.0)
 - 📦 [One 3 (alpha) \- All-in-one framework, rebuilt on its own engine \- React on the main thread, Bun AOT machine code, C++ core over native views, React Native now optional](https://onestack.dev/)
 - 📦 [BakeNative \- New cross-platform framework that paints a build-time first screen before JS boots, React or Octane on iOS, Android, macOS, Windows and web](https://github.com/gronxb/bake-native)
 - 📦 [Ibex \- Expo's tiny JIT-less TypeScript VM for Rust apps, near-native `.ibx.ts`, per-package capability security](https://github.com/expo/ibex) \- Built to power Expo Exact.
@@ -160,8 +166,8 @@ Related resources:
 
 ## 🤭 Fun {#fun}
 
-<Todo />
+![Time for a rebrand? The Next.js logo becomes NEXT.go, with other language logos floating around](/emails/issues/310/meme.jpg)
 
-![alt](/emails/issues/ISSUENUMBER/meme.jpg)
+![X in the next week: Anthropic just solved the Riemann hypothesis. Do you know what the Riemann hypothesis is? No. Me neither.](/emails/issues/310/meme2.jpg)
 
 See ya! 👋
