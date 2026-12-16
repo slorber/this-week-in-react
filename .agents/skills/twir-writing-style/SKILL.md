@@ -189,6 +189,7 @@ Rule (editor): **keyword order matters**, in the issue title and in the announce
 
 - **Core news ranks high**: React core, React Native core, Expo, Next.js and other major frameworks. In #302's React Native group, `RN 0.88` comes first, then `Expo 58`.
 - **But weigh coreness and impact together.** A tiny React core change ranks below a major release of a popular third-party library, like TanStack Query or Base UI.
+- **Exciting news first: a deprecation isn't exciting.** Rule (editor): keywords are ordered by how exciting the news is. A deprecation or a removal ranks below new features and releases, even when it comes from core and touches many readers. On #310, the editor moved `Touchables` (the `Touchable*` components, deprecated in React Native core) from first to third in the React Native group, behind `ExecuTorch` (a 1.0 release) and `RN Web` (0.22, joining the React Foundation).
 - **Popularity isn't impact.** Rank by how many readers the news can change something for, not by the project's install count. A styled UI library release (Material UI) ranks low, even when it's popular: the editorial line keeps those at the edge of scope. A tool that could replace part of a widely used pipeline ranks higher, even when it's small. On #307, the editor kept Talata (a faster drop-in replacement for remark, now parsing MDX) in the title over Material UI 9.6.
 
 The same principle orders 📦 releases inside a section list.
