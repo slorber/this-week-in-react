@@ -87,6 +87,9 @@ Observed: titles have a median length of 70 characters, and 90% are under 110 (#
 
 - **Optional** (curator guide): it's not needed to comment on everything, and it's better not to comment than to make a wrong or useless comment. About half the items have none (observed).
 - **What the title doesn't say**: why it matters, the main change, who should care. Never repeat the title. For a project readers likely don't know, start with what it is (see the release title rules above).
+- **Condense, so readers can skim.** This goes further than "Write like the editor" in "Wording rules". Cut every word that carries no information, and drop the subject when it's obvious: fragments are fine. Keep lists to about 3 concrete examples, the ones readers recognize, and avoid parentheses. As the bullet above says, don't repeat the title, and say what the project is when the title doesn't.
+  - Before: "This framework-agnostic keyboard shortcut library (also available for other frameworks) handles the edge cases a `keydown` listener misses: IME composition, macOS Option keys, dropped `keyup` events, typing in inputs, and Escape reaching open dialogs first."
+  - After: "Framework-agnostic keyboard shortcut library with first-class React bindings. Handles tricky cases like IME composition, macOS Option keys, and focused text fields."
 - **Focus on the idea, not the author.** Don't name an article's author in its comment: "A standard `import … with { type: "assets" }` could work with any bundler", not "Jacob Ebey proposes a standard…". Name people only when who they are is part of the news, like React core team members or Dan Abramov.
 - **Length** (observed): median 138 characters, rarely more than 270. One sentence by default, two or three for items that deserve it (see "How much space an item gets" in `twir-editorial-line`).
 - **Who adopts it next**: for a new tool or a big rewrite, say so when the sources do, like "Coming in Rspack 2.3" for SWC Next.
